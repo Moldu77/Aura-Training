@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Fenêtre modale accessible, réutilisée pour « Edit profile » et l'import Google Sheets :
+// Fenêtre modale accessible, réutilisée pour « Edit profile », l'import Google Sheets
+// et les stats sur téléphone (une modale peut en ouvrir une autre par-dessus) :
 // - Échap ou clic sur le fond sombre = fermeture
 // - le focus reste piégé dans la fenêtre (Tab / Maj+Tab)
 // - à la fermeture, le focus revient sur le bouton qui l'a ouverte
@@ -29,6 +30,11 @@ export default function Modal({ open, onClose, titleId, title, children }) {
     (firstField || contentRef.current.querySelector("button")).focus();
 
     function handleKeyDown(event) {
+      // Une autre modale est ouverte par-dessus (ex. l'aide du Nen dans les stats) :
+      // c'est elle qui gère le clavier
+      if (contentRef.current.querySelector(".modal")) {
+        return;
+      }
       if (event.key === "Escape") {
         onCloseRef.current();
         return;
@@ -56,7 +62,10 @@ export default function Modal({ open, onClose, titleId, title, children }) {
     // Nettoyage quand la fenêtre se ferme
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.classList.remove("modal-open");
+      // La page ne redéfile que si plus aucune modale n'est ouverte
+      if (!document.querySelector(".modal")) {
+        document.body.classList.remove("modal-open");
+      }
       if (previousFocus && previousFocus.isConnected) {
         previousFocus.focus();
       }

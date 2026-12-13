@@ -167,22 +167,11 @@ const en = {
     confirmDelete: "Delete week {week} and all its sessions?",
     lifted: "{kg} kg lifted",
     doneCount: "{done} / {total} done",
-    doneShown: {
-      one: "{n} completed day shown",
-      other: "{n} completed days shown",
-    },
-    doneHidden: {
-      one: "{n} completed day hidden",
-      other: "{n} completed days hidden",
-    },
-    showThem: "Show them",
-    hideThem: "Hide them",
     weekComplete: "🎉 Every session of this week is done.",
   },
 
   dayTabs: {
-    label: "Show one day or the whole week",
-    week: "Week",
+    label: "Choose the day to show",
     done: "done",
     toDo: "to do",
     rest: "rest day",
@@ -224,15 +213,7 @@ const en = {
     enterSets: "Enter sets",
     recapSets: "{done}/{count} sets done",
     actual: "actual {value}",
-    exercisesShown: {
-      one: "{n} completed exercise shown",
-      other: "{n} completed exercises shown",
-    },
-    exercisesHidden: {
-      one: "{n} completed exercise hidden",
-      other: "{n} completed exercises hidden",
-    },
-    allExercisesDone: "All exercises are done: tick Done to close the session.",
+    openExercise: "{name}, done. Show the exercise",
     deleteExercise: "Delete exercise {n} on {day}",
     addExercise: "+ Exercise",
     addExerciseAria: "Add an exercise on {day}",

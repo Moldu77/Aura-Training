@@ -6,8 +6,10 @@ import GaugesPanel from "./components/GaugesPanel.jsx";
 import InstallButton from "./components/InstallButton.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import LanguageSwitch from "./components/LanguageSwitch.jsx";
+import Modal from "./components/Modal.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
+import { useMediaQuery } from "./hooks/useMediaQuery.js";
 import { LanguageContext } from "./hooks/useTranslation.js";
 import {
   createTranslator,
@@ -35,6 +37,10 @@ export default function App() {
     repairPlanning,
   );
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  // Sur téléphone, les stats ne sont pas dans la page : elles s'ouvrent dans une modale
+  // depuis le lien « Stats » du menu (même limite que les cartes d'exercice : 720px)
+  const isPhone = useMediaQuery("(max-width: 719px)");
+  const [statsOpen, setStatsOpen] = useState(false);
   // Thème clair (papier) ou sombre, mémorisé sur l'appareil
   const [theme, setTheme] = useLocalStorage(
     STORAGE_KEYS.theme,
@@ -90,7 +96,19 @@ export default function App() {
               <a href="#sessions">{t("nav.sessions")}</a>
             </li>
             <li>
-              <a href="#gauges">{t("nav.stats")}</a>
+              {/* Téléphone : ouvre la modale des stats. Ordinateur : descend jusqu'aux stats */}
+              <a
+                href="#gauges"
+                aria-haspopup={isPhone ? "dialog" : undefined}
+                onClick={(event) => {
+                  if (isPhone) {
+                    event.preventDefault();
+                    setStatsOpen(true);
+                  }
+                }}
+              >
+                {t("nav.stats")}
+              </a>
             </li>
           </ul>
         </nav>
@@ -115,8 +133,17 @@ export default function App() {
 
         <div className="dashboard-grid">
           <SessionsPanel planning={planning} setPlanning={setPlanning} />
-          <GaugesPanel stats={stats} />
+          {!isPhone && <GaugesPanel stats={stats} />}
         </div>
+
+        <Modal
+          open={isPhone && statsOpen}
+          onClose={() => setStatsOpen(false)}
+          titleId="stats-modal-title"
+          title={t("stats.title")}
+        >
+          <GaugesPanel stats={stats} inModal />
+        </Modal>
 
         <ProfileModal
           open={profileModalOpen}

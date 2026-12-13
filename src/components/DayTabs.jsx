@@ -1,6 +1,6 @@
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Onglets des jours : « Week » affiche toute la semaine, un jour n'affiche que ce jour.
+// Onglets des jours : un onglet par jour, seul le jour choisi est affiché.
 // Chaque onglet montre l'état du jour : ✓ terminé, • séance à faire, rien = repos.
 export default function DayTabs({ week, shownDay, onChoose }) {
   const { t } = useTranslation();
@@ -9,14 +9,6 @@ export default function DayTabs({ week, shownDay, onChoose }) {
 
   return (
     <div className="day-tabs" role="group" aria-label={t("dayTabs.label")}>
-      <button
-        type="button"
-        className="day-tab day-tab-all"
-        aria-pressed={shownDay === "all"}
-        onClick={() => onChoose("all")}
-      >
-        {t("dayTabs.week")}
-      </button>
       {week.days.map((day, dayIndex) => {
         const hasSession = day.exercises.length > 0;
         const isDone = hasSession && day.done;

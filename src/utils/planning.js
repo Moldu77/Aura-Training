@@ -204,10 +204,10 @@ export function countDoneDays(week) {
   return week.days.filter((day) => day.done && day.exercises.length > 0).length;
 }
 
-// Jour choisi dans les onglets : un numéro de 0 (lundi) à 6 (dimanche), ou "all"
-// pour toute la semaine. Une valeur abîmée revient à "all".
+// Jour choisi dans les onglets : un numéro de 0 (lundi) à 6 (dimanche).
+// Une valeur abîmée (ou l'ancien "all" = toute la semaine) revient à lundi.
 export function repairChosenDay(value) {
-  return Number.isInteger(value) && value >= 0 && value <= 6 ? value : "all";
+  return Number.isInteger(value) && value >= 0 && value <= 6 ? value : 0;
 }
 
 // Copie d'une semaine avec toutes les cases « terminé » et toutes les séries décochées

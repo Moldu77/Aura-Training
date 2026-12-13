@@ -148,7 +148,7 @@ export const STORAGE_KEYS = {
   profile: "dashboard-training-profile",
   planning: "dashboard-training-planning",
   sync: "dashboard-training-sync",
-  day: "dashboard-training-day", // jour choisi : 0 (lundi) à 6, ou "all"
+  day: "dashboard-training-day", // jour choisi : 0 (lundi) à 6 (dimanche)
   theme: "dashboard-training-theme", // "light" ou "dark"
   language: "dashboard-training-language", // "en" ou "fr"
 };

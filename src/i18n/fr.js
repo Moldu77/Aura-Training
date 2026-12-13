@@ -167,22 +167,11 @@ const fr = {
     confirmDelete: "Supprimer la semaine {week} et toutes ses séances ?",
     lifted: "{kg} kg soulevés",
     doneCount: "{done} / {total} faites",
-    doneShown: {
-      one: "{n} jour terminé affiché",
-      other: "{n} jours terminés affichés",
-    },
-    doneHidden: {
-      one: "{n} jour terminé masqué",
-      other: "{n} jours terminés masqués",
-    },
-    showThem: "Les afficher",
-    hideThem: "Les masquer",
     weekComplete: "🎉 Toutes les séances de la semaine sont faites.",
   },
 
   dayTabs: {
-    label: "Afficher un jour ou toute la semaine",
-    week: "Semaine",
+    label: "Choisir le jour affiché",
     done: "terminé",
     toDo: "à faire",
     rest: "jour de repos",
@@ -223,16 +212,7 @@ const fr = {
     enterSets: "Indique les séries",
     recapSets: "{done}/{count} séries faites",
     actual: "réel {value}",
-    exercisesShown: {
-      one: "{n} exercice terminé affiché",
-      other: "{n} exercices terminés affichés",
-    },
-    exercisesHidden: {
-      one: "{n} exercice terminé masqué",
-      other: "{n} exercices terminés masqués",
-    },
-    allExercisesDone:
-      "Tous les exercices sont faits : coche Fait pour clôturer la séance.",
+    openExercise: "{name}, terminé. Afficher l'exercice",
     deleteExercise: "Supprimer l'exercice {n} du {day}",
     addExercise: "+ Exercice",
     addExerciseAria: "Ajouter un exercice le {day}",

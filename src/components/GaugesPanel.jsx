@@ -7,8 +7,9 @@ import { formatRecord, getRank } from "../utils/format.js";
 import { getAffinity } from "../utils/nen.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Bloc « Hunter stats » : type d'aura, 4 principes, jauges des mouvements
-export default function GaugesPanel({ stats }) {
+// Bloc « Hunter stats » : type d'aura, 4 principes, jauges des mouvements.
+// inModal = affiché dans une modale (téléphone) : la modale porte déjà le titre et le cadre.
+export default function GaugesPanel({ stats, inModal = false }) {
   const { t } = useTranslation();
   const userType = NEN_TYPES[stats.typeIndex];
   const { details, principles } = stats;
@@ -18,11 +19,11 @@ export default function GaugesPanel({ stats }) {
 
   return (
     <section
-      id="gauges"
-      className="panel gauges"
-      aria-labelledby="gauges-title"
+      id={inModal ? undefined : "gauges"}
+      className={inModal ? "gauges gauges-in-modal" : "panel gauges"}
+      aria-labelledby={inModal ? "stats-modal-title" : "gauges-title"}
     >
-      <h2 id="gauges-title">{t("stats.title")}</h2>
+      {!inModal && <h2 id="gauges-title">{t("stats.title")}</h2>}
 
       <div className="nen-type">
         <p className="nen-type-label">{t("stats.auraType")}</p>

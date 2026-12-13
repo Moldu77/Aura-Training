@@ -19,28 +19,19 @@ import {
 export default function SessionsPanel({ planning, setPlanning }) {
   const { t, language } = useTranslation();
   const [newExercise, setNewExercise] = useState(null); // { day, row } du dernier ajout
-  // Jour choisi dans les onglets : un numéro (0 = lundi) ou "all" pour toute la semaine.
+  // Jour choisi dans les onglets : 0 (lundi) à 6 (dimanche), lundi au premier lancement.
   // C'est l'utilisateur qui le change ; il est mémorisé et retrouvé à la prochaine ouverture.
   const [shownDay, setShownDay] = useLocalStorage(
     STORAGE_KEYS.day,
-    () => "all",
+    () => 0,
     repairChosenDay,
   );
-  const [showDoneDays, setShowDoneDays] = useState(false);
 
   const { weeks, currentWeek } = planning;
   const week = weeks[currentWeek];
   const totals = getWeekTotals(week);
   const doneDays = countDoneDays(week);
-
-  // Vue « toute la semaine » : les jours terminés sont cachés, sauf si on demande à les voir
-  const visibleDays = week.days
-    .map((day, dayIndex) => ({ day, dayIndex }))
-    .filter(({ day, dayIndex }) =>
-      shownDay === "all"
-        ? showDoneDays || !(day.done && day.exercises.length > 0)
-        : dayIndex === shownDay,
-    );
+  const day = week.days[shownDay];
 
   function toggleDone(dayIndex, done) {
     updateDay(dayIndex, (current) => ({ ...current, done }));
@@ -204,70 +195,46 @@ export default function SessionsPanel({ planning, setPlanning }) {
 
         <DayTabs week={week} shownDay={shownDay} onChoose={setShownDay} />
 
-        {shownDay === "all" && doneDays > 0 && (
-          <p className="done-toggle">
-            <span>
-              ✓{" "}
-              {t(showDoneDays ? "sessions.doneShown" : "sessions.doneHidden", {
-                n: doneDays,
-              })}
-            </span>
-            <button
-              type="button"
-              className="btn-link"
-              aria-expanded={showDoneDays}
-              onClick={() => setShowDoneDays((current) => !current)}
-            >
-              {t(showDoneDays ? "sessions.hideThem" : "sessions.showThem")}
-            </button>
-          </p>
+        {totals.sessions > 0 && doneDays === totals.sessions && (
+          <p className="week-complete">{t("sessions.weekComplete")}</p>
         )}
 
-        {shownDay === "all" &&
-          totals.sessions > 0 &&
-          doneDays === totals.sessions && (
-            <p className="week-complete">{t("sessions.weekComplete")}</p>
-          )}
-
-        <div>
-          {visibleDays.map(({ day, dayIndex }) => (
-            <DaySection
-              // la clé change avec la semaine : React recrée les jours proprement
-              key={currentWeek + "-" + dayIndex}
-              day={day}
-              dayIndex={dayIndex}
-              focusRow={newExercise?.day === dayIndex ? newExercise.row : null}
-              onToggleDone={(done) => toggleDone(dayIndex, done)}
-              onChangeTitle={(title) =>
-                updateDay(dayIndex, (current) => ({ ...current, title }))
-              }
-              onChangeExercise={(row, field, value) =>
-                updateDay(dayIndex, (current) => ({
-                  ...current,
-                  exercises: current.exercises.map((exercise, index) =>
-                    index === row ? { ...exercise, [field]: value } : exercise,
-                  ),
-                }))
-              }
-              onAddExercise={() => {
-                setNewExercise({ day: dayIndex, row: day.exercises.length });
-                updateDay(dayIndex, (current) => ({
-                  ...current,
-                  exercises: [...current.exercises, createEmptyExercise()],
-                }));
-              }}
-              onDeleteExercise={(row) => {
-                setNewExercise(null);
-                updateDay(dayIndex, (current) => ({
-                  ...current,
-                  exercises: current.exercises.filter(
-                    (exercise, index) => index !== row,
-                  ),
-                }));
-              }}
-            />
-          ))}
-        </div>
+        {/* Un seul jour affiché : celui de l'onglet choisi */}
+        <DaySection
+          // la clé change avec la semaine et le jour : React recrée le jour proprement
+          key={currentWeek + "-" + shownDay}
+          day={day}
+          dayIndex={shownDay}
+          focusRow={newExercise?.day === shownDay ? newExercise.row : null}
+          onToggleDone={(done) => toggleDone(shownDay, done)}
+          onChangeTitle={(title) =>
+            updateDay(shownDay, (current) => ({ ...current, title }))
+          }
+          onChangeExercise={(row, field, value) =>
+            updateDay(shownDay, (current) => ({
+              ...current,
+              exercises: current.exercises.map((exercise, index) =>
+                index === row ? { ...exercise, [field]: value } : exercise,
+              ),
+            }))
+          }
+          onAddExercise={() => {
+            setNewExercise({ day: shownDay, row: day.exercises.length });
+            updateDay(shownDay, (current) => ({
+              ...current,
+              exercises: [...current.exercises, createEmptyExercise()],
+            }));
+          }}
+          onDeleteExercise={(row) => {
+            setNewExercise(null);
+            updateDay(shownDay, (current) => ({
+              ...current,
+              exercises: current.exercises.filter(
+                (exercise, index) => index !== row,
+              ),
+            }));
+          }}
+        />
       </section>
     </div>
   );

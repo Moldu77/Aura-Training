@@ -24,7 +24,8 @@ function SetChecks({ exercise, label, onToggle }) {
             type="checkbox"
             checked={Boolean(exercise.setsDone?.[setIndex])}
             aria-label={t("day.setOf", { i: setIndex + 1, count })}
-            onChange={() => onToggle(setIndex)}
+            // On transmet aussi la ligne du tableau (sa hauteur sert à l'animation)
+            onChange={(event) => onToggle(setIndex, event.target.closest("tr"))}
           />
           <span aria-hidden="true">{setIndex + 1}</span>
         </label>
@@ -100,21 +101,41 @@ export default function DaySection({
   onToggleDone,
 }) {
   const { t } = useTranslation();
-  // Les exercices terminés (toutes les séries cochées) sont cachés, sauf si on demande à les voir
-  const [showDoneExercises, setShowDoneExercises] = useState(false);
+  // Un exercice terminé (toutes les séries cochées) s'aplatit en une barre.
+  // - openRows : exercices terminés que l'utilisateur a rouverts en cliquant sur la barre
+  // - collapsingRows : exercices en train de s'aplatir (le temps de l'animation)
+  const [openRows, setOpenRows] = useState([]);
+  const [collapsingRows, setCollapsingRows] = useState([]);
   const dayName = t("days")[dayIndex];
   const isRest = day.exercises.length === 0;
   const isDone = Boolean(day.done) && !isRest;
 
-  // On garde le numéro de ligne d'origine (rowIndex) : il sert à modifier le bon exercice
-  const rows = day.exercises.map((exercise, rowIndex) => ({
-    exercise,
-    rowIndex,
-  }));
-  const doneExercises = rows.filter(({ exercise }) => isExerciseDone(exercise));
-  const visibleRows = showDoneExercises
-    ? rows
-    : rows.filter(({ exercise }) => !isExerciseDone(exercise));
+  function isCollapsed(exercise, rowIndex) {
+    return (
+      isExerciseDone(exercise) &&
+      !openRows.includes(rowIndex) &&
+      !collapsingRows.includes(rowIndex)
+    );
+  }
+
+  // Coche ou décoche une série. Si c'était la dernière, la carte s'aplatit.
+  function toggleExerciseSet(exercise, rowIndex, setIndex, row) {
+    const setsDone = toggleSet(exercise, setIndex);
+    onChangeExercise(rowIndex, "setsDone", setsDone);
+    if (isExerciseDone({ ...exercise, setsDone })) {
+      // Hauteur de départ de l'animation : la hauteur actuelle de la carte
+      row?.style.setProperty("--full-height", row.offsetHeight + "px");
+      setOpenRows((current) => current.filter((index) => index !== rowIndex));
+      setCollapsingRows((current) => [...current, rowIndex]);
+    }
+  }
+
+  // Fin de l'animation : la carte est remplacée par la barre
+  function finishCollapse(rowIndex) {
+    setCollapsingRows((current) =>
+      current.filter((index) => index !== rowIndex),
+    );
+  }
 
   // Case « terminé » : seulement pour les jours avec des exercices
   const doneCheckbox = !isRest && (
@@ -174,31 +195,7 @@ export default function DaySection({
         {doneCheckbox}
       </div>
 
-      {doneExercises.length > 0 && (
-        <p className="done-toggle exercises-toggle">
-          <span>
-            ✓{" "}
-            {t(
-              showDoneExercises ? "day.exercisesShown" : "day.exercisesHidden",
-              { n: doneExercises.length },
-            )}
-          </span>
-          <button
-            type="button"
-            className="btn-link"
-            aria-expanded={showDoneExercises}
-            onClick={() => setShowDoneExercises((current) => !current)}
-          >
-            {t(showDoneExercises ? "sessions.hideThem" : "sessions.showThem")}
-          </button>
-        </p>
-      )}
-
-      {!isRest && visibleRows.length === 0 && (
-        <p className="all-exercises-done">{t("day.allExercisesDone")}</p>
-      )}
-
-      {visibleRows.length > 0 && (
+      {!isRest && (
         <div className="table-wrapper">
           <table className="exercise-table">
             <caption className="visually-hidden">
@@ -226,91 +223,141 @@ export default function DaySection({
               </tr>
             </thead>
             <tbody>
-              {visibleRows.map(({ exercise, rowIndex }) => (
-                <tr
-                  key={rowIndex}
-                  className={isExerciseDone(exercise) ? "is-complete" : ""}
-                >
-                  {EXERCISE_FIELDS.map((field) => {
-                    const label = t("fields." + field.key);
-                    return (
-                      <td
-                        key={field.key}
-                        className={
-                          "col-" +
-                          field.key +
-                          (field.actualOf ? " is-actual" : "")
+              {day.exercises.map((exercise, rowIndex) =>
+                isCollapsed(exercise, rowIndex) ? (
+                  // Exercice terminé : une barre, cliquer dessus rouvre la carte
+                  <tr key={rowIndex} className="exercise-collapsed">
+                    <td colSpan={EXERCISE_FIELDS.length + 2}>
+                      <button
+                        type="button"
+                        className="exercise-collapsed-btn"
+                        aria-expanded="false"
+                        aria-label={t("day.openExercise", {
+                          name:
+                            exercise.name ||
+                            t("day.exerciseLower", { n: rowIndex + 1 }),
+                        })}
+                        onClick={() =>
+                          setOpenRows((current) => [...current, rowIndex])
                         }
-                        data-label={label}
                       >
-                        <input
-                          type={field.type}
-                          min={field.min}
-                          step={field.step}
-                          inputMode={
-                            field.inputMode ??
-                            (field.type === "number" ? "decimal" : undefined)
-                          }
-                          // Grisé : la valeur prévue pour les cases « réel »,
-                          // sinon un exemple (seulement pour les colonnes qui en ont un)
-                          placeholder={
-                            field.actualOf
-                              ? String(exercise[field.actualOf] ?? "")
-                              : t("placeholders")[field.key]
-                          }
-                          autoFocus={
-                            field.key === "name" && rowIndex === focusRow
-                          }
-                          aria-label={t("day.fieldAria", {
-                            field: label,
-                            n: rowIndex + 1,
-                            day: dayName,
-                          })}
-                          value={exercise[field.key] ?? ""}
-                          onChange={(event) =>
-                            onChangeExercise(
-                              rowIndex,
-                              field.key,
-                              event.target.value,
-                            )
-                          }
-                        />
-                      </td>
-                    );
-                  })}
-                  <td className="col-checks" data-label={t("day.setsDone")}>
-                    <SetChecks
-                      exercise={exercise}
-                      label={t("day.setsGroup", {
-                        name:
-                          exercise.name ||
-                          t("day.exerciseLower", { n: rowIndex + 1 }),
-                        day: dayName,
-                      })}
-                      onToggle={(setIndex) =>
-                        onChangeExercise(
-                          rowIndex,
-                          "setsDone",
-                          toggleSet(exercise, setIndex),
-                        )
+                        <span className="collapsed-check" aria-hidden="true">
+                          ✓
+                        </span>
+                        <span className="collapsed-name">
+                          {exercise.name ||
+                            t("day.exercise", { n: rowIndex + 1 })}
+                        </span>
+                        <span className="collapsed-detail">
+                          {describeExercise(exercise, t)}
+                        </span>
+                        <span className="collapsed-arrow" aria-hidden="true">
+                          ▾
+                        </span>
+                      </button>
+                    </td>
+                  </tr>
+                ) : (
+                  <tr
+                    key={rowIndex}
+                    className={
+                      collapsingRows.includes(rowIndex)
+                        ? "is-collapsing"
+                        : openRows.includes(rowIndex)
+                          ? "is-reopened"
+                          : ""
+                    }
+                    onAnimationEnd={(event) => {
+                      if (
+                        event.target === event.currentTarget &&
+                        collapsingRows.includes(rowIndex)
+                      ) {
+                        finishCollapse(rowIndex);
                       }
-                    />
-                  </td>
-                  <td className="col-action">
-                    <button
-                      type="button"
-                      className="btn-icon btn-delete"
-                      aria-label={t("day.deleteExercise", {
-                        n: rowIndex + 1,
-                        day: dayName,
-                      })}
-                      onClick={() => onDeleteExercise(rowIndex)}
-                    >
-                      &times;
-                    </button>
-                  </td>
-                </tr>
-              ))}
+                    }}
+                  >
+                    {EXERCISE_FIELDS.map((field) => {
+                      const label = t("fields." + field.key);
+                      return (
+                        <td
+                          key={field.key}
+                          className={
+                            "col-" +
+                            field.key +
+                            (field.actualOf ? " is-actual" : "")
+                          }
+                          data-label={label}
+                        >
+                          <input
+                            type={field.type}
+                            min={field.min}
+                            step={field.step}
+                            inputMode={
+                              field.inputMode ??
+                              (field.type === "number" ? "decimal" : undefined)
+                            }
+                            // Grisé : la valeur prévue pour les cases « réel »,
+                            // sinon un exemple (seulement pour les colonnes qui en ont un)
+                            placeholder={
+                              field.actualOf
+                                ? String(exercise[field.actualOf] ?? "")
+                                : t("placeholders")[field.key]
+                            }
+                            autoFocus={
+                              field.key === "name" && rowIndex === focusRow
+                            }
+                            aria-label={t("day.fieldAria", {
+                              field: label,
+                              n: rowIndex + 1,
+                              day: dayName,
+                            })}
+                            value={exercise[field.key] ?? ""}
+                            onChange={(event) =>
+                              onChangeExercise(
+                                rowIndex,
+                                field.key,
+                                event.target.value,
+                              )
+                            }
+                          />
+                        </td>
+                      );
+                    })}
+                    <td className="col-checks" data-label={t("day.setsDone")}>
+                      <SetChecks
+                        exercise={exercise}
+                        label={t("day.setsGroup", {
+                          name:
+                            exercise.name ||
+                            t("day.exerciseLower", { n: rowIndex + 1 }),
+                          day: dayName,
+                        })}
+                        onToggle={(setIndex, row) =>
+                          toggleExerciseSet(exercise, rowIndex, setIndex, row)
+                        }
+                      />
+                    </td>
+                    <td className="col-action">
+                      <button
+                        type="button"
+                        className="btn-icon btn-delete"
+                        aria-label={t("day.deleteExercise", {
+                          n: rowIndex + 1,
+                          day: dayName,
+                        })}
+                        onClick={() => {
+                          // Les numéros de ligne vont changer : on repart à zéro
+                          setOpenRows([]);
+                          setCollapsingRows([]);
+                          onDeleteExercise(rowIndex);
+                        }}
+                      >
+                        &times;
+                      </button>
+                    </td>
+                  </tr>
+                ),
+              )}
             </tbody>
           </table>
         </div>

@@ -1115,9 +1115,96 @@ button:focus-visible,
   border-style: dashed;
 }
 
-/* Exercice terminé affiché quand on demande à voir les exercices masqués */
-.exercise-table tr.is-complete {
-  opacity: 0.6;
+/* ===== Exercice terminé : la carte s'aplatit en une barre ===== */
+/* Hauteur de la barre (la fin de l'animation doit tomber pile dessus) */
+.exercise-table {
+  --collapsed-height: 36px;
+}
+
+/* La barre : nom + résumé, cliquer dessus rouvre l'exercice */
+.exercise-collapsed > td {
+  padding: 3px 0;
+}
+
+.exercise-collapsed-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--collapsed-height);
+  padding: 6px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--accent);
+  background: rgba(43, 122, 61, 0.07);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.exercise-collapsed-btn:hover {
+  background: rgba(43, 122, 61, 0.14);
+}
+
+.collapsed-check {
+  font-weight: 800;
+}
+
+.collapsed-name {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Résumé sur une seule ligne, coupé avec « … » s'il est trop long */
+.collapsed-detail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+.collapsed-arrow {
+  font-size: 0.9rem;
+}
+
+/* Ordinateur (lignes de tableau) : la ligne s'écrase vers le haut */
+.exercise-table tr.is-collapsing {
+  transform-origin: top;
+  animation: flatten-row 0.35s ease-in forwards;
+}
+
+@keyframes flatten-row {
+  to {
+    opacity: 0.3;
+    transform: scaleY(0.3);
+  }
+}
+
+/* Exercice rouvert : il se déplie de haut en bas */
+.exercise-table tr.is-reopened {
+  animation: unfold 0.3s ease-out;
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 85% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Moins d'animations si l'utilisateur l'a demandé dans son système
+   (durée très courte plutôt que « none » : la fin de l'animation doit quand même arriver) */
+@media (prefers-reduced-motion: reduce) {
+  .exercise-table tr.is-collapsing,
+  .exercise-table tr.is-reopened {
+    animation-duration: 1ms;
+  }
 }
 
 .col-action {
@@ -1545,13 +1632,32 @@ button:focus-visible,
     padding: 14px;
   }
 
+  /* Photo calée en haut à gauche, rang du Hunter à sa droite (même hauteur) */
   .card-side {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
     margin-bottom: 16px;
   }
 
   .card-photo {
-    width: 150px;
-    margin: 0 auto;
+    flex-shrink: 0;
+    width: 140px;
+    margin: 0;
+  }
+
+  /* Rang empilé : « Rang de Hunter », la lettre en grand, puis le niveau d'aura */
+  .card-rank {
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .card-rank-letter {
+    font-size: 2.8rem;
   }
 
   .card-photo .card-badge {
@@ -1587,7 +1693,7 @@ button:focus-visible,
   }
 
   .card-photo {
-    width: 130px;
+    width: 120px;
   }
 
   .modal {
@@ -1706,6 +1812,47 @@ button:focus-visible,
     position: absolute;
     top: 8px;
     right: 8px;
+  }
+
+  /* Exercice terminé : la carte s'aplatit de bas en haut jusqu'à la hauteur de la barre */
+  .exercise-table {
+    --collapsed-height: 52px;
+  }
+
+  .exercise-table tr.is-collapsing {
+    overflow: hidden;
+    transform: none;
+    animation: flatten-card 0.4s ease-in-out forwards;
+  }
+
+  @keyframes flatten-card {
+    from {
+      max-height: var(--full-height, 400px);
+    }
+    to {
+      max-height: var(--collapsed-height);
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0.5;
+    }
+  }
+
+  /* La barre remplace la carte : c'est le bouton qui porte le cadre */
+  .exercise-table tr.exercise-collapsed {
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  .exercise-collapsed > td {
+    padding: 0;
+  }
+
+  .exercise-collapsed-btn {
+    border-radius: 10px;
+    box-shadow: var(--shadow-small);
   }
 }
 
@@ -1886,10 +2033,6 @@ button:focus-visible,
   border-radius: var(--radius);
 }
 
-.day-tab-all {
-  justify-content: center;
-}
-
 .day-tab-mark {
   height: 1.1em;
   font-size: 0.8rem;
@@ -1922,28 +2065,7 @@ button:focus-visible,
   color: var(--on-ink);
 }
 
-.done-toggle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin: 4px 0 8px;
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
-.done-toggle .btn-link:hover {
-  color: var(--text);
-}
-
-/* Ligne « 2 exercices terminés masqués · Les afficher » dans un jour */
-.exercises-toggle {
-  margin: 12px 0 0;
-}
-
-/* Semaine finie, ou tous les exercices du jour faits (on invite à cocher « Fait ») */
-.week-complete,
-.all-exercises-done {
+.week-complete {
   margin: 8px 0;
   padding: 12px;
   font-weight: 700;
@@ -2094,12 +2216,12 @@ button:focus-visible,
     gap: 4px;
   }
 
-  /* Les 8 onglets se partagent la largeur, même sur un petit écran */
+  /* Les 7 onglets des jours se partagent la largeur, même sur un petit écran */
   .day-tab {
     flex: 1 1 0;
     min-width: 0;
     padding: 8px 0 4px;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
   }
 
   .day {

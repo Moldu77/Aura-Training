@@ -81,8 +81,7 @@ export default function StoryShareModal({
     ? t(getAdminKey("title", profile.sex))
     : t(getTitleKey(titleId, profile.sex));
   const stars = isAdmin ? 3 : stats.title.stars;
-  const fullName =
-    (profile.firstname + " " + profile.lastname).trim() || t("story.anonymous");
+  const fullName = String(profile.pseudo ?? "").trim() || t("story.anonymous");
   const kg = session.volume.toLocaleString(language);
   const km = session.distance.toLocaleString(language);
   // Résultat principal : « 7 890 kg », « 10 km » ou « 7 890 kg · 10 km »

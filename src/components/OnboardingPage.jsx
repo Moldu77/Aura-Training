@@ -21,8 +21,7 @@ const STEP_COUNT = SLIDES.length + 1;
 
 // Étiquette d'un champ manquant (codes de getMissingFields)
 const MISSING_LABELS = {
-  lastName: "profileCard.lastName",
-  firstName: "profileCard.firstName",
+  pseudo: "profileCard.pseudo",
   sex: "profileModal.sex",
   discipline: "profileCard.discipline",
 };

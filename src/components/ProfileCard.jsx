@@ -20,11 +20,10 @@ export default function ProfileCard({
   const discipline = getDiscipline(profile);
   // Rang (E à S) calculé à partir du niveau d'aura, étoiles et spécialité
   const { rank, title } = stats;
-  const fullName = (profile.firstname + " " + profile.lastname).trim();
+  const pseudo = String(profile.pseudo ?? "").trim();
 
   const infos = [
-    ["lastName", profile.lastname],
-    ["firstName", profile.firstname],
+    ["pseudo", pseudo],
     ["age", profile.age ? t("units.years", { n: Number(profile.age) }) : ""],
     ["height", profile.height ? profile.height + " cm" : ""],
     ["weight", profile.weight ? profile.weight + " kg" : ""],
@@ -48,8 +47,8 @@ export default function ProfileCard({
             <img
               src={profile.photo}
               alt={
-                fullName
-                  ? t("profileCard.photoOf", { name: fullName })
+                pseudo
+                  ? t("profileCard.photoOf", { name: pseudo })
                   : t("profileCard.photo")
               }
               className="personal-picture"

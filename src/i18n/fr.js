@@ -89,7 +89,7 @@ const fr = {
         {
           title: "Données utilisées par l'app",
           paragraphs: [
-            "Profil : nom, prénom, âge, taille, poids, sexe, discipline, photo et records (PR).",
+            "Profil : pseudo, âge, taille, poids, sexe, discipline, photo et records (PR).",
             "Entraînement : planning, séances, charges, RPE, courses, défis et titres débloqués.",
             "Réglages : langue, thème, jour affiché, lien du tableur Google Sheets et option d'import automatique.",
             "Le sexe et le poids servent uniquement à choisir ta catégorie pour calculer tes rangs (voir le bouton ⓘ du profil). Rien n'est envoyé ailleurs.",
@@ -277,8 +277,7 @@ const fr = {
 
   profileCard: {
     title: "Profil du Traqueur",
-    lastName: "Nom",
-    firstName: "Prénom",
+    pseudo: "Pseudo",
     age: "Âge",
     height: "Taille",
     weight: "Poids",
@@ -308,8 +307,7 @@ const fr = {
     photoFormat:
       "Ce format de photo ne peut pas être lu ici. Choisis une photo JPEG ou PNG " +
       "(sur iPhone : Réglages → Appareil photo → Formats → Le plus compatible).",
-    lastName: "Nom",
-    firstName: "Prénom",
+    pseudo: "Pseudo",
     age: "Âge",
     height: "Taille (cm)",
     weight: "Poids (kg)",
@@ -363,7 +361,7 @@ const fr = {
     repsGoal: "Objectif de reps par semaine (Endurance si pas de course)",
     save: "Enregistrer",
     errors: {
-      names: "Indique ton nom et ton prénom.",
+      pseudo: "Indique ton pseudo.",
       sex: "Indique ton sexe (il choisit les classements de référence).",
       discipline: "Choisis une discipline.",
       negative:
@@ -864,7 +862,7 @@ const fr = {
     hybrid: "Séance hybride",
     run: "Course",
     setsCount: { one: "{n} série", other: "{n} séries" },
-    anonymous: "Traqueur", // nom affiché si le profil n'a ni nom ni prénom
+    anonymous: "Traqueur", // nom affiché si le profil n'a pas de pseudo
     platforms: {
       instagram: "Instagram",
       tiktok: "TikTok",

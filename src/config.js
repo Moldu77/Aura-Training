@@ -147,6 +147,9 @@ export const MOVEMENT_KEYWORDS = {
 
 // Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
 // ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
+// Longueur maximale d'un pseudo (il doit tenir sur la licence et la story)
+export const PSEUDO_MAX_LENGTH = 24;
+
 export const ASSISTED_MOVEMENTS = ["muscleUp", "pullUp", "dip"];
 // Autres noms acceptés pour l'élastique : tractions supination écrites « chin up »
 // (« Tractions supination » et « Chin-up » sont déjà reconnus par le mot-clé des tractions).

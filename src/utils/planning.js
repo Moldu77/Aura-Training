@@ -14,8 +14,7 @@ import { convertLegacyRun, getRunDistance, isRun } from "./run.js";
 // Toute personne qui ouvre le lien le voit : aucune vraie donnée personnelle ici.
 export function createDefaultProfile() {
   return {
-    lastname: "Hunter",
-    firstname: "Gon",
+    pseudo: "Gon", // pseudo affiché sur la licence (plus de nom ni de prénom)
     age: 22,
     height: 175,
     weight: 75,
@@ -35,8 +34,7 @@ export function createDefaultProfile() {
 export function createBlankProfile() {
   return {
     ...createDefaultProfile(),
-    lastname: "",
-    firstname: "",
+    pseudo: "",
     age: "",
     height: "",
     weight: "",
@@ -210,9 +208,20 @@ export function createDefaultPlanning() {
 
 // Sécurité : si les données sauvegardées sont incomplètes, on les répare
 export function repairProfile(profile) {
+  // Ancien profil avec nom et prénom : « Prénom Nom » devient le pseudo,
+  // puis les deux anciens champs disparaissent
+  const { lastname, firstname, ...rest } = profile;
+  const pseudo =
+    typeof profile.pseudo === "string"
+      ? profile.pseudo
+      : [firstname, lastname]
+          .map((part) => String(part ?? "").trim())
+          .filter(Boolean)
+          .join(" ");
   return {
     ...createDefaultProfile(),
-    ...profile,
+    ...rest,
+    pseudo,
     // Un ancien profil sans sexe n'en reçoit pas un au hasard : vide = objectifs perso
     sex: profile.sex ?? "",
     records: profile.records || {},

@@ -8,11 +8,10 @@ import { SEXES } from "./references.js";
 const isBlank = (value) => String(value ?? "").trim() === "";
 
 // Champs obligatoires encore vides, dans l'ordre de la carte.
-// Codes : lastName, firstName, sex, discipline (clés de traduction des étiquettes).
+// Codes : pseudo, sex, discipline (clés de traduction des étiquettes).
 export function getMissingFields(draft) {
   const missing = [];
-  if (isBlank(draft.lastname)) missing.push("lastName");
-  if (isBlank(draft.firstname)) missing.push("firstName");
+  if (isBlank(draft.pseudo)) missing.push("pseudo");
   if (!SEXES.includes(draft.sex)) missing.push("sex");
   if (!(draft.discipline in DISCIPLINES)) missing.push("discipline");
   return missing;
@@ -38,7 +37,7 @@ export function getDraftError(draft) {
   return "";
 }
 
-// Profil prêt à enregistrer : noms sans espaces autour, « 37,5 » écrit « 37.5 »
+// Profil prêt à enregistrer : pseudo sans espaces autour, « 37,5 » écrit « 37.5 »
 export function cleanProfile(draft) {
   const withDot = (value) =>
     String(value ?? "")
@@ -46,8 +45,7 @@ export function cleanProfile(draft) {
       .replace(",", ".");
   return {
     ...draft,
-    lastname: draft.lastname.trim(),
-    firstname: draft.firstname.trim(),
+    pseudo: String(draft.pseudo ?? "").trim(),
     age: withDot(draft.age),
     height: withDot(draft.height),
     weight: withDot(draft.weight),

@@ -51,7 +51,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 
 ### 🕹️ Utilisation
 
-1. À la première ouverture, un **guide** présente l'app en 3 diapos. La 4e est ta **licence** : touche un champ pour le remplir (photo, nom, prénom, âge, taille, poids, sexe, discipline, PR). Le bouton **Terminé** s'active quand le nom, le prénom, le sexe et la discipline sont remplis : il enregistre ta carte et ouvre le **Dashboard**. Le lien **Revoir le guide**, en bas de la page, le rouvre.
+1. À la première ouverture, un **guide** présente l'app en 3 diapos. La 4e est ta **licence** : touche un champ pour le remplir (photo, pseudo, âge, taille, poids, sexe, discipline, PR). Le bouton **Terminé** s'active quand le pseudo, le sexe et la discipline sont remplis : il enregistre ta carte et ouvre le **Dashboard**. Le lien **Revoir le guide**, en bas de la page, le rouvre.
 2. Le menu du haut passe d'une page à l'autre : **Dashboard** (ta licence et tes stats) et **Training** (ton planning). Sur le dashboard, **Modifier le profil** change tes infos et permet de recadrer ta photo (fais-la glisser ou pince pour zoomer).
 3. Sur la page **Training**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note tes **reps réelles**, ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
@@ -262,7 +262,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 ### 🕹️ How to use it
 
-1. On first launch, a **guide** presents the app in 3 slides. The 4th one is your **license**: tap a field to fill it in (photo, names, age, height, weight, sex, discipline, PRs). **Done** turns on once your last name, first name, sex and discipline are filled in: it saves your card and opens the **Dashboard**. The **Show the guide again** link at the bottom of the page reopens it.
+1. On first launch, a **guide** presents the app in 3 slides. The 4th one is your **license**: tap a field to fill it in (photo, nickname, age, height, weight, sex, discipline, PRs). **Done** turns on once your nickname, sex and discipline are filled in: it saves your card and opens the **Dashboard**. The **Show the guide again** link at the bottom of the page reopens it.
 2. The top menu switches pages: **Dashboard** (your license and stats) and **Training** (your schedule). On the dashboard, **Edit profile** changes your info and lets you reframe your photo (drag it or pinch to zoom).
 3. On the **Training** page, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
 4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual reps**, **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.

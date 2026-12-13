@@ -91,7 +91,7 @@ const en = {
         {
           title: "Data used by the app",
           paragraphs: [
-            "Profile: last name, first name, age, height, weight, sex, discipline, photo and records (PRs).",
+            "Profile: nickname, age, height, weight, sex, discipline, photo and records (PRs).",
             "Training: schedule, sessions, loads, RPE, runs, unlocked challenges and titles.",
             "Settings: language, theme, displayed day, Google Sheets link and automatic import option.",
             "Sex and weight are only used to pick your class when computing your ranks (see the ⓘ button in the profile). Nothing is sent anywhere.",
@@ -279,8 +279,7 @@ const en = {
 
   profileCard: {
     title: "Tracker profile",
-    lastName: "Last name",
-    firstName: "First name",
+    pseudo: "Nickname",
     age: "Age",
     height: "Height",
     weight: "Weight",
@@ -310,8 +309,7 @@ const en = {
     photoFormat:
       "This picture format can't be read here. Please choose a JPEG or PNG picture " +
       "(on iPhone: Settings → Camera → Formats → Most Compatible).",
-    lastName: "Last name",
-    firstName: "First name",
+    pseudo: "Nickname",
     age: "Age",
     height: "Height (cm)",
     weight: "Weight (kg)",
@@ -363,7 +361,7 @@ const en = {
     save: "Save",
     errors: {
       sex: "Enter your sex (it picks the reference rankings).",
-      names: "Please enter your last name and first name.",
+      pseudo: "Please enter your nickname.",
       discipline: "Please choose a discipline.",
       negative: "Age, height, weight and goals cannot be negative.",
       notNumbers: "PRs must be numbers (for example 37.5 or 37,5).",
@@ -852,7 +850,7 @@ const en = {
     hybrid: "Hybrid session",
     run: "Run",
     setsCount: { one: "{n} set", other: "{n} sets" },
-    anonymous: "Tracker", // name shown when the profile has no name
+    anonymous: "Tracker", // name shown when the profile has no nickname
     platforms: {
       instagram: "Instagram",
       tiktok: "TikTok",

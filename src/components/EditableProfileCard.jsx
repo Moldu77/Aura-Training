@@ -2,7 +2,7 @@ import { useState } from "react";
 import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
 import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
 import { ReferenceInfo } from "./ProfileModal.jsx";
-import { DISCIPLINES } from "../config.js";
+import { DISCIPLINES, PSEUDO_MAX_LENGTH } from "../config.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { cropPicture, loadImage } from "../utils/photo.js";
 import { getTitleKey } from "../utils/nenCalculator.js";
@@ -10,8 +10,12 @@ import { SEXES } from "../utils/references.js";
 
 // Infos simples de la carte : clé du profil, texte (profileCard.<label>), type de clavier
 const INFO_FIELDS = [
-  { key: "lastname", label: "lastName", autoComplete: "family-name" },
-  { key: "firstname", label: "firstName", autoComplete: "given-name" },
+  {
+    key: "pseudo",
+    label: "pseudo",
+    autoComplete: "nickname",
+    maxLength: PSEUDO_MAX_LENGTH,
+  },
   { key: "age", label: "age", inputMode: "numeric", unit: "units.yearsShort" },
   { key: "height", label: "height", inputMode: "numeric", unit: "cm" },
   { key: "weight", label: "weight", inputMode: "decimal", unit: "kg" },
@@ -145,6 +149,7 @@ export default function EditableProfileCard({ draft, onChange, stats }) {
                 type="text"
                 inputMode={field.inputMode}
                 autoComplete={field.autoComplete ?? "off"}
+                maxLength={field.maxLength}
                 placeholder="—"
                 value={draft[field.key] ?? ""}
                 onChange={(event) => onChange(field.key, event.target.value)}

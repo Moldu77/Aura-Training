@@ -4,7 +4,7 @@ import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
 import ReferenceLadder from "./ReferenceLadder.jsx";
 import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
-import { DISCIPLINES } from "../config.js";
+import { DISCIPLINES, PSEUDO_MAX_LENGTH } from "../config.js";
 import { formatRecord, isDecimal, toNumber } from "../utils/format.js";
 import { getReference, SEXES } from "../utils/references.js";
 import { REFERENCE_SOURCES } from "../data/liftReferences.js";
@@ -165,8 +165,8 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
   // Vérifie le formulaire. Renvoie le code d'une erreur (clé profileModal.errors.<code>),
   // ou "" si tout va bien.
   function validate() {
-    if (!draft.lastname.trim() || !draft.firstname.trim()) {
-      return "names";
+    if (!String(draft.pseudo ?? "").trim()) {
+      return "pseudo";
     }
     if (!SEXES.includes(draft.sex)) {
       return "sex";
@@ -228,8 +228,7 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
       ...draft,
       photo,
       records: withDot(draft.records),
-      lastname: draft.lastname.trim(),
-      firstname: draft.firstname.trim(),
+      pseudo: String(draft.pseudo ?? "").trim(),
       sessionsGoal: toNumber(draft.sessionsGoal) || 5,
       // 0 = pas de course : l'Émission se calcule alors avec l'objectif de reps
       distanceGoal:
@@ -277,23 +276,16 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
         )}
       </div>
 
-      <label htmlFor="lastname">{t("profileModal.lastName")}</label>
+      <label htmlFor="pseudo">{t("profileModal.pseudo")}</label>
       <input
         type="text"
-        id="lastname"
+        id="pseudo"
         required
         data-autofocus
-        value={draft.lastname}
-        onChange={(event) => update("lastname", event.target.value)}
-      />
-
-      <label htmlFor="firstname">{t("profileModal.firstName")}</label>
-      <input
-        type="text"
-        id="firstname"
-        required
-        value={draft.firstname}
-        onChange={(event) => update("firstname", event.target.value)}
+        autoComplete="nickname"
+        maxLength={PSEUDO_MAX_LENGTH}
+        value={draft.pseudo ?? ""}
+        onChange={(event) => update("pseudo", event.target.value)}
       />
 
       <label htmlFor="age">{t("profileModal.age")}</label>

@@ -80,6 +80,16 @@ export const NEN_TYPES = [
   { id: "emission" },
 ];
 
+// Les titres de Hunter, du plus bas au plus haut (noms : clés titles.main.<id>).
+// Un titre atteint une fois reste débloqué : l'utilisateur peut le choisir.
+export const HUNTER_TITLES = [
+  "candidate",
+  "provisional",
+  "licensed",
+  "nenMaster",
+  "floorMaster",
+];
+
 // Les 12 défis de l'Association des Hunters, détectés automatiquement
 // (règles dans utils/nenCalculator.js, noms et descriptions : clés challenges.<id> dans src/i18n)
 export const CHALLENGES = [
@@ -166,9 +176,12 @@ export const STORAGE_KEYS = {
   planning: "dashboard-training-planning",
   sync: "dashboard-training-sync",
   day: "dashboard-training-day", // jour choisi : 0 (lundi) à 6 (dimanche)
-  hunter: "dashboard-training-hunter", // progression : { unlockedChallenges: [...] }
+  // progression : { unlockedChallenges, unlockedTitles, selectedTitle (null = automatique) }
+  hunter: "dashboard-training-hunter",
   theme: "dashboard-training-theme", // "light" ou "dark"
   language: "dashboard-training-language", // "en" ou "fr"
+  // true quand l'utilisateur a cliqué « Compris, ne plus afficher » sur le guide de bienvenue
+  welcomeHidden: "dashboard-training-welcome-hidden",
 };
 
 // Photo de profil : carré de 1080 px au maximum, en JPEG qualité 0,9.

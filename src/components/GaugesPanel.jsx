@@ -3,7 +3,7 @@ import Gauge from "./Gauge.jsx";
 import { HunterEmblem } from "./HunterRankAndTitle.jsx";
 import NenHexagon from "./NenHexagon.jsx";
 import NenHelpModal from "./NenHelpModal.jsx";
-import { CHALLENGES, NEN_TYPES } from "../config.js";
+import { NEN_TYPES } from "../config.js";
 import { formatRecord } from "../utils/format.js";
 import { getAffinity } from "../utils/nen.js";
 import { useTranslation } from "../hooks/useTranslation.js";
@@ -123,48 +123,6 @@ export default function GaugesPanel({ stats, inModal = false }) {
             }
           />
         ))}
-      </ul>
-
-      {/* Défis de l'Association : débloqués (✓) ou encore verrouillés (🔒) */}
-      <h3>
-        {t("challengesPanel.title")}{" "}
-        <span className="gauge-hint">
-          {t("challengesPanel.count", {
-            n: stats.unlockedChallenges.length,
-            total: CHALLENGES.length,
-          })}
-        </span>
-      </h3>
-      <ul className="challenge-list">
-        {CHALLENGES.map((id) => {
-          const unlocked = stats.unlockedChallenges.includes(id);
-          return (
-            <li
-              key={id}
-              className={"challenge" + (unlocked ? " is-unlocked" : "")}
-            >
-              <span className="challenge-icon" aria-hidden="true">
-                {unlocked ? "✓" : "🔒"}
-              </span>
-              <span className="challenge-text">
-                <strong>{t("challenges." + id + ".name")}</strong>
-                <span className="visually-hidden">
-                  {" "}
-                  (
-                  {t(
-                    unlocked
-                      ? "challengesPanel.unlocked"
-                      : "challengesPanel.locked",
-                  )}
-                  )
-                </span>
-                <span className="challenge-desc">
-                  {t("challenges." + id + ".text")}
-                </span>
-              </span>
-            </li>
-          );
-        })}
       </ul>
 
       {/* Le bouton est le seul moyen d'ouvrir la modale d'explication */}

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Modal from "./Modal.jsx";
+import PhotoCropper from "./PhotoCropper.jsx";
 import { DISCIPLINES } from "../config.js";
 import { isDecimal, toNumber } from "../utils/format.js";
-import { resizePicture } from "../utils/photo.js";
+import { cropPicture, loadImage } from "../utils/photo.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Formulaire « Edit profile ». Le brouillon (draft) n'est enregistré qu'au clic sur Save.
@@ -31,6 +32,23 @@ function ProfileForm({ profile, onSave }) {
     goals: { ...profile.goals },
   }));
   const [error, setError] = useState("");
+  // Photo affichée dans le cadre : la photo enregistrée, ou celle qu'on vient de choisir
+  // (isNew). Le recadrage n'est fait qu'à l'enregistrement, à l'endroit choisi.
+  const [photoSource, setPhotoSource] = useState(() =>
+    profile.photo ? { src: profile.photo, isNew: false } : null,
+  );
+  const crop = useRef(null); // { area: { x, y, side }, isDefault }
+  const [saving, setSaving] = useState(false);
+
+  // Une photo choisie est lue depuis une « URL d'objet » : on la libère quand on change
+  // de photo ou qu'on ferme la fenêtre
+  useEffect(() => {
+    return () => {
+      if (photoSource?.isNew) {
+        URL.revokeObjectURL(photoSource.src);
+      }
+    };
+  }, [photoSource]);
 
   const discipline = DISCIPLINES[draft.discipline];
   const hasWeighted = discipline?.movements.some(
@@ -64,13 +82,41 @@ function ProfileForm({ profile, onSave }) {
       event.target.value = "";
       return;
     }
+    const src = URL.createObjectURL(picture);
     try {
-      update("photo", await resizePicture(picture));
+      await loadImage(src); // vérifie que le navigateur sait lire la photo
+      crop.current = null;
+      setPhotoSource({ src, isNew: true });
     } catch (pictureError) {
       console.error(pictureError);
+      URL.revokeObjectURL(src);
       setError(t("profileModal.photoFormat"));
-      event.target.value = "";
     }
+    // Permet de rechoisir le même fichier
+    event.target.value = "";
+  }
+
+  function removePicture() {
+    crop.current = null;
+    setPhotoSource(null);
+  }
+
+  // Photo à enregistrer : on découpe le carré choisi dans le cadre. Une photo déjà
+  // enregistrée qu'on n'a ni déplacée ni zoomée est gardée telle quelle.
+  async function getFinalPhoto() {
+    if (!photoSource) {
+      return "";
+    }
+    if (!photoSource.isNew && (!crop.current || crop.current.isDefault)) {
+      return photoSource.src;
+    }
+    const image = await loadImage(photoSource.src);
+    const area = crop.current?.area ?? {
+      x: (image.width - Math.min(image.width, image.height)) / 2,
+      y: (image.height - Math.min(image.width, image.height)) / 2,
+      side: Math.min(image.width, image.height),
+    };
+    return cropPicture(image, area);
   }
 
   // Vérifie le formulaire. Renvoie le code d'une erreur (clé profileModal.errors.<code>),
@@ -115,11 +161,21 @@ function ProfileForm({ profile, onSave }) {
     return "";
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const errorCode = validate();
     if (errorCode) {
       setError(t("profileModal.errors." + errorCode));
+      return;
+    }
+    let photo;
+    setSaving(true);
+    try {
+      photo = await getFinalPhoto();
+    } catch (pictureError) {
+      console.error(pictureError);
+      setError(t("profileModal.photoFormat"));
+      setSaving(false);
       return;
     }
     // "17,5" est enregistré "17.5" : même écriture partout (carte, jauges)
@@ -134,6 +190,7 @@ function ProfileForm({ profile, onSave }) {
       );
     onSave({
       ...draft,
+      photo,
       records: withDot(draft.records),
       goals: withDot(draft.goals),
       lastname: draft.lastname.trim(),
@@ -151,11 +208,14 @@ function ProfileForm({ profile, onSave }) {
   return (
     <form id="profile-form" noValidate onSubmit={handleSubmit}>
       <div className="label-input-container">
-        {draft.photo && (
-          <img
-            src={draft.photo}
-            alt={t("profileModal.preview")}
-            className="modal-preview"
+        {/* key : nouvelle photo = cadre remis à zéro (centrée, sans zoom) */}
+        {photoSource && (
+          <PhotoCropper
+            key={photoSource.src}
+            src={photoSource.src}
+            onChange={(area, isDefault) => {
+              crop.current = { area, isDefault };
+            }}
           />
         )}
         {/* Le vrai champ fichier est caché : on touche le bouton (label) pour ouvrir
@@ -170,17 +230,13 @@ function ProfileForm({ profile, onSave }) {
         <label htmlFor="id-picture" className="btn-picture">
           <span aria-hidden="true">📷 </span>
           {t(
-            draft.photo
+            photoSource
               ? "profileModal.changePicture"
               : "profileModal.choosePicture",
           )}
         </label>
-        {draft.photo && (
-          <button
-            type="button"
-            className="btn-link"
-            onClick={() => update("photo", "")}
-          >
+        {photoSource && (
+          <button type="button" className="btn-link" onClick={removePicture}>
             {t("profileModal.removePicture")}
           </button>
         )}
@@ -341,7 +397,10 @@ function ProfileForm({ profile, onSave }) {
         {error}
       </p>
 
-      <button type="submit">{t("profileModal.save")}</button>
+      {/* Désactivé pendant le recadrage de la photo (évite un double enregistrement) */}
+      <button type="submit" disabled={saving}>
+        {t("profileModal.save")}
+      </button>
     </form>
   );
 }

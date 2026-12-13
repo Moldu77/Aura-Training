@@ -15,7 +15,8 @@ export default function ThemeToggle({ theme, onChange }) {
       <span className="theme-toggle-track" aria-hidden="true">
         <span className="theme-toggle-thumb">{isDark ? "☾" : "☀"}</span>
       </span>
-      {t("theme.dark")}
+      {/* Le texte est caché à l'œil sur téléphone, mais reste lu par les lecteurs d'écran */}
+      <span className="theme-toggle-label">{t("theme.dark")}</span>
     </button>
   );
 }

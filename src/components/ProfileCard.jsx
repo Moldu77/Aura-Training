@@ -3,10 +3,17 @@ import { formatRecord, getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Carte de profil façon « licence de Hunter » : photo, badge, rang, titre, infos et records
-export default function ProfileCard({ profile, stats, onEdit }) {
+// titleId = titre affiché (celui choisi dans « Titres et défis », ou le titre actuel)
+export default function ProfileCard({
+  profile,
+  stats,
+  titleId,
+  onEdit,
+  onOpenTitles,
+}) {
   const { t } = useTranslation();
   const discipline = getDiscipline(profile);
-  // Rang (E à S) calculé à partir du niveau d'aura, et titre : « Maître du Nen ★★ »
+  // Rang (E à S) calculé à partir du niveau d'aura, étoiles et spécialité
   const { rank, title } = stats;
   const fullName = (profile.firstname + " " + profile.lastname).trim();
 
@@ -56,7 +63,7 @@ export default function ProfileCard({ profile, stats, onEdit }) {
         {/* Rang de E à S (emblème) + titre de Hunter, étoiles et spécialité */}
         <HunterRankAndTitle
           rank={rank}
-          title={t("titles.main." + title.main)}
+          title={t("titles.main." + titleId)}
           stars={title.stars}
           specialty={t("titles.specialty." + title.specialty)}
           auraLevel={stats.aura}
@@ -82,14 +89,25 @@ export default function ProfileCard({ profile, stats, onEdit }) {
         ))}
       </dl>
 
-      <button
-        type="button"
-        className="btn-edit-profile"
-        aria-haspopup="dialog"
-        onClick={onEdit}
-      >
-        {t("profileCard.edit")}
-      </button>
+      <div className="card-actions">
+        <button
+          type="button"
+          className="btn-edit-profile"
+          aria-haspopup="dialog"
+          onClick={onEdit}
+        >
+          {t("profileCard.edit")}
+        </button>
+        <button
+          type="button"
+          className="btn-titles"
+          aria-haspopup="dialog"
+          onClick={onOpenTitles}
+        >
+          <span aria-hidden="true">🏆 </span>
+          {t("profileCard.titles")}
+        </button>
+      </div>
     </article>
   );
 }

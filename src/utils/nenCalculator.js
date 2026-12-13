@@ -12,7 +12,12 @@
      0 = pas de course), repsGoal (reps / semaine, utilisé si distanceGoal = 0).
    - mouvements principaux : ceux de la discipline, PR = records, objectif = goals. */
 
-import { CHALLENGES, DISCIPLINES, NEN_TYPES } from "../config.js";
+import {
+  CHALLENGES,
+  DISCIPLINES,
+  HUNTER_TITLES,
+  NEN_TYPES,
+} from "../config.js";
 import {
   getDiscipline,
   getGoal,
@@ -322,6 +327,25 @@ export function calculateNenStats(
       best,
     },
   };
+}
+
+/* ===== Titres débloqués et titre choisi ===== */
+
+// Titres débloqués : ceux déjà débloqués + le titre atteint maintenant.
+// Renvoie une NOUVELLE liste, dans l'ordre de HUNTER_TITLES.
+export function checkUnlockedTitles(currentTitle, unlockedTitles = []) {
+  return HUNTER_TITLES.filter(
+    (id, index) =>
+      index === 0 || id === currentTitle || unlockedTitles.includes(id),
+  );
+}
+
+// Titre affiché sur la licence : celui choisi par l'utilisateur s'il est débloqué,
+// sinon (choix « automatique ») le titre atteint maintenant
+export function getDisplayedTitle(currentTitle, unlockedTitles, selectedTitle) {
+  return selectedTitle && unlockedTitles.includes(selectedTitle)
+    ? selectedTitle
+    : currentTitle;
 }
 
 /* ===== Défis ===== */

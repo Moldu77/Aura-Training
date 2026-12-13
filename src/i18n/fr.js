@@ -26,6 +26,47 @@ const fr = {
     reset: "Effacer toutes les données",
     confirmReset:
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
+    guide: "Revoir le guide",
+  },
+  // Modale de bienvenue (première ouverture de l'app)
+  welcome: {
+    title: "Bienvenue, futur Hunter !",
+    intro: "Voici comment fonctionne ton Dashboard Training, en 3 étapes.",
+    stepCount: "Étape {n} sur {total}",
+    stepsLabel: "Étapes du guide",
+    goToStep: "Aller à l'étape {n}",
+    previous: "← Précédent",
+    next: "Suivant →",
+    dismiss: "Compris, ne plus afficher",
+    steps: {
+      profile: {
+        title: "1. Crée ta carte de profil",
+        points: [
+          "Appuie sur « Modifier le profil » sous ta licence de Hunter.",
+          "Renseigne ton nom, ton âge, ta taille, ton poids et ta discipline.",
+          "Ajoute une photo depuis ta galerie ou l'appareil photo, puis fais-la glisser et zoome pour la cadrer.",
+          "Note tes records (PR) et tes objectifs : ils servent au calcul de tes stats.",
+        ],
+      },
+      planning: {
+        title: "2. Suis ton planning d'entraînement",
+        points: [
+          "Choisis ta semaine, puis ton jour avec les onglets Lun… Dim. Rien ne change tout seul.",
+          "Pour chaque exercice : séries, répétitions, charge et RPE prévus, puis ta charge et ton RPE réels.",
+          "Coche chaque série terminée : la carte de l'exercice se replie. Touche-la pour la rouvrir.",
+          "Coche « Fait » quand la séance est finie. Tu peux aussi importer ton programme depuis Google Sheets.",
+        ],
+      },
+      hunter: {
+        title: "3. Monte en rang : titres et défis",
+        points: [
+          "Tes séances calculent tes stats Nen (Ten, Zetsu, Ren, Hatsu) et ton type d'aura, visibles dans « Stats ».",
+          "Ton niveau d'aura donne ton rang, de E à S, affiché sur ta licence.",
+          "Ta progression débloque des titres : un titre gagné reste à toi, même si tes stats baissent.",
+          "Ouvre « Titres et défis » sur ta licence pour choisir ton titre et suivre les 12 défis de l'Association.",
+        ],
+      },
+    },
   },
 
   units: {
@@ -109,6 +150,7 @@ const fr = {
     auraLevel: "Niveau d'aura {n}",
     records: "Records personnels",
     edit: "Modifier le profil",
+    titles: "Titres et défis",
   },
 
   profileModal: {
@@ -117,6 +159,11 @@ const fr = {
     choosePicture: "Choisir ta photo",
     changePicture: "Changer ta photo",
     removePicture: "Retirer la photo",
+    zoom: "Zoom",
+    cropHint:
+      "Fais glisser la photo pour la placer dans le cadre. Pince ou utilise le zoom pour l'agrandir.",
+    cropAria:
+      "Position de la photo : fais-la glisser, ou utilise les flèches du clavier (+ et - pour zoomer)",
     wrongFile: "Choisis une image (JPEG, PNG, WebP…).",
     photoFormat:
       "Ce format de photo ne peut pas être lu ici. Choisis une photo JPEG ou PNG " +
@@ -314,6 +361,25 @@ const fr = {
       bodybuilding: "Hunter Sculpteur",
     },
     stars: { one: "{n} étoile", other: "{n} étoiles" },
+    // Condition pour débloquer chaque titre (modale « Titres et défis »)
+    conditions: {
+      candidate: "Au départ.",
+      provisional:
+        "Au moins 2 semaines complètes (toutes les séances « Fait »).",
+      licensed: "Ten ≥ 50 et Zetsu ≥ 50.",
+      nenMaster: "Niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70.",
+      floorMaster: "Rang A ou S et Hatsu ≥ 90.",
+    },
+  },
+
+  titlesModal: {
+    title: "Titres et défis",
+    titlesLegend: "Ton titre de Hunter",
+    titlesHint:
+      "Choisis le titre affiché sur ta licence. Un titre atteint une fois reste débloqué, même si tes stats baissent.",
+    auto: "Automatique",
+    autoDesc: "Ton meilleur titre du moment : {title}.",
+    current: "actuel",
   },
 
   challengesPanel: {
@@ -442,7 +508,7 @@ const fr = {
     titlesText:
       "Affiché sur ta licence : titre, étoiles et spécialité de ta discipline (Hunter de " +
       "Bêtes en powerlifting, Blacklist Hunter en streetlifting, Hunter Sculpteur en " +
-      "bodybuilding). Le premier titre dont tu remplis les conditions est le tien :",
+      "bodybuilding). Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres et défis » :",
     titles: [
       { term: "Floor Master", text: " : rang A ou S et Hatsu ≥ 90." },
       {
@@ -473,7 +539,7 @@ const fr = {
     ],
     challengesText:
       "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
-      "restent débloqués. La liste est en bas des stats.",
+      "restent débloqués. Retrouve-les dans « Titres et défis », sur ta licence.",
   },
 };
 

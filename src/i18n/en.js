@@ -28,6 +28,47 @@ const en = {
     reset: "Reset all data",
     confirmReset:
       "Delete your profile and all your sessions from this browser?",
+    guide: "Show the guide again",
+  },
+  // Welcome modal (first time the app is opened)
+  welcome: {
+    title: "Welcome, future Hunter!",
+    intro: "Here is how your Dashboard Training works, in 3 steps.",
+    stepCount: "Step {n} of {total}",
+    stepsLabel: "Guide steps",
+    goToStep: "Go to step {n}",
+    previous: "← Previous",
+    next: "Next →",
+    dismiss: "Got it, don't show again",
+    steps: {
+      profile: {
+        title: "1. Create your profile card",
+        points: [
+          "Tap “Edit profile” under your Hunter license.",
+          "Fill in your name, age, height, weight and discipline.",
+          "Add a picture from your gallery or camera, then drag and zoom to frame it.",
+          "Enter your records (PR) and goals: they are used to compute your stats.",
+        ],
+      },
+      planning: {
+        title: "2. Follow your training plan",
+        points: [
+          "Pick your week, then your day with the Mon… Sun tabs. Nothing changes on its own.",
+          "For each exercise: planned sets, reps, load and RPE, then your actual load and RPE.",
+          "Check each finished set: the exercise card folds up. Tap it to open it again.",
+          "Check “Done” when the session is over. You can also import your plan from Google Sheets.",
+        ],
+      },
+      hunter: {
+        title: "3. Rank up: titles and challenges",
+        points: [
+          "Your sessions compute your Nen stats (Ten, Zetsu, Ren, Hatsu) and your aura type, shown in “Stats”.",
+          "Your aura level gives your rank, from E to S, shown on your license.",
+          "Your progress unlocks titles: a title you earned stays yours, even if your stats drop.",
+          "Open “Titles & challenges” on your license to pick your title and follow the 12 Association challenges.",
+        ],
+      },
+    },
   },
 
   // Unités qui changent au pluriel
@@ -113,6 +154,7 @@ const en = {
     auraLevel: "Aura level {n}",
     records: "Personal records",
     edit: "Edit profile",
+    titles: "Titles & challenges",
   },
 
   profileModal: {
@@ -120,6 +162,11 @@ const en = {
     preview: "Preview of the chosen photo",
     choosePicture: "Choose your picture",
     changePicture: "Change your picture",
+    zoom: "Zoom",
+    cropHint:
+      "Drag the photo to place it in the frame. Pinch or use the zoom to enlarge it.",
+    cropAria:
+      "Photo position: drag it, or use the arrow keys (+ and - to zoom)",
     removePicture: "Remove the picture",
     wrongFile: "Please choose a picture (JPEG, PNG, WebP…).",
     photoFormat:
@@ -314,6 +361,24 @@ const en = {
       bodybuilding: "Sculptor Hunter",
     },
     stars: { one: "{n} star", other: "{n} stars" },
+    // Condition to unlock each title ("Titles & challenges" modal)
+    conditions: {
+      candidate: "To start with.",
+      provisional: 'At least 2 complete weeks (every session "Done").',
+      licensed: "Ten ≥ 50 and Zetsu ≥ 50.",
+      nenMaster: "Aura level ≥ 75, Ren ≥ 70 and Hatsu ≥ 70.",
+      floorMaster: "Rank A or S and Hatsu ≥ 90.",
+    },
+  },
+
+  titlesModal: {
+    title: "Titles & challenges",
+    titlesLegend: "Your Hunter title",
+    titlesHint:
+      "Choose the title shown on your license. A title reached once stays unlocked, even if your stats drop.",
+    auto: "Automatic",
+    autoDesc: "Your best title right now: {title}.",
+    current: "current",
   },
 
   challengesPanel: {
@@ -442,7 +507,7 @@ const en = {
     titlesText:
       "Shown on your license: title, stars and the specialty of your discipline (Beast " +
       "Hunter in powerlifting, Blacklist Hunter in streetlifting, Sculptor Hunter in " +
-      "bodybuilding). The first title whose conditions you meet is yours:",
+      'bodybuilding). By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles & challenges":',
     titles: [
       { term: "Floor Master", text: ": rank A or S and Hatsu ≥ 90." },
       {
@@ -470,7 +535,7 @@ const en = {
     ],
     challengesText:
       "The 12 Association challenges unlock by themselves when you complete them, and " +
-      "stay unlocked. The list is at the bottom of the stats.",
+      'stay unlocked. Find them in "Titles & challenges", on your license.',
   },
 };
 

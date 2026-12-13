@@ -7,6 +7,8 @@ import InstallButton from "./components/InstallButton.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import LanguageSwitch from "./components/LanguageSwitch.jsx";
 import Modal from "./components/Modal.jsx";
+import HunterTitlesModal from "./components/HunterTitlesModal.jsx";
+import WelcomeModal from "./components/WelcomeModal.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
@@ -19,6 +21,8 @@ import {
 import {
   calculateNenStats,
   checkUnlockedChallenges,
+  checkUnlockedTitles,
+  getDisplayedTitle,
 } from "./utils/nenCalculator.js";
 import {
   createDefaultHunterProgress,
@@ -57,6 +61,16 @@ export default function App() {
   // depuis le lien « Stats » du menu (même limite que les cartes d'exercice : 720px)
   const isPhone = useMediaQuery("(max-width: 719px)");
   const [statsOpen, setStatsOpen] = useState(false);
+  // Modale « Titres et défis » (ouverte depuis la licence)
+  const [titlesOpen, setTitlesOpen] = useState(false);
+  // Guide de bienvenue : affiché à chaque visite tant que l'utilisateur n'a pas
+  // cliqué « Compris, ne plus afficher » (choix mémorisé sur l'appareil)
+  const [welcomeHidden, setWelcomeHidden] = useLocalStorage(
+    STORAGE_KEYS.welcomeHidden,
+    () => false,
+    (saved) => saved === true,
+  );
+  const [welcomeOpen, setWelcomeOpen] = useState(() => !welcomeHidden);
   // Thème clair (papier) ou sombre, mémorisé sur l'appareil
   const [theme, setTheme] = useLocalStorage(
     STORAGE_KEYS.theme,
@@ -114,6 +128,32 @@ export default function App() {
         : { ...current, unlockedChallenges: unlocked };
     });
   }, [planning.weeks, profile, setHunterProgress]);
+
+  // Titres : le titre atteint maintenant est débloqué pour toujours
+  const currentTitle = stats.title.main;
+  useEffect(() => {
+    setHunterProgress((current) => {
+      const unlocked = checkUnlockedTitles(
+        currentTitle,
+        current.unlockedTitles,
+      );
+      return sameList(unlocked, current.unlockedTitles)
+        ? current
+        : { ...current, unlockedTitles: unlocked };
+    });
+  }, [currentTitle, setHunterProgress]);
+
+  // Titre affiché sur la licence : celui choisi, sinon le titre actuel
+  const displayedTitle = getDisplayedTitle(
+    currentTitle,
+    hunterProgress.unlockedTitles,
+    hunterProgress.selectedTitle,
+  );
+
+  // Choix du titre dans « Titres et défis » (null = automatique)
+  function selectTitle(titleId) {
+    setHunterProgress((current) => ({ ...current, selectedTitle: titleId }));
+  }
 
   // Profil enregistré : on compare avec l'ancien pour détecter un nouveau PR
   function saveProfile(newProfile) {
@@ -179,7 +219,9 @@ export default function App() {
         <ProfileCard
           profile={profile}
           stats={stats}
+          titleId={displayedTitle}
           onEdit={() => setProfileModalOpen(true)}
+          onOpenTitles={() => setTitlesOpen(true)}
         />
         {profileSaveError && (
           <p className="form-error storage-error" role="alert">
@@ -201,6 +243,28 @@ export default function App() {
           <GaugesPanel stats={stats} inModal />
         </Modal>
 
+        <HunterTitlesModal
+          open={titlesOpen}
+          onClose={() => setTitlesOpen(false)}
+          currentTitle={currentTitle}
+          unlockedTitles={hunterProgress.unlockedTitles}
+          selectedTitle={hunterProgress.selectedTitle}
+          onSelectTitle={selectTitle}
+          unlockedChallenges={hunterProgress.unlockedChallenges}
+        />
+
+        {/* Rendu seulement quand il est ouvert : il repart de l'étape 1 à chaque ouverture */}
+        {welcomeOpen && (
+          <WelcomeModal
+            open
+            onClose={() => setWelcomeOpen(false)}
+            onDismiss={() => {
+              setWelcomeHidden(true);
+              setWelcomeOpen(false);
+            }}
+          />
+        )}
+
         <ProfileModal
           open={profileModalOpen}
           profile={profile}
@@ -211,6 +275,14 @@ export default function App() {
 
       <footer className="site-footer">
         <p>{t("app.footer")}</p>
+        {/* Rouvre le guide de bienvenue, même après « ne plus afficher » */}
+        <button
+          type="button"
+          className="btn-link btn-guide"
+          onClick={() => setWelcomeOpen(true)}
+        >
+          {t("app.guide")}
+        </button>
         <button type="button" className="btn-link" onClick={resetAllData}>
           {t("app.reset")}
         </button>

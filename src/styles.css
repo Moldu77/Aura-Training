@@ -423,16 +423,70 @@ body.modal-open {
   outline-offset: 2px;
 }
 
-.modal-preview {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border: 3px solid var(--ink);
-  border-radius: var(--radius);
+/* ===== Cadre pour placer la photo de profil (modale « Modifier le profil ») ===== */
+.photo-cropper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-.modal-preview[hidden] {
-  display: none;
+/* Le cadre carré : ce qui est visible ici est exactement ce qui sera gardé */
+.photo-crop-frame {
+  position: relative;
+  width: min(240px, 100%);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #2b2820;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none; /* le doigt déplace la photo, pas la page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.photo-crop-frame:active {
+  cursor: grabbing;
+}
+
+.photo-crop-frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* La photo est centrée dans le cadre, puis décalée et agrandie par le style en ligne */
+.photo-crop-frame img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Curseur de zoom : « Zoom » à gauche, le curseur prend le reste de la largeur */
+#profile-form .photo-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(240px, 100%);
+  margin: 10px 0 0;
+}
+
+#profile-form .photo-zoom input {
+  flex: 1;
+  padding: 0;
+  accent-color: var(--accent);
+  background: none;
+  border: none;
+}
+
+.photo-crop-hint {
+  max-width: 260px;
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-muted);
 }
 
 /* Tant qu'il n'y a pas d'image, on cache l'icône "image cassée" */
@@ -488,11 +542,17 @@ body.modal-open {
   color: var(--gold);
 }
 
-/* Bouton modifier */
+/* Boutons de la licence : « Modifier le profil » et « Titres et défis » */
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
 .btn-edit-profile {
   display: block;
   width: 100%;
-  margin-top: 24px;
   padding: 10px;
   font: inherit;
   font-weight: 800;
@@ -506,8 +566,153 @@ body.modal-open {
   cursor: pointer;
 }
 
-.btn-edit-profile:hover {
+.btn-edit-profile:hover,
+.welcome-dismiss:hover {
   filter: brightness(1.1);
+}
+
+/* ===== Guide de bienvenue (première ouverture) ===== */
+.welcome-intro {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+}
+
+/* L'étape affichée : encadré façon case de manga */
+.welcome-step {
+  padding: 14px 16px;
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+}
+
+.welcome-count {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.welcome-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.welcome-icon {
+  font-size: 1.4rem;
+}
+
+.welcome-step ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.45;
+}
+
+.welcome-step li::marker {
+  color: var(--gold);
+}
+
+/* Points + boutons collés en bas de la modale (le marge négative couvre le padding
+   du bas de .modal-content, pour que le texte qui défile ne passe pas dessous) */
+.welcome-actions {
+  position: sticky;
+  bottom: -28px;
+  margin: 0 -24px -28px;
+  padding: 0 24px 20px;
+  background: var(--panel-bg);
+}
+
+/* Points des étapes : 3 petits ronds, celui de l'étape affichée rempli */
+.welcome-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 0 6px;
+}
+
+.welcome-dot {
+  /* zone de clic de 28 px, rond visible de 10 px */
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  background: radial-gradient(circle, var(--text-muted) 0 3px, transparent 4px);
+  border: none;
+}
+
+.welcome-dot[aria-pressed="true"] {
+  background: radial-gradient(circle, var(--gold) 0 5px, transparent 6px);
+}
+
+.welcome-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.welcome-nav button {
+  flex: 1;
+  min-height: 40px;
+}
+
+/* « Compris, ne plus afficher » : même bouton doré que « Modifier le profil » */
+.welcome-dismiss {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #16130f;
+  background: #e3c46b; /* doré clair dans les deux thèmes : texte foncé bien lisible */
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+
+.welcome-dismiss:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.btn-guide:hover {
+  color: var(--text);
+}
+
+/* « Titres et défis » : contour doré, plus discret que « Modifier le profil » */
+.btn-titles {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn-titles:hover {
+  background: rgba(227, 196, 107, 0.1);
+}
+
+.btn-titles:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .btn-edit-profile:focus-visible,
@@ -1692,6 +1897,85 @@ button:focus-visible,
   color: var(--text-muted);
 }
 
+/* ===== Modale « Titres et défis » ===== */
+.titles-modal h3 {
+  margin: 24px 0 12px;
+}
+
+.title-choice {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.title-choice legend {
+  padding: 0;
+  font-weight: 800;
+}
+
+.title-choice-hint {
+  margin: 4px 0 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Un titre = une grande carte à toucher, la case ronde à gauche */
+.title-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.title-option input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--gold);
+}
+
+/* Titre choisi : cadre doré */
+.title-option:has(input:checked) {
+  background: rgba(201, 167, 74, 0.1);
+  border-color: var(--gold);
+}
+
+.title-option.is-locked {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.title-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title-option-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Petite étiquette « actuel » à côté du titre atteint maintenant */
+.title-badge {
+  margin-left: 8px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--on-ink);
+  background: var(--ink);
+  border-radius: var(--radius);
+}
+
 /* ===== Défis de l'Association ===== */
 .challenge-list {
   display: flex;
@@ -1859,7 +2143,7 @@ button:focus-visible,
     margin: 16px 0 10px;
   }
 
-  .btn-edit-profile {
+  .card-actions {
     margin-top: 16px;
   }
 }
@@ -1881,6 +2165,13 @@ button:focus-visible,
 
   .modal-content {
     padding: 24px 16px;
+  }
+
+  /* Mêmes marges que .modal-content ci-dessus */
+  .welcome-actions {
+    bottom: -24px;
+    margin: 0 -16px -24px;
+    padding: 0 16px 16px;
   }
 }
 
@@ -1909,7 +2200,7 @@ button:focus-visible,
   .card-infos,
   .card-presentation h3,
   .card-pr,
-  .btn-edit-profile {
+  .card-actions {
     grid-column: 2;
   }
 
@@ -1917,7 +2208,7 @@ button:focus-visible,
     margin-top: 20px;
   }
 
-  .btn-edit-profile {
+  .card-actions {
     margin-top: 20px;
   }
 }
@@ -2163,6 +2454,92 @@ button:focus-visible,
 
 .language-switch button[aria-pressed="false"]:hover {
   background: rgba(255, 255, 255, 0.18);
+}
+
+/* Téléphone : réglages discrets (langue + thème) dans une petite capsule translucide */
+@media (max-width: 719px) {
+  .site-header {
+    gap: 10px;
+  }
+
+  .header-actions {
+    gap: 4px;
+    padding: 2px 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+  }
+
+  /* Langue : « EN · FR », la langue active en doré, l'autre estompée */
+  .language-switch {
+    align-items: center;
+    border: none;
+  }
+
+  .language-switch button {
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .language-switch button + button {
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .language-switch button[aria-pressed="true"] {
+    color: #e3c46b;
+    background: transparent;
+  }
+
+  /* Thème : seulement le petit rail, sans bordure ni texte visible */
+  .theme-toggle {
+    min-height: 32px;
+    padding: 0 8px;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0;
+  }
+
+  .theme-toggle:hover {
+    background: transparent;
+  }
+
+  .theme-toggle:hover .theme-toggle-track {
+    outline: none;
+  }
+
+  .theme-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .theme-toggle-track {
+    width: 32px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .theme-toggle-thumb {
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    font-size: 0.55rem;
+    color: var(--header-bg);
+    background: #fff;
+  }
+
+  .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
+    transform: translateX(14px);
+    color: #fff;
+    background: var(--header-bg);
+  }
 }
 
 .storage-error {

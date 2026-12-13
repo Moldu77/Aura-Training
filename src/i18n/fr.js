@@ -22,7 +22,7 @@ const fr = {
     storageFull:
       "Stockage plein : ton profil n'a pas pu être enregistré. Essaie une photo plus légère.",
     footer:
-      "Dashboard Training · V2 (React) · Données enregistrées sur cet appareil (localStorage)",
+      "Nen Training · V2 (React) · Données enregistrées sur cet appareil (localStorage)",
     reset: "Effacer toutes les données",
     confirmReset:
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
@@ -43,7 +43,7 @@ const fr = {
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
     title: "Bienvenue, futur Hunter !",
-    intro: "Voici comment fonctionne ton Dashboard Training, en 3 étapes.",
+    intro: "Voici comment fonctionne Nen Training, en 3 étapes.",
     stepCount: "Étape {n} sur {total}",
     stepsLabel: "Étapes du guide",
     goToStep: "Aller à l'étape {n}",
@@ -254,6 +254,7 @@ const fr = {
   },
 
   day: {
+    share: "Partager en Story",
     done: "Fait",
     doneAria: "{day}, terminé",
     restDay: "Jour de repos",
@@ -601,6 +602,50 @@ const fr = {
     challengesText:
       "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
       "restent débloqués. Retrouve-les dans « Titres, emblèmes et défis », sur ta licence.",
+  },
+  story: {
+    title: "Partager en Story",
+    templatesLabel: "Modèle de sticker",
+    templates: {
+      compact: "Compact",
+      license: "Licence Hunter",
+      aura: "Jauge d'Aura",
+    },
+    previewLabel: "Aperçu du sticker « {template} » (fond transparent)",
+    sessionOf: "Séance du {day}",
+    pr: "★ PR",
+    volume: "Volume",
+    sets: "Séries",
+    aura: "Aura",
+    intensity: "Intensité",
+    rpe: "RPE {n}",
+    bodyweight: "PDC",
+    more: { one: "+ {n} autre exercice", other: "+ {n} autres exercices" },
+    auraLevel: "Aura Nen · Rang {rank}",
+    summary: "{kg} kg · {n} séries",
+    watermark: "Nen Training · Hunter Licence",
+    watermarkShort: "Nen Training",
+    platforms: {
+      instagram: "Instagram",
+      tiktok: "TikTok",
+      facebook: "Facebook",
+    },
+    copy: "Copier le sticker",
+    close: "Fermer",
+    working: "Création de l'image…",
+    copied: "Sticker copié ! Colle-le dans ta Story.",
+    downloaded: "Image téléchargée : ajoute-la à ta Story comme sticker.",
+    // Sur ordinateur, après l'ouverture du réseau dans un nouvel onglet
+    computerHint: {
+      instagram:
+        "Image enregistrée ✓ Instagram s'ouvre dans un nouvel onglet : clique sur « Créer » et choisis l'image. (Les Stories ne se publient que depuis l'appli du téléphone.)",
+      tiktok:
+        "Image enregistrée ✓ TikTok s'ouvre dans un nouvel onglet : choisis l'image dans la page de publication.",
+      facebook:
+        "Image enregistrée ✓ Facebook s'ouvre dans un nouvel onglet : choisis « Story photo » puis l'image.",
+    },
+    failed: "Impossible de créer l'image. Réessaie.",
+    shareText: "{session} terminée : {kg} kg soulevés 💪",
   },
 };
 

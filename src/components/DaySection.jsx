@@ -89,6 +89,7 @@ function describeExercise(exercise, t) {
 // Un jour de la semaine : nom de séance + tableau d'exercices modifiable
 // - onChangeTitle(texte), onChangeExercise(ligne, champ, valeur)
 // - onAddExercise(), onDeleteExercise(ligne), onToggleDone(coché)
+// - onShare() : ouvre le partage en Story (jour terminé)
 // - focusRow : ligne qui doit recevoir le curseur (nouvel exercice), sinon null
 export default function DaySection({
   day,
@@ -99,6 +100,7 @@ export default function DaySection({
   onAddExercise,
   onDeleteExercise,
   onToggleDone,
+  onShare,
 }) {
   const { t } = useTranslation();
   // Un exercice terminé (toutes les séries cochées) s'aplatit en une barre.
@@ -176,6 +178,15 @@ export default function DaySection({
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          className="btn-story-share"
+          aria-haspopup="dialog"
+          onClick={onShare}
+        >
+          <span aria-hidden="true">✦ </span>
+          {t("day.share")}
+        </button>
       </section>
     );
   }

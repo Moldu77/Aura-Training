@@ -77,8 +77,8 @@ function getCheckedSets(exercise, dayDone) {
   return Array.from({ length: count }, () => set);
 }
 
-// Toutes les séries cochées d'un jour
-function getDaySets(day) {
+// Toutes les séries cochées d'un jour (aussi utilisé par le résumé de séance à partager)
+export function getDaySets(day) {
   return day.exercises.flatMap((exercise) =>
     getCheckedSets(exercise, Boolean(day.done)),
   );

@@ -141,8 +141,9 @@ export default function HunterEmblem({
   const coreId = "emblem-core-" + uid;
   const sheenId = "emblem-sheen-" + uid;
 
+  // <span> (et non <div>) : l'emblème peut être placé dans un paragraphe
   return (
-    <div
+    <span
       className={
         className +
         " emblem-" +
@@ -316,6 +317,6 @@ export default function HunterEmblem({
           />
         )}
       </svg>
-    </div>
+    </span>
   );
 }

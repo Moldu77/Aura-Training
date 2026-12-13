@@ -10,6 +10,7 @@ import Modal from "./components/Modal.jsx";
 import HunterTitlesModal from "./components/HunterTitlesModal.jsx";
 import WelcomeModal from "./components/WelcomeModal.jsx";
 import AdminCodeModal from "./components/AdminCodeModal.jsx";
+import StoryShareModal from "./components/StoryShareModal.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
@@ -83,6 +84,8 @@ export default function App() {
     (saved) => saved === true,
   );
   const [adminCodeOpen, setAdminCodeOpen] = useState(false);
+  // Partage en Story : { day, dayIndex } du jour terminé à partager, sinon null
+  const [storyDay, setStoryDay] = useState(null);
 
   function handleSecretGesture() {
     if (isAdmin) {
@@ -228,7 +231,7 @@ export default function App() {
     // Tous les composants à l'intérieur peuvent lire la langue avec useTranslation()
     <LanguageContext.Provider value={translation}>
       <header className="site-header">
-        <h1>Dashboard Training</h1>
+        <h1>Nen Training</h1>
         <nav aria-label={t("nav.label")}>
           <ul>
             <li>
@@ -289,7 +292,11 @@ export default function App() {
         )}
 
         <div className="dashboard-grid">
-          <SessionsPanel planning={planning} setPlanning={setPlanning} />
+          <SessionsPanel
+            planning={planning}
+            setPlanning={setPlanning}
+            onShare={(day, dayIndex) => setStoryDay({ day, dayIndex })}
+          />
           {!isPhone && <GaugesPanel stats={stats} />}
         </div>
 
@@ -316,6 +323,19 @@ export default function App() {
           isAdmin={isAdmin}
           unlockedChallenges={hunterProgress.unlockedChallenges}
         />
+
+        {storyDay && (
+          <StoryShareModal
+            onClose={() => setStoryDay(null)}
+            day={storyDay.day}
+            dayIndex={storyDay.dayIndex}
+            profile={profile}
+            stats={stats}
+            titleId={displayedTitle}
+            emblemId={displayedEmblem}
+            isAdmin={isAdmin}
+          />
+        )}
 
         {/* Rendu seulement quand il est ouvert : il repart de l'étape 1 à chaque ouverture */}
         {welcomeOpen && (

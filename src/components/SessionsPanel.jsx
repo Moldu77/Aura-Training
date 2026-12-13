@@ -16,7 +16,8 @@ import {
 } from "../utils/planning.js";
 
 // Tableau des séances : navigation entre les semaines, import Google Sheets, 7 jours
-export default function SessionsPanel({ planning, setPlanning }) {
+// onShare(jour, numéroDuJour) : partage en Story d'un jour terminé
+export default function SessionsPanel({ planning, setPlanning, onShare }) {
   const { t, language } = useTranslation();
   const [newExercise, setNewExercise] = useState(null); // { day, row } du dernier ajout
   // Jour choisi dans les onglets : 0 (lundi) à 6 (dimanche), lundi au premier lancement.
@@ -207,6 +208,7 @@ export default function SessionsPanel({ planning, setPlanning }) {
           dayIndex={shownDay}
           focusRow={newExercise?.day === shownDay ? newExercise.row : null}
           onToggleDone={(done) => toggleDone(shownDay, done)}
+          onShare={() => onShare(day, shownDay)}
           onChangeTitle={(title) =>
             updateDay(shownDay, (current) => ({ ...current, title }))
           }

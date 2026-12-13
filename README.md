@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏋️ Dashboard Training
+# 🏋️ Nen Training
 
 **Ton planning d'entraînement, façon fiche de personnage.**
 _Your training planner, character-sheet style._
@@ -15,7 +15,7 @@ _Your training planner, character-sheet style._
 
 ### ✨ C'est quoi ?
 
-Dashboard Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
+Nen Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
 
 - 🪪 une **licence de Hunter** : ta carte de profil (photo, emblème de discipline, rang, titre, infos, records)
 - 📅 un **planning de séances** éditable, semaine par semaine et jour par jour
@@ -200,7 +200,7 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 
 ### ✨ What is it?
 
-Dashboard Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
+Nen Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
 
 - 🪪 a **Hunter license**: your profile card (photo, discipline emblem, rank, title, info, records)
 - 📅 an editable **training plan**, week by week and day by day

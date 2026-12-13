@@ -19,8 +19,8 @@ export default defineConfig({
         "template-program.csv",
       ],
       manifest: {
-        name: "Dashboard Training",
-        short_name: "Training",
+        name: "Nen Training",
+        short_name: "Nen Training",
         description:
           "Training planner, character-sheet style, with Nen-inspired stats.",
         lang: "en",

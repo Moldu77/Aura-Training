@@ -24,7 +24,7 @@ const en = {
     storageFull:
       "Storage is full: your profile could not be saved. Try a smaller picture.",
     footer:
-      "Dashboard Training · V2 (React) · Data saved on this device (localStorage)",
+      "Nen Training · V2 (React) · Data saved on this device (localStorage)",
     reset: "Reset all data",
     confirmReset:
       "Delete your profile and all your sessions from this browser?",
@@ -45,7 +45,7 @@ const en = {
   // Welcome modal (first time the app is opened)
   welcome: {
     title: "Welcome, future Hunter!",
-    intro: "Here is how your Dashboard Training works, in 3 steps.",
+    intro: "Here is how Nen Training works, in 3 steps.",
     stepCount: "Step {n} of {total}",
     stepsLabel: "Guide steps",
     goToStep: "Go to step {n}",
@@ -254,6 +254,7 @@ const en = {
   },
 
   day: {
+    share: "Share to Story",
     done: "Done",
     doneAria: "{day}, done",
     restDay: "Rest day",
@@ -596,6 +597,51 @@ const en = {
     challengesText:
       "The 12 Association challenges unlock by themselves when you complete them, and " +
       'stay unlocked. Find them in "Titles, emblems & challenges", on your license.',
+  },
+  story: {
+    title: "Share to Story",
+    templatesLabel: "Sticker template",
+    templates: {
+      compact: "Compact",
+      license: "Hunter Licence",
+      aura: "Aura Gauge",
+    },
+    previewLabel:
+      'Preview of the "{template}" sticker (transparent background)',
+    sessionOf: "{day} session",
+    pr: "★ PR",
+    volume: "Volume",
+    sets: "Sets",
+    aura: "Aura",
+    intensity: "Intensity",
+    rpe: "RPE {n}",
+    bodyweight: "BW",
+    more: { one: "+ {n} more exercise", other: "+ {n} more exercises" },
+    auraLevel: "Nen Aura · Rank {rank}",
+    summary: "{kg} kg · {n} sets",
+    watermark: "Nen Training · Hunter Licence",
+    watermarkShort: "Nen Training",
+    platforms: {
+      instagram: "Instagram",
+      tiktok: "TikTok",
+      facebook: "Facebook",
+    },
+    copy: "Copy sticker",
+    close: "Close",
+    working: "Creating the image…",
+    copied: "Sticker copied! Paste it into your Story.",
+    downloaded: "Image downloaded: add it to your Story as a sticker.",
+    // On a computer, after the network opens in a new tab
+    computerHint: {
+      instagram:
+        'Image saved ✓ Instagram opens in a new tab: click "Create" and pick the image. (Stories can only be posted from the phone app.)',
+      tiktok:
+        "Image saved ✓ TikTok opens in a new tab: pick the image on the upload page.",
+      facebook:
+        'Image saved ✓ Facebook opens in a new tab: choose "Photo story" then the image.',
+    },
+    failed: "Couldn't create the image. Try again.",
+    shareText: "{session} done: {kg} kg lifted 💪",
   },
 };
 

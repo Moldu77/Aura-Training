@@ -1,0 +1,358 @@
+import { useMemo, useRef, useState } from "react";
+import { toBlob } from "html-to-image";
+import Modal from "./Modal.jsx";
+import HunterEmblem from "./HunterEmblem.jsx";
+import { summarizeSession } from "../utils/story.js";
+import { useTranslation } from "../hooks/useTranslation.js";
+
+// Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
+const TEMPLATES = ["compact", "license", "aura"];
+const PRINCIPLES = ["ten", "zetsu", "ren", "hatsu"];
+// Boutons des réseaux :
+// - téléphone : feuille de partage du système (on y choisit l'appli)
+// - ordinateur : l'image est enregistrée et le site du réseau s'ouvre dans un onglet
+const PLATFORMS = ["instagram", "tiktok", "facebook"];
+const PLATFORM_URLS = {
+  instagram: "https://www.instagram.com/",
+  tiktok: "https://www.tiktok.com/upload",
+  facebook: "https://www.facebook.com/stories/create",
+};
+
+// Écran tactile (téléphone, tablette) : c'est là que les applis sont installées
+function isTouchDevice() {
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+// Icône de l'app (même fichier que l'icône du téléphone), en signature du sticker
+const APP_ICON = import.meta.env.BASE_URL + "icon.png";
+
+// Signature : icône + nom de l'app
+function Watermark({ text }) {
+  return (
+    <div className="stk-watermark">
+      <img src={APP_ICON} alt="" width="16" height="16" />
+      <span>{text}</span>
+    </div>
+  );
+}
+
+// PNG transparent en haute définition (×3) du sticker affiché
+function makeStickerBlob(node) {
+  return toBlob(node, {
+    cacheBust: true,
+    pixelRatio: 3,
+    backgroundColor: null, // vraie transparence autour du sticker
+  }).then((blob) => {
+    if (!blob) throw new Error("empty image");
+    return blob;
+  });
+}
+
+// Fenêtre « Partager en Story » d'une séance terminée.
+// Le sticker (fond transparent) est dessiné en HTML puis converti en PNG avec html-to-image.
+export default function StoryShareModal({
+  onClose,
+  day,
+  dayIndex,
+  profile,
+  stats,
+  titleId,
+  emblemId,
+  isAdmin,
+}) {
+  const { t, language } = useTranslation();
+  const stickerRef = useRef(null);
+  const [template, setTemplate] = useState("compact");
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const session = useMemo(() => summarizeSession(day, profile), [day, profile]);
+  const dayName = t("days")[dayIndex];
+  const sessionTitle = day.title || t("story.sessionOf", { day: dayName });
+  const hunterTitle = isAdmin
+    ? t("titles.admin.title")
+    : t("titles.main." + titleId);
+  const stars = isAdmin ? 3 : stats.title.stars;
+  const fullName =
+    (profile.firstname + " " + profile.lastname).trim() || "Hunter";
+  const kg = session.volume.toLocaleString(language);
+  const fileName =
+    "nen-training-" +
+    template +
+    "-" +
+    dayName
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[^a-z]/g, "") +
+    ".png";
+
+  // Télécharge le PNG (ordinateur, ou navigateur sans partage de fichiers)
+  function download(blob) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus(t("story.downloaded"));
+  }
+
+  // Partage natif du téléphone (Instagram, TikTok, Facebook… au choix dans la feuille)
+  // platform = "instagram", "tiktok", "facebook", ou rien (bouton Copier)
+  async function share(platform) {
+    // Ordinateur : l'onglet du réseau est ouvert tout de suite, pendant le clic,
+    // sinon le navigateur le bloquerait comme une fenêtre pop-up
+    const onComputer = Boolean(platform) && !isTouchDevice();
+    if (onComputer) {
+      const tab = window.open(PLATFORM_URLS[platform], "_blank");
+      if (tab) tab.opener = null; // le site ouvert ne peut pas contrôler l'app
+    }
+    setBusy(true);
+    setStatus(t("story.working"));
+    try {
+      const blob = await makeStickerBlob(stickerRef.current);
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (onComputer) {
+        download(blob);
+        setStatus(t("story.computerHint." + platform));
+      } else if (navigator.canShare?.({ files: [file] })) {
+        setStatus("");
+        await navigator.share({
+          files: [file],
+          title: "Nen Training",
+          text: t("story.shareText", { session: sessionTitle, kg }),
+        });
+      } else {
+        download(blob);
+      }
+    } catch (error) {
+      // AbortError = l'utilisateur a fermé la feuille de partage : rien à signaler
+      setStatus(error.name === "AbortError" ? "" : t("story.failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Copie le sticker dans le presse-papier (puis « Coller » dans la Story).
+  // Le ClipboardItem est créé tout de suite (Safari l'exige pendant le clic),
+  // avec l'image en promesse.
+  async function copySticker() {
+    setBusy(true);
+    setStatus(t("story.working"));
+    try {
+      const item = new ClipboardItem({
+        "image/png": makeStickerBlob(stickerRef.current),
+      });
+      await navigator.clipboard.write([item]);
+      setStatus(t("story.copied"));
+      setBusy(false);
+    } catch {
+      // Presse-papier d'images indisponible : on passe par le partage
+      setBusy(false);
+      await share();
+    }
+  }
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      titleId="story-modal-title"
+      title={t("story.title")}
+    >
+      <div className="story-share">
+        {/* Choix du modèle */}
+        <div
+          className="sticker-template-selector"
+          role="group"
+          aria-label={t("story.templatesLabel")}
+        >
+          {TEMPLATES.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={template === id}
+              onClick={() => setTemplate(id)}
+            >
+              {t("story.templates." + id)}
+            </button>
+          ))}
+        </div>
+
+        {/* Aperçu sur damier : les cases montrent les zones transparentes */}
+        <div
+          className="sticker-preview-stage"
+          role="img"
+          aria-label={t("story.previewLabel", {
+            template: t("story.templates." + template),
+          })}
+        >
+          <div
+            ref={stickerRef}
+            className={"sticker-export-node tpl-" + template}
+            aria-hidden="true"
+          >
+            {/* ----- Modèle 1 : compact ----- */}
+            {template === "compact" && (
+              <div className="stk-card stk-compact">
+                <div className="stk-compact-head">
+                  <HunterEmblem
+                    id={isAdmin ? "admin" : emblemId}
+                    className="stk-emblem"
+                  />
+                  <div className="stk-compact-titles">
+                    <span className="stk-gold-heading">{sessionTitle}</span>
+                    <span className="stk-sub-badge">
+                      {hunterTitle} {"★".repeat(stars)}
+                    </span>
+                  </div>
+                  {session.hasPr && (
+                    <span className="stk-pr-pill">{t("story.pr")}</span>
+                  )}
+                </div>
+                <div className="stk-stats">
+                  <div>
+                    <strong>{kg} kg</strong>
+                    <span>{t("story.volume")}</span>
+                  </div>
+                  <div>
+                    <strong>{session.sets}</strong>
+                    <span>{t("story.sets")}</span>
+                  </div>
+                  <div>
+                    <strong>{stats.aura}%</strong>
+                    <span>{t("story.aura")}</span>
+                  </div>
+                </div>
+                <Watermark text={t("story.watermark")} />
+              </div>
+            )}
+
+            {/* ----- Modèle 2 : carte Licence ----- */}
+            {template === "license" && (
+              <div className="stk-card stk-license">
+                <div className="stk-lic-top">
+                  <HunterEmblem
+                    id={isAdmin ? "admin" : emblemId}
+                    className="stk-emblem"
+                  />
+                  <div className="stk-compact-titles">
+                    <span className="stk-lic-name">{fullName}</span>
+                    <span className="stk-lic-rank">
+                      {hunterTitle} {"★".repeat(stars)}
+                    </span>
+                  </div>
+                  {session.hasPr && (
+                    <span className="stk-pr-pill">{t("story.pr")}</span>
+                  )}
+                </div>
+                <div className="stk-lic-session">{sessionTitle}</div>
+                <div className="stk-stats">
+                  <div>
+                    <strong>{kg} kg</strong>
+                    <span>{t("story.volume")}</span>
+                  </div>
+                  <div>
+                    <strong>{session.sets}</strong>
+                    <span>{t("story.sets")}</span>
+                  </div>
+                  <div>
+                    <strong>
+                      {session.avgRpe === null
+                        ? "—"
+                        : t("story.rpe", {
+                            n: session.avgRpe.toLocaleString(language),
+                          })}
+                    </strong>
+                    <span>{t("story.intensity")}</span>
+                  </div>
+                </div>
+                <ul className="stk-lic-exlist">
+                  {session.exercises.map((exercise, index) => (
+                    <li key={index} className="stk-lic-exrow">
+                      <span className="stk-lic-exname">
+                        {exercise.sets}× {exercise.name || "—"}
+                      </span>
+                      <span className="stk-lic-perf">
+                        {exercise.load > 0
+                          ? exercise.load.toLocaleString(language) + " kg"
+                          : t("story.bodyweight")}
+                        {exercise.reps > 0 && " × " + exercise.reps}
+                        {exercise.hasPr && (
+                          <em className="stk-pr-mini">{t("story.pr")}</em>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {session.moreExercises > 0 && (
+                  <p className="stk-more">
+                    {t("story.more", { n: session.moreExercises })}
+                  </p>
+                )}
+                <Watermark text={t("story.watermark")} />
+              </div>
+            )}
+
+            {/* ----- Modèle 3 : jauge d'Aura Nen ----- */}
+            {template === "aura" && (
+              <div className="stk-card stk-aura">
+                <HunterEmblem
+                  id={isAdmin ? "admin" : emblemId}
+                  className="stk-emblem stk-emblem-big"
+                />
+                <span className="stk-aura-score">{stats.aura}%</span>
+                <span className="stk-aura-label">
+                  {t("story.auraLevel", { rank: stats.rank })}
+                </span>
+                <div className="stk-aura-principles">
+                  {PRINCIPLES.map((id) => (
+                    <span key={id}>
+                      {id.toUpperCase()} {stats.principles[id]}%
+                    </span>
+                  ))}
+                </div>
+                <span className="stk-aura-summary">
+                  {t("story.summary", { kg, n: session.sets })}
+                </span>
+                <Watermark text={t("story.watermarkShort")} />
+              </div>
+            )}
+          </div>
+        </div>
+
+        <p className="story-status" role="status">
+          {status}
+        </p>
+
+        {/* Réseaux sociaux : ouvrent la feuille de partage du téléphone */}
+        <div className="story-social-bar">
+          {PLATFORMS.map((platform) => (
+            <button
+              key={platform}
+              type="button"
+              className={"social-share-btn " + platform}
+              onClick={() => share(platform)}
+              disabled={busy}
+            >
+              {t("story.platforms." + platform)}
+            </button>
+          ))}
+        </div>
+
+        <div className="story-bottom-actions">
+          <button
+            type="button"
+            className="story-btn-copy"
+            onClick={copySticker}
+            disabled={busy}
+          >
+            {t("story.copy")}
+          </button>
+          <button type="button" className="story-btn-close" onClick={onClose}>
+            {t("story.close")}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}

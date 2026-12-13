@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import ProfileCard from "./components/ProfileCard.jsx";
 import ProfileModal from "./components/ProfileModal.jsx";
 import SessionsPanel from "./components/SessionsPanel.jsx";
@@ -6,14 +15,13 @@ import GaugesPanel from "./components/GaugesPanel.jsx";
 import InstallButton from "./components/InstallButton.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import LanguageSwitch from "./components/LanguageSwitch.jsx";
-import Modal from "./components/Modal.jsx";
 import HunterTitlesModal from "./components/HunterTitlesModal.jsx";
-import WelcomeModal from "./components/WelcomeModal.jsx";
+import OnboardingPage from "./components/OnboardingPage.jsx";
 import AdminCodeModal from "./components/AdminCodeModal.jsx";
 import StoryShareModal from "./components/StoryShareModal.jsx";
+import LegalPage, { LEGAL_PAGES } from "./components/LegalPage.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
-import { useMediaQuery } from "./hooks/useMediaQuery.js";
 import { LanguageContext } from "./hooks/useTranslation.js";
 import {
   createTranslator,
@@ -36,6 +44,11 @@ import {
   repairPlanning,
   repairProfile,
 } from "./utils/planning.js";
+
+// Adresses des pages (routes ci-dessous)
+const ONBOARDING_PATH = "/bienvenue";
+const DASHBOARD_PATH = "/dashboard";
+const TRAINING_PATH = "/training";
 
 // Même liste ? (évite d'enregistrer une copie identique, et donc de boucler)
 function sameList(a, b) {
@@ -61,20 +74,20 @@ export default function App() {
     repairHunterProgress,
   );
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  // Sur téléphone, les stats ne sont pas dans la page : elles s'ouvrent dans une modale
-  // depuis le lien « Stats » du menu (même limite que les cartes d'exercice : 720px)
-  const isPhone = useMediaQuery("(max-width: 719px)");
-  const [statsOpen, setStatsOpen] = useState(false);
+  const navigate = useNavigate();
+  const isOnboarding = useLocation().pathname === ONBOARDING_PATH;
   // Modale « Titres et défis » (ouverte depuis la licence)
   const [titlesOpen, setTitlesOpen] = useState(false);
-  // Guide de bienvenue : affiché à chaque visite tant que l'utilisateur n'a pas
-  // cliqué « Compris, ne plus afficher » (choix mémorisé sur l'appareil)
+  // Guide de bienvenue terminé (carte de profil créée) ? Tant que non, le dashboard
+  // et le training renvoient vers /bienvenue. Clé gardée de l'ancien guide : les
+  // utilisateurs qui l'avaient déjà fermé n'ont pas à le refaire.
   const [welcomeHidden, setWelcomeHidden] = useLocalStorage(
     STORAGE_KEYS.welcomeHidden,
     () => false,
     (saved) => saved === true,
   );
-  const [welcomeOpen, setWelcomeOpen] = useState(() => !welcomeHidden);
+  // Menu Dashboard / Training : caché pendant le guide (et tant qu'il n'est pas fini)
+  const showNav = welcomeHidden && !isOnboarding;
   // Statut secret du créateur (« Président de l'Association ») : purement visuel.
   // 7 touches rapides sur l'emblème de la licence : demande le code secret pour
   // l'activer, ou le désactive directement s'il est déjà actif.
@@ -138,6 +151,18 @@ export default function App() {
     [planning, profile, unlockedChallenges],
   );
 
+  // Stats d'un autre profil (brouillon de la carte du guide) : rang et titre en direct
+  const getStatsFor = useCallback(
+    (otherProfile) =>
+      calculateNenStats(
+        planning.weeks,
+        otherProfile,
+        unlockedChallenges,
+        planning.currentWeek,
+      ),
+    [planning, unlockedChallenges],
+  );
+
   // Défis : vérifiés à chaque changement du planning (case « Fait », séries…) ou du profil
   useEffect(() => {
     setHunterProgress((current) => {
@@ -178,19 +203,21 @@ export default function App() {
     setHunterProgress((current) => ({ ...current, selectedTitle: titleId }));
   }
 
-  // Emblèmes : celui du rang actuel (et ceux d'en dessous) débloqués pour toujours
+  // Emblèmes : celui du rang actuel (et ceux d'en dessous) débloqués pour toujours,
+  // et la Couronne des Douze quand les 12 défis sont réussis
   const currentRank = stats.rank;
   useEffect(() => {
     setHunterProgress((current) => {
       const unlocked = checkUnlockedEmblems(
         currentRank,
         current.unlockedEmblems,
+        current.unlockedChallenges,
       );
       return sameList(unlocked, current.unlockedEmblems)
         ? current
         : { ...current, unlockedEmblems: unlocked };
     });
-  }, [currentRank, setHunterProgress]);
+  }, [currentRank, unlockedChallenges, setHunterProgress]);
 
   // Emblème affiché sur la licence : celui choisi, sinon celui du rang actuel
   const displayedEmblem = getDisplayedEmblem(
@@ -224,7 +251,21 @@ export default function App() {
       setProfile(createDefaultProfile());
       setPlanning(createDefaultPlanning());
       setHunterProgress(createDefaultHunterProgress());
+      // Données effacées = nouvel utilisateur : on repasse par le guide
+      setWelcomeHidden(false);
+      navigate(ONBOARDING_PATH);
     }
+  }
+
+  // Fin du guide : la carte est créée, on ouvre le dashboard
+  function finishOnboarding() {
+    setWelcomeHidden(true);
+    navigate(DASHBOARD_PATH);
+  }
+
+  // Tant que le guide n'est pas terminé, le dashboard et le training y renvoient
+  function requireOnboarding(page) {
+    return welcomeHidden ? page : <Navigate to={ONBOARDING_PATH} replace />;
   }
 
   return (
@@ -232,31 +273,19 @@ export default function App() {
     <LanguageContext.Provider value={translation}>
       <header className="site-header">
         <h1>Aura Training</h1>
-        <nav aria-label={t("nav.label")}>
-          <ul>
-            <li>
-              <a href="#profile">{t("nav.profile")}</a>
-            </li>
-            <li>
-              <a href="#sessions">{t("nav.sessions")}</a>
-            </li>
-            <li>
-              {/* Téléphone : ouvre la modale des stats. Ordinateur : descend jusqu'aux stats */}
-              <a
-                href="#gauges"
-                aria-haspopup={isPhone ? "dialog" : undefined}
-                onClick={(event) => {
-                  if (isPhone) {
-                    event.preventDefault();
-                    setStatsOpen(true);
-                  }
-                }}
-              >
-                {t("nav.stats")}
-              </a>
-            </li>
-          </ul>
-        </nav>
+        {/* Menu des pages : caché pendant le guide de bienvenue */}
+        {showNav && (
+          <nav aria-label={t("nav.label")}>
+            <ul>
+              <li>
+                <NavLink to={DASHBOARD_PATH}>{t("nav.dashboard")}</NavLink>
+              </li>
+              <li>
+                <NavLink to={TRAINING_PATH}>{t("nav.training")}</NavLink>
+              </li>
+            </ul>
+          </nav>
+        )}
         <div className="header-actions">
           <LanguageSwitch />
           <ThemeToggle theme={theme} onChange={setTheme} />
@@ -265,111 +294,148 @@ export default function App() {
       </header>
 
       <main>
-        <ProfileCard
-          profile={profile}
-          stats={stats}
-          titleId={displayedTitle}
-          emblemId={displayedEmblem}
-          onEdit={() => setProfileModalOpen(true)}
-          onOpenTitles={() => setTitlesOpen(true)}
-          isAdmin={isAdmin}
-          onSecretGesture={handleSecretGesture}
-        />
-
-        {adminCodeOpen && (
-          <AdminCodeModal
-            onClose={() => setAdminCodeOpen(false)}
-            onSuccess={() => {
-              setIsAdmin(true);
-              setAdminCodeOpen(false);
-            }}
-          />
-        )}
         {profileSaveError && (
           <p className="form-error storage-error" role="alert">
             {t("app.storageFull")}
           </p>
         )}
 
-        <div className="dashboard-grid">
-          <SessionsPanel
-            planning={planning}
-            setPlanning={setPlanning}
-            onShare={(day, dayIndex) => setStoryDay({ day, dayIndex })}
+        <Routes>
+          {/* Accueil : le dashboard (ou le guide à la première visite) */}
+          <Route
+            path="/"
+            element={
+              <Navigate
+                to={welcomeHidden ? DASHBOARD_PATH : ONBOARDING_PATH}
+                replace
+              />
+            }
           />
-          {!isPhone && <GaugesPanel stats={stats} />}
-        </div>
 
-        <Modal
-          open={isPhone && statsOpen}
-          onClose={() => setStatsOpen(false)}
-          titleId="stats-modal-title"
-          title={t("stats.title")}
-        >
-          <GaugesPanel stats={stats} inModal />
-        </Modal>
-
-        <HunterTitlesModal
-          open={titlesOpen}
-          onClose={() => setTitlesOpen(false)}
-          currentTitle={currentTitle}
-          unlockedTitles={hunterProgress.unlockedTitles}
-          selectedTitle={hunterProgress.selectedTitle}
-          onSelectTitle={selectTitle}
-          currentRank={currentRank}
-          unlockedEmblems={hunterProgress.unlockedEmblems}
-          selectedEmblem={hunterProgress.selectedEmblem}
-          onSelectEmblem={selectEmblem}
-          isAdmin={isAdmin}
-          unlockedChallenges={hunterProgress.unlockedChallenges}
-        />
-
-        {storyDay && (
-          <StoryShareModal
-            onClose={() => setStoryDay(null)}
-            day={storyDay.day}
-            dayIndex={storyDay.dayIndex}
-            profile={profile}
-            stats={stats}
-            titleId={displayedTitle}
-            emblemId={displayedEmblem}
-            isAdmin={isAdmin}
+          {/* Guide de bienvenue : 3 diapos de présentation + création de la carte */}
+          <Route
+            path={ONBOARDING_PATH}
+            element={
+              <OnboardingPage
+                profile={profile}
+                hasCard={welcomeHidden}
+                onSaveProfile={saveProfile}
+                onFinish={finishOnboarding}
+                getStats={getStatsFor}
+              />
+            }
           />
-        )}
 
-        {/* Rendu seulement quand il est ouvert : il repart de l'étape 1 à chaque ouverture */}
-        {welcomeOpen && (
-          <WelcomeModal
-            open
-            onClose={() => setWelcomeOpen(false)}
-            onDismiss={() => {
-              setWelcomeHidden(true);
-              setWelcomeOpen(false);
-            }}
+          {/* Dashboard : la licence (carte de profil) et les stats d'aura */}
+          <Route
+            path={DASHBOARD_PATH}
+            element={requireOnboarding(
+              <div className="dashboard-page">
+                <ProfileCard
+                  profile={profile}
+                  stats={stats}
+                  titleId={displayedTitle}
+                  emblemId={displayedEmblem}
+                  onEdit={() => setProfileModalOpen(true)}
+                  onOpenTitles={() => setTitlesOpen(true)}
+                  isAdmin={isAdmin}
+                  onSecretGesture={handleSecretGesture}
+                />
+                <div className="dashboard-stats">
+                  <GaugesPanel stats={stats} />
+                </div>
+
+                {adminCodeOpen && (
+                  <AdminCodeModal
+                    onClose={() => setAdminCodeOpen(false)}
+                    onSuccess={() => {
+                      setIsAdmin(true);
+                      setAdminCodeOpen(false);
+                    }}
+                  />
+                )}
+
+                <HunterTitlesModal
+                  open={titlesOpen}
+                  onClose={() => setTitlesOpen(false)}
+                  currentTitle={currentTitle}
+                  unlockedTitles={hunterProgress.unlockedTitles}
+                  selectedTitle={hunterProgress.selectedTitle}
+                  onSelectTitle={selectTitle}
+                  currentRank={currentRank}
+                  unlockedEmblems={hunterProgress.unlockedEmblems}
+                  selectedEmblem={hunterProgress.selectedEmblem}
+                  onSelectEmblem={selectEmblem}
+                  isAdmin={isAdmin}
+                  unlockedChallenges={hunterProgress.unlockedChallenges}
+                  sex={profile.sex}
+                />
+
+                <ProfileModal
+                  open={profileModalOpen}
+                  profile={profile}
+                  onClose={() => setProfileModalOpen(false)}
+                  onSave={saveProfile}
+                />
+              </div>,
+            )}
           />
-        )}
 
-        <ProfileModal
-          open={profileModalOpen}
-          profile={profile}
-          onClose={() => setProfileModalOpen(false)}
-          onSave={saveProfile}
-        />
+          {/* Training : le planning d'entraînement (et le partage en story) */}
+          <Route
+            path={TRAINING_PATH}
+            element={requireOnboarding(
+              <div className="training-page">
+                <SessionsPanel
+                  planning={planning}
+                  setPlanning={setPlanning}
+                  onShare={(day, dayIndex) => setStoryDay({ day, dayIndex })}
+                />
+
+                {storyDay && (
+                  <StoryShareModal
+                    onClose={() => setStoryDay(null)}
+                    day={storyDay.day}
+                    dayIndex={storyDay.dayIndex}
+                    profile={profile}
+                    stats={stats}
+                    titleId={displayedTitle}
+                    emblemId={displayedEmblem}
+                    isAdmin={isAdmin}
+                  />
+                )}
+              </div>,
+            )}
+          />
+
+          <Route
+            path={LEGAL_PAGES.legal}
+            element={<LegalPage page="legal" />}
+          />
+          <Route
+            path={LEGAL_PAGES.privacy}
+            element={<LegalPage page="privacy" />}
+          />
+          {/* Adresse inconnue : retour à l'accueil */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <footer className="site-footer">
         <p>{t("app.footer")}</p>
-        {/* Rouvre le guide de bienvenue, même après « ne plus afficher » */}
-        <button
-          type="button"
-          className="btn-link btn-guide"
-          onClick={() => setWelcomeOpen(true)}
-        >
-          {t("app.guide")}
-        </button>
+        {/* Rouvre le guide de bienvenue (pas pendant le guide lui-même) */}
+        {!isOnboarding && (
+          <Link to={ONBOARDING_PATH} className="btn-link btn-guide">
+            {t("app.guide")}
+          </Link>
+        )}
         <button type="button" className="btn-link" onClick={resetAllData}>
           {t("app.reset")}
         </button>
+        <nav className="footer-legal" aria-label={t("app.legalNav")}>
+          <Link to={LEGAL_PAGES.legal}>{t("app.legalLink")}</Link>
+          <Link to={LEGAL_PAGES.privacy}>{t("app.privacyLink")}</Link>
+        </nav>
       </footer>
     </LanguageContext.Provider>
   );

@@ -1,6 +1,7 @@
 /* Données du profil et du planning : valeurs par défaut et calculs */
 
 import {
+  ALL_EMBLEMS,
   DAYS_IN_WEEK,
   HUNTER_EMBLEMS,
   HUNTER_TITLES,
@@ -26,6 +27,22 @@ export function createDefaultProfile() {
     sessionsGoal: 5, // objectif de séances par semaine (Ten)
     distanceGoal: 30, // objectif de course par semaine en km (Émission), 0 = pas de course
     repsGoal: 150, // objectif de reps par semaine (Émission quand distanceGoal = 0)
+  };
+}
+
+// Profil vierge : point de départ du formulaire du guide de bienvenue (1re visite),
+// pour que chacun crée sa propre carte au lieu de modifier le profil de démo
+export function createBlankProfile() {
+  return {
+    ...createDefaultProfile(),
+    lastname: "",
+    firstname: "",
+    age: "",
+    height: "",
+    weight: "",
+    sex: "",
+    discipline: "",
+    records: {},
   };
 }
 
@@ -57,10 +74,10 @@ export function repairHunterProgress(progress) {
     selectedTitle: HUNTER_TITLES.includes(progress?.selectedTitle)
       ? progress.selectedTitle
       : null,
-    unlockedEmblems: HUNTER_EMBLEMS.filter(
+    unlockedEmblems: ALL_EMBLEMS.filter(
       (id, index) => index === 0 || emblems.includes(id),
     ),
-    selectedEmblem: HUNTER_EMBLEMS.includes(progress?.selectedEmblem)
+    selectedEmblem: ALL_EMBLEMS.includes(progress?.selectedEmblem)
       ? progress.selectedEmblem
       : null,
   };

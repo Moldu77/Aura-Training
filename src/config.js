@@ -110,6 +110,11 @@ export const HUNTER_TITLES = [
 // Atteindre un rang débloque son emblème et ceux d'en dessous, pour toujours.
 export const HUNTER_EMBLEMS = ["E", "D", "C", "B", "A", "S"];
 
+// Emblème spécial « Couronne des Douze » : débloqué en réussissant les 12 défis.
+// ALL_EMBLEMS : tous les emblèmes qu'on peut débloquer, dans l'ordre d'affichage.
+export const LEGEND_EMBLEM = "legend";
+export const ALL_EMBLEMS = [...HUNTER_EMBLEMS, LEGEND_EMBLEM];
+
 // Les 12 défis de l'Association des Hunters, détectés automatiquement
 // (règles dans utils/nenCalculator.js, noms et descriptions : clés challenges.<id> dans src/i18n)
 export const CHALLENGES = [

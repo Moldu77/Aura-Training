@@ -1,3 +1,4 @@
+import { copyFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -6,10 +7,23 @@ import { VitePWA } from "vite-plugin-pwa";
 // La variable BASE_PATH est fournie par le déploiement automatique (voir .github/workflows).
 const base = process.env.BASE_PATH || "/";
 
+// GitHub Pages ne connaît que les vrais fichiers : ouvrir directement
+// /Aura-Training/mentions-legales renverrait une erreur 404. On copie donc index.html
+// en 404.html : GitHub l'affiche pour toute adresse inconnue, l'app démarre et
+// React Router affiche la bonne page.
+const githubPagesFallback = {
+  name: "github-pages-404",
+  apply: "build",
+  closeBundle() {
+    copyFileSync("dist/index.html", "dist/404.html");
+  },
+};
+
 export default defineConfig({
   base,
   plugins: [
     react(),
+    githubPagesFallback,
     VitePWA({
       registerType: "autoUpdate", // nouvelle version = mise à jour automatique
       includeAssets: [
@@ -49,6 +63,9 @@ export default defineConfig({
         // Sans ça, ouvrir le modèle .csv sur téléphone (où le téléchargement est souvent
         // remplacé par une ouverture de page) renvoyait la page d'accueil de l'app.
         navigateFallbackDenylist: [/\.csv$/],
+        // Hors ligne, toutes les pages (/, /mentions-legales…) sont servies par
+        // index.html (comportement par défaut) : 404.html n'a pas besoin du cache.
+        globIgnores: ["**/404.html"],
       },
     }),
   ],

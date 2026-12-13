@@ -9,6 +9,9 @@ import { useId } from "react";
    5 A  + couronne de laurier                                      + orbite rapide (2,6 s) + gemmes qui scintillent
    6 S  + seconde orbite intérieure + 4 étincelles                 + double orbite inversée + étincelles
    7 Président : comme le rang S, avec le kanji 心
+   8 Couronne des Douze (les 12 défis réussis) : comme le rang S, couleurs d'aurore
+     (turquoise, violet, émeraude), couronne de 12 gemmes qui scintillent tour à tour
+     (une par défi) et « XII » au centre
    Les animations sont dans styles.css (classes emblem-…) : transform et opacity seulement,
    pour rester fluides sur téléphone. */
 export const EMBLEM_STYLES = {
@@ -79,7 +82,23 @@ export const EMBLEM_STYLES = {
     glow: "rgba(255, 215, 0, 0.65)",
     level: 7,
   },
+  legend: {
+    // Couronne des Douze : aurore turquoise, violette et émeraude
+    metal: ["#ecfeff", "#5eead4", "#7c3aed"],
+    gem: "#34d399",
+    gemDark: "#065f46",
+    letter: ["#f0fdfa", "#5eead4"],
+    orbit: "#f0abfc",
+    glow: "rgba(94, 234, 212, 0.7)",
+    level: 8,
+  },
 };
+
+// Couronne des Douze : 12 petites gemmes en cercle (une par défi), rayon 57
+const TWELVE = Array.from({ length: 12 }, (_, index) => {
+  const angle = (index * Math.PI) / 6 - Math.PI / 2; // la 1re en haut
+  return [60 + 57 * Math.cos(angle), 60 + 57 * Math.sin(angle)];
+});
 
 // Les 4 gemmes cardinales (haut, droite, bas, gauche)
 const GEMS = [
@@ -133,6 +152,7 @@ export default function HunterEmblem({
 }) {
   const style = EMBLEM_STYLES[id] ?? EMBLEM_STYLES.E;
   const isAdmin = id === "admin";
+  const isLegend = id === "legend";
   const level = style.level;
   // useId : des identifiants uniques (plusieurs emblèmes dans la page)
   const uid = useId().replace(/:/g, "");
@@ -285,7 +305,25 @@ export default function HunterEmblem({
           </g>
         )}
 
-        {/* 9. Médaillon central : lettre du rang, ou kanji 心 (« cœur ») du Président */}
+        {/* 8 bis. Couronne de 12 gemmes, une par défi (Couronne des Douze) */}
+        {isLegend && (
+          <g className="emblem-twelve">
+            {TWELVE.map(([cx, cy], index) => (
+              <polygon
+                key={index}
+                // Scintillement à tour de rôle, comme une ronde autour de l'emblème
+                style={{ animationDelay: index * 0.2 + "s" }}
+                points={`${cx},${cy - 3.2} ${cx + 3.2},${cy} ${cx},${cy + 3.2} ${cx - 3.2},${cy}`}
+                fill={style.gem}
+                stroke={style.letter[0]}
+                strokeWidth="0.8"
+              />
+            ))}
+          </g>
+        )}
+
+        {/* 9. Médaillon central : lettre du rang, kanji 心 (« cœur ») du Président,
+            ou « XII » de la Couronne des Douze */}
         <polygon
           points="60,38 82,60 60,82 38,60"
           fill={`url(#${coreId})`}
@@ -301,11 +339,11 @@ export default function HunterEmblem({
           stroke="rgba(0, 0, 0, 0.7)"
           strokeWidth="1.4"
           paintOrder="stroke"
-          fontSize={isAdmin ? "23" : "24"}
+          fontSize={isAdmin ? "23" : isLegend ? "15" : "24"}
           fontWeight="900"
           fontFamily="system-ui, -apple-system, sans-serif"
         >
-          {isAdmin ? "心" : id}
+          {isAdmin ? "心" : isLegend ? "XII" : id}
         </text>
 
         {/* Reflet argenté par-dessus le losange (rang C et plus) */}

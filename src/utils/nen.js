@@ -37,6 +37,23 @@ export function readRpe(value) {
   return sum / numbers.length;
 }
 
+// Fourchette d'un RPE prévu : "8" -> 7,5 à 8,5 (tolérance d'un demi-point),
+// "6-7" -> 6 à 7 (la fourchette elle-même). null si rien n'est écrit.
+export function readRpeRange(value) {
+  const numbers = (
+    String(value)
+      .replace(/(\d),(\d)/g, "$1.$2")
+      .match(/\d+(\.\d+)?/g) ?? []
+  ).map(Number);
+  if (numbers.length === 0) {
+    return null;
+  }
+  if (numbers.length === 1) {
+    return { min: numbers[0] - 0.5, max: numbers[0] + 0.5 };
+  }
+  return { min: Math.min(...numbers), max: Math.max(...numbers) };
+}
+
 // Distance en km d'une case « Reps » : "5 km" -> 5, "400 m" -> 0.4, "8-10" -> 0
 export function readDistance(value) {
   const text = String(value).toLowerCase().replace(",", ".");

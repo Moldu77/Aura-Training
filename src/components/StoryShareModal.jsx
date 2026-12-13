@@ -6,6 +6,7 @@ import { summarizeSession } from "../utils/story.js";
 import { formatDuration } from "../utils/run.js";
 import { getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { getAdminKey, getTitleKey } from "../utils/nenCalculator.js";
 
 // Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
 const TEMPLATES = ["compact", "license", "aura"];
@@ -75,9 +76,10 @@ export default function StoryShareModal({
   const session = useMemo(() => summarizeSession(day, profile), [day, profile]);
   const dayName = t("days")[dayIndex];
   const sessionTitle = day.title || t("story.sessionOf", { day: dayName });
+  // Titre accordé au sexe du profil (« Traqueuse Certifiée »…)
   const hunterTitle = isAdmin
-    ? t("titles.admin.title")
-    : t("titles.main." + titleId);
+    ? t(getAdminKey("title", profile.sex))
+    : t(getTitleKey(titleId, profile.sex));
   const stars = isAdmin ? 3 : stats.title.stars;
   const fullName =
     (profile.firstname + " " + profile.lastname).trim() || t("story.anonymous");

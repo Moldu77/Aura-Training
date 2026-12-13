@@ -7,9 +7,8 @@ const fr = {
   },
   nav: {
     label: "Navigation principale",
-    profile: "Profil",
-    sessions: "Séances",
-    stats: "Stats",
+    dashboard: "Dashboard",
+    training: "Training",
   },
   theme: {
     dark: "Mode sombre",
@@ -27,6 +26,111 @@ const fr = {
     confirmReset:
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
     guide: "Revoir le guide",
+    legalNav: "Informations légales",
+    legalLink: "Mentions légales",
+    privacyLink: "Confidentialité (RGPD)",
+  },
+  // Pages « Mentions légales » et « Confidentialité (RGPD) », ouvertes depuis le pied de page
+  legalPages: {
+    back: "Retour à l'app",
+    updated: "Dernière mise à jour : 13 décembre 2026",
+    otherPages: "Autres informations légales",
+    legal: {
+      title: "Mentions légales",
+      sections: [
+        {
+          title: "Éditeur",
+          paragraphs: [
+            "Aura Training est un projet personnel et non commercial, édité par un particulier sous le pseudonyme « Moldu77 ».",
+            "Comme le permet l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), l'éditeur, qui n'agit pas à titre professionnel, ne publie pas son identité. Ses coordonnées sont connues de l'hébergeur.",
+            "Directeur de la publication : l'éditeur (Moldu77).",
+          ],
+        },
+        {
+          title: "Contact",
+          paragraphs: [
+            "Pour toute question, signalement ou demande : ouvre un ticket (« issue ») sur le dépôt du projet : https://github.com/Moldu77/Aura-Training/issues",
+          ],
+        },
+        {
+          title: "Hébergeur",
+          paragraphs: [
+            "Le site est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis : https://github.com",
+          ],
+        },
+        {
+          title: "Propriété intellectuelle",
+          paragraphs: [
+            "Le code source du site est public et consultable sur GitHub. Les textes, le design, le logo et les emblèmes d'Aura Training appartiennent à l'éditeur : leur reproduction sans autorisation est interdite.",
+            "Les références de rang viennent de classements publics : Official Streetlifting (https://rankings.officialstreetlifting.com/) et OpenIPF (https://www.openipf.org/). Ces données restent la propriété de leurs auteurs.",
+            "Les photos et les contenus que tu ajoutes dans l'app restent les tiens : ils ne quittent pas ton appareil.",
+          ],
+        },
+        {
+          title: "Responsabilité",
+          paragraphs: [
+            "Les stats, rangs et titres sont donnés à titre indicatif, pour te motiver. Ils ne remplacent pas l'avis d'un médecin ni d'un coach. Tu t'entraînes sous ta propre responsabilité : écoute ton corps et fais-toi accompagner si besoin.",
+            "L'éditeur fait de son mieux pour que le site fonctionne et que ses informations soient justes, sans pouvoir le garantir. Il n'est pas responsable du contenu des sites externes vers lesquels pointent les liens.",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      title: "Confidentialité et données personnelles (RGPD)",
+      intro:
+        "En bref : tes données restent sur ton appareil. Aura Training n'a ni compte, ni serveur, ni base de données : l'éditeur ne voit, ne collecte et ne vend aucune de tes informations.",
+      sections: [
+        {
+          title: "Responsable du traitement",
+          paragraphs: [
+            "L'éditeur du site (voir les mentions légales), joignable sur https://github.com/Moldu77/Aura-Training/issues",
+          ],
+        },
+        {
+          title: "Données utilisées par l'app",
+          paragraphs: [
+            "Profil : nom, prénom, âge, taille, poids, sexe, discipline, photo et records (PR).",
+            "Entraînement : planning, séances, charges, RPE, courses, défis et titres débloqués.",
+            "Réglages : langue, thème, jour affiché, lien du tableur Google Sheets et option d'import automatique.",
+            "Le sexe et le poids servent uniquement à choisir ta catégorie pour calculer tes rangs (voir le bouton ⓘ du profil). Rien n'est envoyé ailleurs.",
+          ],
+        },
+        {
+          title: "Où sont-elles enregistrées ?",
+          paragraphs: [
+            "Uniquement dans le stockage local (localStorage) de ton navigateur, sur ton appareil. Elles ne sont jamais envoyées à l'éditeur. Elles sont propres à chaque appareil et navigateur.",
+            "Ce stockage est nécessaire au fonctionnement de l'app : il ne demande donc pas de consentement (article 82 de la loi Informatique et Libertés).",
+          ],
+        },
+        {
+          title: "Cookies et mesure d'audience",
+          paragraphs: [
+            "Aucun cookie, aucune publicité, aucune mesure d'audience, aucun traceur.",
+          ],
+        },
+        {
+          title: "Services tiers",
+          paragraphs: [
+            "Hébergement : comme tout site, GitHub Pages reçoit des données techniques (adresse IP, navigateur) pour afficher les pages et assurer la sécurité. Voir la politique de GitHub : https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
+            "Import Google Sheets (seulement si tu l'utilises) : ton navigateur télécharge directement ton tableur depuis Google, qui reçoit alors ton adresse IP. Voir la politique de Google : https://policies.google.com/privacy",
+            "Partage en story (seulement si tu l'utilises) : l'image est créée sur ton appareil. Elle n'est envoyée qu'au réseau social que tu choisis (Instagram, TikTok, Facebook), selon ses propres règles.",
+          ],
+        },
+        {
+          title: "Durée de conservation",
+          paragraphs: [
+            "Tes données restent sur ton appareil tant que tu ne les effaces pas. Safari peut effacer celles d'un site non installé après 7 jours sans visite.",
+          ],
+        },
+        {
+          title: "Tes droits",
+          paragraphs: [
+            "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
+            "Pour toute question, contacte l'éditeur (voir plus haut). Tu peux aussi adresser une réclamation à la CNIL : https://www.cnil.fr",
+          ],
+        },
+      ],
+    },
   },
   // Code secret du statut « Grand Architecte »
   adminCode: {
@@ -42,42 +146,50 @@ const fr = {
   },
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
-    title: "Bienvenue, futur Traqueur !",
-    intro: "Voici comment fonctionne Aura Training, en 3 étapes.",
+    title: "Bienvenue dans l'Ordre !",
     stepCount: "Étape {n} sur {total}",
     stepsLabel: "Étapes du guide",
     goToStep: "Aller à l'étape {n}",
     previous: "← Précédent",
     next: "Suivant →",
-    dismiss: "Compris, ne plus afficher",
+    finish: "Terminé",
     steps: {
-      profile: {
-        title: "1. Crée ta carte de profil",
+      app: {
+        title: "1. Aura Training, c'est quoi ?",
         points: [
-          "Appuie sur « Modifier le profil » sous ta licence de Traqueur.",
-          "Renseigne ton nom, ton âge, ta taille, ton poids, ton sexe et ta discipline.",
-          "Ajoute une photo depuis ta galerie ou l'appareil photo, puis fais-la glisser et zoome pour la cadrer.",
-          "Note tes records (PR) : ils sont comparés aux classements mondiaux de ta catégorie pour calculer tes stats.",
+          "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
+          "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
+          "Tes données restent sur ton appareil : pas de compte, pas de serveur.",
+          "Installe l'app sur ton téléphone : elle marche même sans réseau.",
         ],
       },
       planning: {
-        title: "2. Suis ton planning d'entraînement",
+        title: "2. Suis ton planning (page Training)",
         points: [
           "Choisis ta semaine, puis ton jour avec les onglets Lun… Dim. Rien ne change tout seul.",
           "Pour chaque exercice : séries, répétitions, charge et RPE prévus, puis ta charge et ton RPE réels.",
-          "Coche chaque série terminée : la carte de l'exercice se replie. Touche-la pour la rouvrir.",
-          "Coche « Fait » quand la séance est finie. Tu peux aussi importer ton programme depuis Google Sheets.",
+          "Coche chaque série terminée, puis « Fait » quand la séance est finie. Tu peux la partager en story.",
+          "Tu peux aussi importer ton programme depuis Google Sheets.",
         ],
       },
       hunter: {
-        title: "3. Monte en rang : titres et défis",
+        title: "3. Monte en rang (page Dashboard)",
         points: [
-          "Tes séances calculent tes stats d'aura (Flux, Calme, Surge, Signature) et ton type, visibles dans « Stats ».",
-          "Ton niveau d'aura donne ton rang, de E à S, affiché sur ta licence.",
-          "Ta progression débloque des titres : un titre gagné reste à toi, même si tes stats baissent.",
-          "Ouvre « Titres, emblèmes et défis » sur ta licence pour choisir ton titre et ton emblème, et suivre les 12 défis de l'Ordre.",
+          "Tes séances calculent tes stats d'aura (Flux, Calme, Surge, Signature) et ton type.",
+          "Tes PR sont comparés aux classements mondiaux de ta catégorie : ton rang va de E à S.",
+          "Ta progression débloque des titres, des emblèmes et 12 défis : ce qui est gagné reste à toi.",
+          "Dernière étape : crée ta carte de profil !",
         ],
       },
+    },
+    card: {
+      title: "4. Crée ta carte de profil",
+      intro:
+        "Voici ta licence : touche un champ pour le remplir. Tu pourras tout modifier plus tard depuis le dashboard.",
+      missing: "Encore à remplir : {fields}.",
+      ready:
+        "Ta carte est prête ! Appuie sur « Terminé » pour ouvrir ton dashboard.",
+      chooseDiscipline: "Choisis ta discipline pour noter tes records.",
     },
   },
 
@@ -87,6 +199,7 @@ const fr = {
     rep: { one: "{n} répétition", other: "{n} répétitions" },
     exercise: { one: "{n} exercice", other: "{n} exercices" },
     years: { one: "{n} an", other: "{n} ans" },
+    yearsShort: "ans",
   },
 
   days: [
@@ -119,12 +232,12 @@ const fr = {
     transmutation: {
       name: "Polyvalence",
       alt: "Versatility",
-      divination: "Tu varies beaucoup ton entraînement.",
+      divination: "Tu touches à beaucoup d'exercices différents.",
     },
     conjuration: {
       name: "Discipline",
       alt: "Discipline",
-      divination: "Ton programme est précis et bien préparé.",
+      divination: "Tu fais tout ce qui est prévu, à la charge prévue.",
     },
     specialization: {
       name: "Transcendance",
@@ -134,7 +247,7 @@ const fr = {
     manipulation: {
       name: "Contrôle",
       alt: "Control",
-      divination: "Tu contrôles ton effort et ton rythme.",
+      divination: "Tu respectes le RPE prévu : ton effort colle au programme.",
     },
     emission: {
       name: "Endurance",
@@ -429,12 +542,23 @@ const fr = {
       provisional: "Initié d'Acier",
       candidate: "Aspirant de la Guilde",
     },
+    // Mêmes titres au féminin (profil « Femme »)
+    mainFemale: {
+      floorMaster: "Dame de l'Arène",
+      nenMaster: "Maîtresse de l'Aura",
+      licensed: "Traqueuse Certifiée",
+      provisional: "Initiée d'Acier",
+      candidate: "Aspirante de la Guilde",
+    },
     stars: { one: "{n} étoile", other: "{n} étoiles" },
     // Statut secret du créateur (licence)
     admin: {
       title: "Grand Architecte",
+      titleFemale: "Grande Architecte",
       specialty: "Créateur & Fondateur",
+      specialtyFemale: "Créatrice & Fondatrice",
       rank: "Statut : Grand Architecte de l'Ordre des Traqueurs",
+      rankFemale: "Statut : Grande Architecte de l'Ordre des Traqueurs",
     },
     // Condition pour débloquer chaque titre (modale « Titres, emblèmes et défis »)
     conditions: {
@@ -459,6 +583,7 @@ const fr = {
     emblemsHint:
       "Choisis l'emblème affiché sur ta licence. Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours.",
     autoEmblemDesc: "Celui de ton rang actuel : {rank}.",
+    autoLegendDesc: "La Couronne des Douze, tes 12 défis réussis.",
     adminEmblem:
       "Affiché sur ta licence tant que le statut de Grand Architecte est activé.",
   },
@@ -472,9 +597,23 @@ const fr = {
       A: "Or et rubis",
       S: "Or royal",
       admin: "Cœur de l'Architecte",
+      legend: "Couronne des Douze",
     },
     start: "Au départ.",
     condition: "Atteindre le rang {rank}.",
+    legendCondition: "Réussir les {n} défis de l'Ordre.",
+  },
+  // Bulle « i » à côté de « Ton emblème »
+  emblemsInfo: {
+    button: "Comment débloquer les emblèmes",
+    title: "Comment obtenir un emblème ?",
+    ranks:
+      "Emblèmes de rang (E à S) : ton rang dépend de ton niveau, calculé avec tes stats. Atteindre un rang débloque son emblème et tous ceux d'en dessous. Le E est offert dès le départ.",
+    forever:
+      "Un emblème débloqué le reste pour toujours, même si ton rang baisse ensuite.",
+    legend:
+      "Couronne des Douze : l'emblème spécial, réservé à celles et ceux qui réussissent les 12 défis de l'Ordre (liste plus bas).",
+    auto: "« Automatique » affiche l'emblème de ton rang actuel, ou la Couronne des Douze dès qu'elle est débloquée.",
   },
 
   challengesPanel: {
@@ -557,15 +696,15 @@ const fr = {
       },
       {
         term: "Polyvalence",
-        text: " : exercices différents cochés sur les 2 dernières semaines (20 = 100 %).",
+        text: " (la variété) : combien d'exercices différents tu as faits sur les 2 dernières semaines (au moins une série cochée). Un exercice refait plusieurs fois ne compte qu'une fois. 20 exercices différents = 100 %, 10 = 50 %.",
       },
       {
         term: "Discipline",
-        text: " : part des exercices de la semaine dont toutes les séries sont cochées, avec une charge réelle au moins égale à la charge prévue.",
+        text: " (suivre son programme) : un exercice est réussi quand toutes ses séries prévues sont cochées et que tu as soulevé au moins la charge prévue (charge réelle vide = charge prévue). Score = exercices réussis ÷ exercices prévus cette semaine. Exemple : 8 réussis sur 10 = 80 %.",
       },
       {
         term: "Contrôle",
-        text: " : part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8).",
+        text: " (respecter le RPE prévu) : le RPE note la difficulté d'un exercice de 1 à 10 (10 = impossible de faire une rep de plus). Pour chaque exercice fait qui a un RPE prévu, on compare ton RPE réel au RPE prévu. Il est respecté s'il est dans la fourchette prévue (« 6-7 » = de 6 à 7) ou à un demi-point près (« 8 » = de 7,5 à 8,5). RPE réel vide = respecté. Jusqu'à 3 écarts dans la semaine, tu restes à 100 %. À partir du 4e, la baisse double à chaque écart : 4 écarts = 95 %, 5 = 90 %, 6 = 80 %, 7 = 60 %, 8 = 20 %, 9 ou plus = 0 %. Aucun exercice fait avec un RPE prévu = 0 %.",
       },
       {
         term: "Transcendance",
@@ -604,19 +743,22 @@ const fr = {
       "Affiché sur ta licence avec tes étoiles. Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
     titles: [
       {
-        term: "Seigneur de l'Arène",
+        term: "Seigneur / Dame de l'Arène",
         text: " : rang A ou S et Signature ≥ 90.",
       },
       {
-        term: "Maître de l'Aura",
+        term: "Maître / Maîtresse de l'Aura",
         text: " : niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70.",
       },
-      { term: "Traqueur Certifié", text: " : Flux ≥ 50 et Calme ≥ 50." },
       {
-        term: "Initié d'Acier",
+        term: "Traqueur Certifié / Traqueuse Certifiée",
+        text: " : Flux ≥ 50 et Calme ≥ 50.",
+      },
+      {
+        term: "Initié / Initiée d'Acier",
         text: " : au moins 2 semaines complètes (toutes les séances « Fait »).",
       },
-      { term: "Aspirant de la Guilde", text: " : au départ." },
+      { term: "Aspirant / Aspirante de la Guilde", text: " : au départ." },
     ],
     starsTitle: "Étoiles",
     stars: [
@@ -654,6 +796,10 @@ const fr = {
       {
         term: "S · Or royal",
         text: " : + double orbite inversée et étincelles d'aura violette.",
+      },
+      {
+        term: "XII · Couronne des Douze",
+        text: " : emblème spécial des 12 défis réussis. Couleurs d'aurore, couronne de 12 gemmes qui scintillent tour à tour, une par défi.",
       },
     ],
     challengesText:

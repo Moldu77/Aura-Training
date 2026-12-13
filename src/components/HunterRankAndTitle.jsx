@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import HunterEmblem, { EMBLEM_STYLES } from "./HunterEmblem.jsx";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { getAdminKey } from "../utils/nenCalculator.js";
 
 // Activation secrète : 7 touches rapides sur l'emblème de la licence
 const SECRET_TAPS = 7;
@@ -20,6 +21,7 @@ export default function HunterRankAndTitle({
   auraLevel,
   isAdmin = false,
   onSecretGesture,
+  sex, // "female" : textes du statut secret au féminin
 }) {
   const { t } = useTranslation();
   // Le Président a toujours son emblème ; sinon un emblème inconnu redevient « E »
@@ -37,9 +39,9 @@ export default function HunterRankAndTitle({
     }
   }
 
-  const shownTitle = isAdmin ? t("titles.admin.title") : title;
+  const shownTitle = isAdmin ? t(getAdminKey("title", sex)) : title;
   // Sous-titre : seulement pour le statut secret (plus de spécialité par discipline)
-  const shownSpecialty = isAdmin ? t("titles.admin.specialty") : null;
+  const shownSpecialty = isAdmin ? t(getAdminKey("specialty", sex)) : null;
   // Le Président a toujours les 3 étoiles
   const shownStars = isAdmin ? 3 : stars;
 
@@ -55,7 +57,7 @@ export default function HunterRankAndTitle({
         {/* Le rang en texte, pour les lecteurs d'écran (l'emblème est décoratif) */}
         <span className="visually-hidden">
           {isAdmin
-            ? t("titles.admin.rank")
+            ? t(getAdminKey("rank", sex))
             : t("profileCard.rank") + " " + rank}
         </span>
         <div className="hunter-title-line">

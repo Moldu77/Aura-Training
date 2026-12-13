@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import App from "./App.jsx";
 import "./styles.css";
@@ -10,6 +11,10 @@ registerSW({ immediate: true });
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    {/* Routeur : chaque page a sa vraie adresse (/mentions-legales…). basename = le
+        sous-dossier de GitHub Pages (/Aura-Training/), "/" en local */}
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

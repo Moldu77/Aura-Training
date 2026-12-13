@@ -16,7 +16,9 @@
      de DISCIPLINES. L'utilisateur ne saisit plus d'objectif (profile.goals est ignoré). */
 
 import {
+  ALL_EMBLEMS,
   CHALLENGES,
+  LEGEND_EMBLEM,
   DISCIPLINES,
   HUNTER_EMBLEMS,
   HUNTER_TITLES,
@@ -29,7 +31,7 @@ import {
   toNumber,
   toPercent,
 } from "./format.js";
-import { findMovement, readDistance, readRpe } from "./nen.js";
+import { findMovement, readDistance, readRpe, readRpeRange } from "./nen.js";
 import { countReps, countSetsDone, getSetCount } from "./planning.js";
 import { getReference, getReferenceScore } from "./references.js";
 import { getRunDistance, getRunPace, isRun } from "./run.js";
@@ -38,6 +40,8 @@ const SPECIALIZATION = NEN_TYPES.findIndex(
   (type) => type.id === "specialization",
 );
 const DEFAULT_RPE = 8; // RPE prévu utilisé quand la case est vide (Zetsu)
+// Contrôle : nombre d'écarts de RPE tolérés par semaine avant que le score baisse
+export const RPE_FREE_MISSES = 3;
 const DEFAULT_REPS_GOAL = 150;
 const SMOOTHING_WEEKS = 4; // semaine actuelle + 3 précédentes
 
@@ -90,6 +94,30 @@ function getCheckedSets(exercise, dayDone) {
     actualRpe: actualRpe ?? plannedRpe,
   };
   return Array.from({ length: count }, () => set);
+}
+
+// RPE respecté : le RPE réel est dans la fourchette du RPE prévu
+// ("8" -> 7,5 à 8,5 ; "6-7" -> 6 à 7). Un RPE réel vide = le RPE prévu, donc respecté.
+function respectsRpe(exercise) {
+  const range = readRpeRange(exercise.rpe ?? "");
+  const actual = readRpe(exercise.actualRpe ?? "");
+  return (
+    !range || actual === null || (actual >= range.min && actual <= range.max)
+  );
+}
+
+// Score de Contrôle (0 à 100) selon le nombre d'exercices où le RPE n'a pas été respecté :
+// jusqu'à 3 écarts dans la semaine, rien ne change (100 %). À partir du 4e, la baisse
+// double à chaque écart : -5, -10, -20, -40, -80… (95, 90, 80, 60, 20, puis 0 %).
+// Aucun exercice fait avec un RPE prévu = rien à contrôler = 0.
+export function getControlScore(checkedExercises, misses) {
+  if (!checkedExercises) {
+    return 0;
+  }
+  if (misses <= RPE_FREE_MISSES) {
+    return 100;
+  }
+  return Math.max(0, 100 - 5 * 2 ** (misses - RPE_FREE_MISSES - 1));
 }
 
 // Toutes les séries cochées d'un jour (aussi utilisé par le résumé de séance à partager)
@@ -149,8 +177,18 @@ export function analyzeWeek(week, profile, lifts) {
         toNumber(exercise.actualLoad) >= toNumber(exercise.load)),
   ).length;
 
-  // Manipulation : séries cochées avec un RPE réel dans la zone [6, 8]
-  const controlled = rpes.filter((rpe) => rpe >= 6 && rpe <= 8).length;
+  // Manipulation (Contrôle) : exercices faits (au moins une série cochée) qui ont un
+  // RPE prévu, et combien d'entre eux n'ont pas respecté ce RPE
+  const rpeExercises = week.days.flatMap((day) =>
+    day.exercises.filter(
+      (exercise) =>
+        readRpeRange(exercise.rpe ?? "") !== null &&
+        getCheckedSets(exercise, Boolean(day.done)).length > 0,
+    ),
+  );
+  const rpeMisses = rpeExercises.filter(
+    (exercise) => !respectsRpe(exercise),
+  ).length;
 
   return {
     sets,
@@ -168,8 +206,8 @@ export function analyzeWeek(week, profile, lifts) {
     names: new Set(sets.map((set) => set.name).filter(Boolean)),
     plannedExercises: plannedExercises.length,
     fulfilled,
-    rpeSets: rpes.length,
-    controlled,
+    rpeExercises: rpeExercises.length,
+    rpeMisses,
   };
 }
 
@@ -299,7 +337,7 @@ export function calculateNenStats(
       : 0,
     transmutation: toPercent(names.size, 20),
     conjuration: toPercent(current.fulfilled, current.plannedExercises),
-    manipulation: toPercent(current.controlled, current.rpeSets),
+    manipulation: getControlScore(current.rpeExercises, current.rpeMisses),
     emission:
       distanceGoal > 0
         ? toPercent(current.distance, distanceGoal)
@@ -375,6 +413,17 @@ export function checkUnlockedTitles(currentTitle, unlockedTitles = []) {
 
 // Titre affiché sur la licence : celui choisi par l'utilisateur s'il est débloqué,
 // sinon (choix « automatique ») le titre atteint maintenant
+// Clé de traduction du nom d'un titre, accordé au sexe du profil :
+// « Traqueuse Certifiée » pour une femme, « Traqueur Certifié » sinon
+export function getTitleKey(titleId, sex) {
+  return (sex === "female" ? "titles.mainFemale." : "titles.main.") + titleId;
+}
+
+// Clé d'un texte du statut secret (title, specialty, rank), accordé au sexe
+export function getAdminKey(field, sex) {
+  return "titles.admin." + field + (sex === "female" ? "Female" : "");
+}
+
 export function getDisplayedTitle(currentTitle, unlockedTitles, selectedTitle) {
   return selectedTitle && unlockedTitles.includes(selectedTitle)
     ? selectedTitle
@@ -383,25 +432,39 @@ export function getDisplayedTitle(currentTitle, unlockedTitles, selectedTitle) {
 
 /* ===== Emblèmes débloqués et emblème choisi ===== */
 
-// Emblèmes débloqués : ceux déjà débloqués + celui du rang actuel et tous ceux
-// d'en dessous. Renvoie une NOUVELLE liste, dans l'ordre de HUNTER_EMBLEMS.
-export function checkUnlockedEmblems(currentRank, unlockedEmblems = []) {
-  const reached = HUNTER_EMBLEMS.indexOf(currentRank);
-  return HUNTER_EMBLEMS.filter(
-    (id, index) => index <= reached || unlockedEmblems.includes(id),
-  );
+// Les 12 défis sont-ils tous réussis ?
+export function hasAllChallenges(unlockedChallenges = []) {
+  return CHALLENGES.every((id) => unlockedChallenges.includes(id));
 }
 
-// Emblème affiché sur la licence : celui choisi s'il est débloqué,
-// sinon (choix « automatique ») celui du rang actuel
+// Emblèmes débloqués : ceux déjà débloqués + celui du rang actuel et tous ceux
+// d'en dessous + la Couronne des Douze si les 12 défis sont réussis.
+// Renvoie une NOUVELLE liste, dans l'ordre de ALL_EMBLEMS.
+export function checkUnlockedEmblems(
+  currentRank,
+  unlockedEmblems = [],
+  unlockedChallenges = [],
+) {
+  const reached = HUNTER_EMBLEMS.indexOf(currentRank);
+  return ALL_EMBLEMS.filter((id) => {
+    if (unlockedEmblems.includes(id)) return true;
+    if (id === LEGEND_EMBLEM) return hasAllChallenges(unlockedChallenges);
+    return HUNTER_EMBLEMS.indexOf(id) <= reached;
+  });
+}
+
+// Emblème affiché sur la licence : celui choisi s'il est débloqué. Sinon (choix
+// « automatique ») : la Couronne des Douze si elle est débloquée (la plus haute
+// distinction), ou celui du rang actuel.
 export function getDisplayedEmblem(
   currentRank,
   unlockedEmblems,
   selectedEmblem,
 ) {
-  return selectedEmblem && unlockedEmblems.includes(selectedEmblem)
-    ? selectedEmblem
-    : currentRank;
+  if (selectedEmblem && unlockedEmblems.includes(selectedEmblem)) {
+    return selectedEmblem;
+  }
+  return unlockedEmblems.includes(LEGEND_EMBLEM) ? LEGEND_EMBLEM : currentRank;
 }
 
 /* ===== Défis ===== */

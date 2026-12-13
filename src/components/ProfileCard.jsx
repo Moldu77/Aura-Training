@@ -2,6 +2,7 @@ import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
 import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
 import { formatRecord, getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { getTitleKey } from "../utils/nenCalculator.js";
 
 // Carte de profil façon « licence de Hunter » : photo, badge, rang, titre, infos et records
 // titleId = titre affiché (celui choisi dans « Titres et défis », ou le titre actuel)
@@ -71,11 +72,12 @@ export default function ProfileCard({
         <HunterRankAndTitle
           rank={rank}
           emblem={emblemId}
-          title={t("titles.main." + titleId)}
+          title={t(getTitleKey(titleId, profile.sex))}
           stars={title.stars}
           auraLevel={stats.aura}
           isAdmin={isAdmin}
           onSecretGesture={onSecretGesture}
+          sex={profile.sex}
         />
       </div>
 

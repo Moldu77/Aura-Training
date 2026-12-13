@@ -9,9 +9,8 @@ const en = {
   },
   nav: {
     label: "Main navigation",
-    profile: "Profile",
-    sessions: "Sessions",
-    stats: "Stats",
+    dashboard: "Dashboard",
+    training: "Training",
   },
   theme: {
     dark: "Dark mode",
@@ -29,6 +28,109 @@ const en = {
     confirmReset:
       "Delete your profile and all your sessions from this browser?",
     guide: "Show the guide again",
+    legalNav: "Legal information",
+    legalLink: "Legal notice",
+    privacyLink: "Privacy (GDPR)",
+  },
+  // "Legal notice" and "Privacy (GDPR)" pages, opened from the footer
+  legalPages: {
+    back: "Back to the app",
+    updated: "Last updated: December 13, 2026",
+    otherPages: "Other legal information",
+    legal: {
+      title: "Legal notice",
+      sections: [
+        {
+          title: "Publisher",
+          paragraphs: [
+            "Aura Training is a personal, non-commercial project published by a private individual under the pseudonym “Moldu77”.",
+            "As allowed by article 6, III, 2 of French law no. 2004-575 of June 21, 2004 (LCEN), the publisher, who does not act professionally, does not publish their identity. Their contact details are known to the host.",
+            "Publication director: the publisher (Moldu77).",
+          ],
+        },
+        {
+          title: "Contact",
+          paragraphs: [
+            "For any question, report or request, open an issue on the project repository: https://github.com/Moldu77/Aura-Training/issues",
+          ],
+        },
+        {
+          title: "Host",
+          paragraphs: [
+            "The site is hosted by GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA: https://github.com",
+          ],
+        },
+        {
+          title: "Intellectual property",
+          paragraphs: [
+            "The source code of the site is public on GitHub. The texts, design, logo and emblems of Aura Training belong to the publisher: copying them without permission is not allowed.",
+            "Rank references come from public rankings: Official Streetlifting (https://rankings.officialstreetlifting.com/) and OpenIPF (https://www.openipf.org/). This data remains the property of its authors.",
+            "The photos and content you add in the app remain yours: they never leave your device.",
+          ],
+        },
+        {
+          title: "Liability",
+          paragraphs: [
+            "Stats, ranks and titles are given for information and motivation only. They do not replace the advice of a doctor or a coach. You train at your own risk: listen to your body and get support when needed.",
+            "The publisher does their best to keep the site working and its information accurate, without being able to guarantee it, and is not responsible for the content of external sites linked from here.",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      title: "Privacy and personal data (GDPR)",
+      intro:
+        "In short: your data stays on your device. Aura Training has no account, no server and no database: the publisher does not see, collect or sell any of your information.",
+      sections: [
+        {
+          title: "Data controller",
+          paragraphs: [
+            "The publisher of the site (see the legal notice), reachable at https://github.com/Moldu77/Aura-Training/issues",
+          ],
+        },
+        {
+          title: "Data used by the app",
+          paragraphs: [
+            "Profile: last name, first name, age, height, weight, sex, discipline, photo and records (PRs).",
+            "Training: schedule, sessions, loads, RPE, runs, unlocked challenges and titles.",
+            "Settings: language, theme, displayed day, Google Sheets link and automatic import option.",
+            "Sex and weight are only used to pick your class when computing your ranks (see the ⓘ button in the profile). Nothing is sent anywhere.",
+          ],
+        },
+        {
+          title: "Where is it stored?",
+          paragraphs: [
+            "Only in your browser's local storage (localStorage), on your device. It is never sent to the publisher, and it is specific to each device and browser.",
+            "This storage is needed for the app to work, so it does not require consent (article 82 of the French Data Protection Act).",
+          ],
+        },
+        {
+          title: "Cookies and analytics",
+          paragraphs: ["No cookies, no ads, no analytics, no trackers."],
+        },
+        {
+          title: "Third-party services",
+          paragraphs: [
+            "Hosting: like any website, GitHub Pages receives technical data (IP address, browser) to serve pages and keep them secure. See GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
+            "Google Sheets import (only if you use it): your browser downloads your sheet directly from Google, which then receives your IP address. See Google's policy: https://policies.google.com/privacy",
+            "Story sharing (only if you use it): the image is created on your device and only sent to the social network you choose (Instagram, TikTok, Facebook), under its own rules.",
+          ],
+        },
+        {
+          title: "Retention",
+          paragraphs: [
+            "Your data stays on your device until you delete it. Safari may delete the data of a site that is not installed after 7 days without a visit.",
+          ],
+        },
+        {
+          title: "Your rights",
+          paragraphs: [
+            "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
+            "For any question, contact the publisher (see above). You can also file a complaint with the CNIL, the French data protection authority: https://www.cnil.fr",
+          ],
+        },
+      ],
+    },
   },
   // Secret code of the "Chairman of the Order" status
   adminCode: {
@@ -44,42 +146,49 @@ const en = {
   },
   // Welcome modal (first time the app is opened)
   welcome: {
-    title: "Welcome, future Tracker!",
-    intro: "Here is how Aura Training works, in 3 steps.",
+    title: "Welcome to the Order!",
     stepCount: "Step {n} of {total}",
     stepsLabel: "Guide steps",
     goToStep: "Go to step {n}",
     previous: "← Previous",
     next: "Next →",
-    dismiss: "Got it, don't show again",
+    finish: "Done",
     steps: {
-      profile: {
-        title: "1. Create your profile card",
+      app: {
+        title: "1. What is Aura Training?",
         points: [
-          "Tap “Edit profile” under your Tracker license.",
-          "Fill in your name, age, height, weight, sex and discipline.",
-          "Add a picture from your gallery or camera, then drag and zoom to frame it.",
-          "Enter your records (PR): they are compared with the world rankings of your class to compute your stats.",
+          "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
+          "Your license gathers your photo, info, records and rank.",
+          "Your data stays on your device: no account, no server.",
+          "Install the app on your phone: it even works offline.",
         ],
       },
       planning: {
-        title: "2. Follow your training plan",
+        title: "2. Follow your schedule (Training page)",
         points: [
           "Pick your week, then your day with the Mon… Sun tabs. Nothing changes on its own.",
           "For each exercise: planned sets, reps, load and RPE, then your actual load and RPE.",
-          "Check each finished set: the exercise card folds up. Tap it to open it again.",
-          "Check “Done” when the session is over. You can also import your plan from Google Sheets.",
+          "Tick each finished set, then “Done” when the session is over. You can share it as a story.",
+          "You can also import your program from Google Sheets.",
         ],
       },
       hunter: {
-        title: "3. Rank up: titles and challenges",
+        title: "3. Rank up (Dashboard page)",
         points: [
-          "Your sessions compute your aura stats (Flow, Stillness, Surge, Signature) and your type, shown in “Stats”.",
-          "Your aura level gives your rank, from E to S, shown on your license.",
-          "Your progress unlocks titles: a title you earned stays yours, even if your stats drop.",
-          "Open “Titles, emblems & challenges” on your license to pick your title and emblem, and follow the 12 Order challenges.",
+          "Your sessions compute your aura stats (Flow, Stillness, Surge, Signature) and your type.",
+          "Your PRs are compared with the world rankings of your class: your rank goes from E to S.",
+          "Your progress unlocks titles, emblems and 12 challenges: what you earn stays yours.",
+          "Last step: create your profile card!",
         ],
       },
+    },
+    card: {
+      title: "4. Create your profile card",
+      intro:
+        "Here is your license: tap a field to fill it in. You can change everything later from the dashboard.",
+      missing: "Still to fill in: {fields}.",
+      ready: "Your card is ready! Tap “Done” to open your dashboard.",
+      chooseDiscipline: "Choose your discipline to enter your records.",
     },
   },
 
@@ -90,6 +199,7 @@ const en = {
     rep: { one: "{n} rep", other: "{n} reps" },
     exercise: { one: "{n} exercise", other: "{n} exercises" },
     years: { one: "{n} year", other: "{n} years" },
+    yearsShort: "yrs",
   },
 
   days: [
@@ -123,12 +233,12 @@ const en = {
     transmutation: {
       name: "Versatility",
       alt: "Polyvalence",
-      divination: "You vary your training a lot.",
+      divination: "You train with lots of different exercises.",
     },
     conjuration: {
       name: "Discipline",
       alt: "Discipline",
-      divination: "Your program is precise and well prepared.",
+      divination: "You do everything planned, at the planned load.",
     },
     specialization: {
       name: "Transcendence",
@@ -138,7 +248,8 @@ const en = {
     manipulation: {
       name: "Control",
       alt: "Contrôle",
-      divination: "You control your effort and your pace.",
+      divination:
+        "You stick to the planned RPE: your effort matches the program.",
     },
     emission: {
       name: "Stamina",
@@ -429,12 +540,23 @@ const en = {
       provisional: "Iron Initiate",
       candidate: "Guild Aspirant",
     },
+    // Same titles for a "Female" profile (English titles are already neutral)
+    mainFemale: {
+      floorMaster: "Arena Sovereign",
+      nenMaster: "Aura Master",
+      licensed: "Certified Tracker",
+      provisional: "Iron Initiate",
+      candidate: "Guild Aspirant",
+    },
     stars: { one: "{n} star", other: "{n} stars" },
     // Creator's secret status (license)
     admin: {
       title: "Supreme Architect",
+      titleFemale: "Supreme Architect",
       specialty: "Creator & Founder",
+      specialtyFemale: "Creator & Founder",
       rank: "Status: Supreme Architect of the Order of Trackers",
+      rankFemale: "Status: Supreme Architect of the Order of Trackers",
     },
     // Condition to unlock each title ("Titles, emblems & challenges" modal)
     conditions: {
@@ -458,6 +580,7 @@ const en = {
     emblemsHint:
       "Choose the emblem shown on your license. Each rank you reach unlocks its emblem (and the ones below), forever.",
     autoEmblemDesc: "The one of your current rank: {rank}.",
+    autoLegendDesc: "The Crown of the Twelve, all 12 challenges completed.",
     adminEmblem: "Shown on your license while the Architect status is on.",
   },
   // Rank emblems ("Titles, emblems & challenges" modal)
@@ -470,9 +593,23 @@ const en = {
       A: "Gold & ruby",
       S: "Royal gold",
       admin: "Architect's heart",
+      legend: "Crown of the Twelve",
     },
     start: "From the start.",
     condition: "Reach rank {rank}.",
+    legendCondition: "Complete the {n} Order challenges.",
+  },
+  // "i" bubble next to "Your emblem"
+  emblemsInfo: {
+    button: "How to unlock emblems",
+    title: "How do you get an emblem?",
+    ranks:
+      "Rank emblems (E to S): your rank depends on your level, computed from your stats. Reaching a rank unlocks its emblem and all the ones below. E is given from the start.",
+    forever:
+      "An unlocked emblem stays unlocked forever, even if your rank drops later.",
+    legend:
+      "Crown of the Twelve: the special emblem, only for those who complete the 12 Order challenges (list below).",
+    auto: '"Automatic" shows the emblem of your current rank, or the Crown of the Twelve as soon as it is unlocked.',
   },
 
   challengesPanel: {
@@ -556,15 +693,15 @@ const en = {
       },
       {
         term: "Versatility",
-        text: ": different exercises ticked over the last 2 weeks (20 = 100%).",
+        text: " (variety): how many different exercises you did over the last 2 weeks (at least one ticked set). An exercise repeated several times counts once. 20 different exercises = 100%, 10 = 50%.",
       },
       {
         term: "Discipline",
-        text: ": share of this week's exercises with every set ticked and an actual load at least equal to the planned load.",
+        text: " (sticking to your program): an exercise counts as done when all its planned sets are ticked and you lifted at least the planned load (empty actual load = planned load). Score = exercises done ÷ exercises planned this week. Example: 8 done out of 10 = 80%.",
       },
       {
         term: "Control",
-        text: ": share of ticked sets with an actual RPE in the control zone (6 to 8).",
+        text: ' (sticking to the planned RPE): RPE rates how hard an exercise was, from 1 to 10 (10 = not one more rep possible). For each exercise done with a planned RPE, your actual RPE is compared to it. It is respected when it is within the planned range ("6-7" = 6 to 7) or within half a point ("8" = 7.5 to 8.5). Empty actual RPE = respected. Up to 3 misses in the week, you stay at 100%. From the 4th, the drop doubles with each miss: 4 misses = 95%, 5 = 90%, 6 = 80%, 7 = 60%, 8 = 20%, 9 or more = 0%. No exercise done with a planned RPE = 0%.',
       },
       {
         term: "Transcendence",
@@ -646,6 +783,10 @@ const en = {
       {
         term: "S · Royal gold",
         text: ": + reversed double orbit and violet aura sparks.",
+      },
+      {
+        term: "XII · Crown of the Twelve",
+        text: ": special emblem for completing all 12 challenges. Aurora colors and a crown of 12 gems twinkling in turn, one per challenge.",
       },
     ],
     challengesText:

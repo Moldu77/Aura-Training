@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import InfoTip from "./InfoTip.jsx";
 import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
 import ReferenceLadder from "./ReferenceLadder.jsx";
@@ -30,84 +31,37 @@ export default function ProfileModal({ open, profile, onClose, onSave }) {
 
 // Bouton « i » à côté du choix du sexe : ouvre une bulle d'explication avec les sources.
 // Ouverture au clic (pas au survol) pour marcher au doigt sur téléphone.
-function ReferenceInfo() {
+export function ReferenceInfo() {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const box = useRef(null);
-
-  // Fermeture avec Échap ou en touchant ailleurs
-  useEffect(() => {
-    if (!open) {
-      return undefined;
-    }
-    function closeOnKey(event) {
-      if (event.key === "Escape") {
-        event.stopPropagation(); // ne ferme pas la modale entière
-        setOpen(false);
-      }
-    }
-    function closeOutside(event) {
-      if (box.current && !box.current.contains(event.target)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("keydown", closeOnKey, true);
-    document.addEventListener("pointerdown", closeOutside);
-    return () => {
-      document.removeEventListener("keydown", closeOnKey, true);
-      document.removeEventListener("pointerdown", closeOutside);
-    };
-  }, [open]);
-
   return (
-    <span className="info-tip" ref={box}>
-      <button
-        type="button"
-        className="info-tip-button"
-        aria-expanded={open}
-        aria-controls="sex-info"
-        aria-label={t("profileModal.sexInfo.button")}
-        onClick={() => setOpen((current) => !current)}
+    <InfoTip id="sex-info" label={t("profileModal.sexInfo.button")}>
+      <span className="info-tip-title">{t("profileModal.sexInfo.title")}</span>
+      <span className="info-tip-text">{t("profileModal.sexInfo.why")}</span>
+      <span className="info-tip-text">{t("profileModal.sexInfo.how")}</span>
+      <span className="info-tip-text">{t("profileModal.sexInfo.levels")}</span>
+      <span className="info-tip-title">
+        {t("profileModal.sexInfo.sources")}
+      </span>
+      <a
+        href={REFERENCE_SOURCES.streetlifting}
+        target="_blank"
+        rel="noreferrer"
       >
-        i
-      </button>
-      {open && (
-        <span id="sex-info" className="info-tip-bubble" role="note">
-          <span className="info-tip-title">
-            {t("profileModal.sexInfo.title")}
-          </span>
-          <span className="info-tip-text">{t("profileModal.sexInfo.why")}</span>
-          <span className="info-tip-text">{t("profileModal.sexInfo.how")}</span>
-          <span className="info-tip-text">
-            {t("profileModal.sexInfo.levels")}
-          </span>
-          <span className="info-tip-title">
-            {t("profileModal.sexInfo.sources")}
-          </span>
-          <a
-            href={REFERENCE_SOURCES.streetlifting}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("profileModal.sexInfo.streetlifting")}
-          </a>
-          <a
-            href={REFERENCE_SOURCES.powerlifting}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("profileModal.sexInfo.powerlifting")}
-          </a>
-          <span className="info-tip-text">
-            {t("profileModal.sexInfo.bodybuilding")}
-          </span>
-        </span>
-      )}
-    </span>
+        {t("profileModal.sexInfo.streetlifting")}
+      </a>
+      <a href={REFERENCE_SOURCES.powerlifting} target="_blank" rel="noreferrer">
+        {t("profileModal.sexInfo.powerlifting")}
+      </a>
+      <span className="info-tip-text">
+        {t("profileModal.sexInfo.bodybuilding")}
+      </span>
+    </InfoTip>
   );
 }
 
-function ProfileForm({ profile, onSave }) {
+// Formulaire du profil, aussi utilisé par la 4e étape du guide de bienvenue.
+// submitLabel : texte du bouton d'enregistrement (par défaut « Enregistrer »).
+export function ProfileForm({ profile, onSave, submitLabel }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(() => ({
     ...profile,
@@ -525,7 +479,7 @@ function ProfileForm({ profile, onSave }) {
 
       {/* Désactivé pendant le recadrage de la photo (évite un double enregistrement) */}
       <button type="submit" disabled={saving}>
-        {t("profileModal.save")}
+        {submitLabel ?? t("profileModal.save")}
       </button>
     </form>
   );

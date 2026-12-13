@@ -28,7 +28,8 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 
 |     | Fonctionnalité                                                                                              |
 | --- | ----------------------------------------------------------------------------------------------------------- |
-| 👋  | Guide de bienvenue en 3 étapes à la première ouverture (« Compris, ne plus afficher »)                      |
+| 👋  | Guide de bienvenue : 3 diapos de présentation, puis ta licence à remplir directement                        |
+| 🧭  | Deux pages : **Dashboard** (licence et stats) et **Training** (planning), avec le menu du haut              |
 | 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                 |
 | 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                 |
 | 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                          |
@@ -44,19 +45,20 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés                   |
 | 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                                 |
 | 🌍  | Interface en anglais ou en français                                                                         |
-| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur (stats dans une fenêtre sur téléphone)                 |
+| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur                                                        |
 | 📲  | Installable comme une app, fonctionne hors ligne                                                            |
+| ⚖️  | Pages **Mentions légales** et **Confidentialité (RGPD)**, avec un lien dans le pied de page                 |
 
 ### 🕹️ Utilisation
 
-1. À la première ouverture, un **guide** présente l'app en 3 étapes. Le bouton **Compris, ne plus afficher** le fait disparaître pour les visites suivantes ; le lien **Revoir le guide**, en bas de la page, le rouvre.
-2. Clique sur **Modifier le profil** pour renseigner ton nom, ton poids, ton sexe, ta discipline, tes PR et ta photo. Fais glisser la photo (ou pince pour zoomer) pour la placer dans le cadre.
-3. Dans **Séances d'entraînement**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
+1. À la première ouverture, un **guide** présente l'app en 3 diapos. La 4e est ta **licence** : touche un champ pour le remplir (photo, nom, prénom, âge, taille, poids, sexe, discipline, PR). Le bouton **Terminé** s'active quand le nom, le prénom, le sexe et la discipline sont remplis : il enregistre ta carte et ouvre le **Dashboard**. Le lien **Revoir le guide**, en bas de la page, le rouvre.
+2. Le menu du haut passe d'une page à l'autre : **Dashboard** (ta licence et tes stats) et **Training** (ton planning). Sur le dashboard, **Modifier le profil** change tes infos et permet de recadrer ta photo (fais-la glisser ou pince pour zoomer).
+3. Sur la page **Training**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
    Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
 6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées. **Supprimer la semaine X** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
-7. Les **stats d'aura** et ton **rang** se mettent à jour tout seuls. Sur téléphone, le lien **Stats** du menu les ouvre dans une fenêtre. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
+7. Les **stats d'aura** et ton **rang**, sur le dashboard, se mettent à jour tout seuls. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
 8. Le bouton **🏆 Titres, emblèmes et défis**, sur ta licence, affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
 9. En haut de la page, **EN / FR** change la langue et l'interrupteur ☀ / ☾ passe en mode sombre. Au premier lancement, l'app prend la langue de ton téléphone, puis garde ton choix.
 
@@ -103,14 +105,14 @@ Les stats forment un **système d'aura** façon manga. Elles sont calculées sur
 
 **Type d'aura (hexagone).** Chaque type correspond à une qualité de ton entraînement. Ton type est ton meilleur score.
 
-| Type          | Calcul                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------------------------- |
-| Puissance     | Moyenne des jauges des mouvements principaux (PR comparé aux classements mondiaux)                         |
-| Endurance     | Distance courue dans la semaine ÷ objectif de course ; sans course : reps cochées ÷ objectif de reps (150) |
-| Polyvalence   | Exercices différents cochés sur les 2 dernières semaines (20 = 100 %)                                      |
-| Discipline    | Part des exercices dont toutes les séries sont cochées, avec une charge réelle au moins égale à la prévue  |
-| Contrôle      | Part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8)                                  |
-| Transcendance | Le plus bas des 5 autres scores ; devient ton type seulement s'ils sont tous à 80 % ou plus                |
+| Type          | Calcul                                                                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Puissance     | Moyenne des jauges des mouvements principaux (PR comparé aux classements mondiaux)                                                                              |
+| Endurance     | Distance courue dans la semaine ÷ objectif de course ; sans course : reps cochées ÷ objectif de reps (150)                                                      |
+| Polyvalence   | La variété : exercices différents faits sur les 2 dernières semaines, chacun compté une fois (20 = 100 %)                                                       |
+| Discipline    | Suivre son programme : exercices réussis (toutes les séries cochées, à la charge prévue ou plus) ÷ exercices prévus de la semaine                               |
+| Contrôle      | Respecter le RPE prévu : jusqu'à 3 exercices hors du RPE prévu dans la semaine = 100 % ; ensuite la baisse double à chaque écart (95, 90, 80, 60, 20, puis 0 %) |
+| Transcendance | Le plus bas des 5 autres scores ; devient ton type seulement s'ils sont tous à 80 % ou plus                                                                     |
 
 Comme sur l'hexagone de l'aura, ton **efficacité** est de 100 % dans ton type, 80 % dans les deux types voisins, 60 % dans les deux suivants et 40 % dans le type opposé. La Transcendance reste à 0 % si ce n'est pas ton type.
 
@@ -153,15 +155,15 @@ Dans **Modifier le profil**, seul le PR se remplit : sous chaque mouvement, une 
 
 Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensuite. Tout se retrouve dans la fenêtre **Titres, emblèmes et défis**, sur ta licence.
 
-**Titres.** Par défaut, la licence affiche le meilleur titre dont tu remplis les conditions. Tu peux en choisir un autre parmi ceux débloqués.
+**Titres.** Par défaut, la licence affiche le meilleur titre dont tu remplis les conditions. Tu peux en choisir un autre parmi ceux débloqués. Les titres s'accordent au **sexe** choisi dans le profil.
 
-| Titre                 | Condition                                                   |
-| --------------------- | ----------------------------------------------------------- |
-| Seigneur de l'Arène   | Rang A ou S et Signature ≥ 90                               |
-| Maître de l'Aura      | Niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70            |
-| Traqueur Certifié     | Flux ≥ 50 et Calme ≥ 50                                     |
-| Initié d'Acier        | Au moins 2 semaines complètes (toutes les séances « Fait ») |
-| Aspirant de la Guilde | Au départ                                                   |
+| Titre (homme)         | Titre (femme)          | Condition                                                   |
+| --------------------- | ---------------------- | ----------------------------------------------------------- |
+| Seigneur de l'Arène   | Dame de l'Arène        | Rang A ou S et Signature ≥ 90                               |
+| Maître de l'Aura      | Maîtresse de l'Aura    | Niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70            |
+| Traqueur Certifié     | Traqueuse Certifiée    | Flux ≥ 50 et Calme ≥ 50                                     |
+| Initié d'Acier        | Initiée d'Acier        | Au moins 2 semaines complètes (toutes les séances « Fait ») |
+| Aspirant de la Guilde | Aspirante de la Guilde | Au départ                                                   |
 
 **Étoiles.** ★ : un mouvement principal au niveau S et rang C ou plus. ★★ : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux au niveau S et rang S.
 
@@ -178,7 +180,9 @@ Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensu
 | A    | Or et rubis  | + couronne de laurier, orbite rapide, gemmes qui scintillent |
 | S    | Or royal     | + double orbite inversée et étincelles d'aura violette       |
 
-Les animations s'arrêtent si ton téléphone est réglé pour réduire les animations.
+**Couronne des Douze.** Un emblème spécial, réservé à celles et ceux qui réussissent **les 12 défis** : couleurs d'aurore (turquoise, violet, émeraude), « XII » au centre et une couronne de 12 gemmes qui scintillent tour à tour, une par défi. En mode **Automatique**, c'est lui qui s'affiche sur ta licence dès qu'il est débloqué.
+
+Un bouton **ⓘ** à côté de « Ton emblème » rappelle comment obtenir chaque emblème. Les animations s'arrêtent si ton téléphone est réglé pour réduire les animations.
 
 **Les 12 défis de l'Ordre** se débloquent tout seuls :
 
@@ -212,6 +216,8 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 - Sur iPhone, Safari peut effacer les données d'un site **non installé** après 7 jours sans visite : installe l'app pour les garder.
 - La photo est recadrée en carré et réduite à 1080 px, pour rester nette sur téléphone sans prendre trop de place.
 - L'import Google Sheets va dans un seul sens (tableur → dashboard) et demande un tableur **partagé par lien** : toute personne qui a le lien peut le lire.
+- Aucun cookie ni mesure d'audience : le détail est dans la page **Confidentialité (RGPD)**, en bas de l'app.
+- Chaque page a sa propre adresse (React Router) : `/bienvenue`, `/dashboard`, `/training`, `/mentions-legales` et `/confidentialite`. Sur GitHub Pages, une copie de `index.html` en `404.html` permet d'ouvrir ces adresses directement.
 
 ---
 
@@ -232,7 +238,8 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 |     | Feature                                                                                              |
 | --- | ---------------------------------------------------------------------------------------------------- |
-| 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                                    |
+| 👋  | Welcome guide: 3 intro slides, then your license to fill in directly                                 |
+| 🧭  | Two pages: **Dashboard** (license and stats) and **Training** (schedule), with the top menu          |
 | 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                             |
 | 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                 |
 | 🏷️  | Records compared with world rankings (by sex and weight class)                                       |
@@ -248,19 +255,20 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                      |
 | 🌙  | Light (paper) or dark mode, remembered on the device                                                 |
 | 🌍  | English or French interface                                                                          |
-| 📱  | Works on phone, tablet and desktop (stats open in a window on phones)                                |
+| 📱  | Works on phone, tablet and desktop                                                                   |
 | 📲  | Installable app, works offline                                                                       |
+| ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                |
 
 ### 🕹️ How to use it
 
-1. On first launch, a **guide** presents the app in 3 steps. **Got it, don't show again** hides it for next time; the **Show the guide again** link at the bottom of the page reopens it.
-2. Click **Edit profile** to fill in your name, weight, sex, discipline, PRs and photo. Drag the photo (or pinch to zoom) to place it in the frame.
-3. In **Training sessions**, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
+1. On first launch, a **guide** presents the app in 3 slides. The 4th one is your **license**: tap a field to fill it in (photo, names, age, height, weight, sex, discipline, PRs). **Done** turns on once your last name, first name, sex and discipline are filled in: it saves your card and opens the **Dashboard**. The **Show the guide again** link at the bottom of the page reopens it.
+2. The top menu switches pages: **Dashboard** (your license and stats) and **Training** (your schedule). On the dashboard, **Edit profile** changes your info and lets you reframe your photo (drag it or pinch to zoom).
+3. On the **Training** page, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
 4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
    For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
 6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy previous week** copies it with the boxes unticked.
-7. **Aura stats** and your **rank** update on their own. On a phone, the **Stats** link in the menu opens them in a window. **How is the aura calculated?** explains each stat.
+7. **Aura stats** and your **rank**, on the dashboard, update on their own. **How is the aura calculated?** explains each stat.
 8. The **🏆 Titles, emblems & challenges** button on your license shows your titles, emblems and the 12 challenges. Pick the title and emblem shown on your license there (or **Automatic**).
 9. At the top of the page, **EN / FR** switches the language and the ☀ / ☾ switch turns on dark mode. On first launch, the app uses your phone language, then keeps your choice.
 
@@ -278,7 +286,7 @@ Weeks found in the sheet replace the same weeks in the dashboard; other weeks ar
 
 Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
 
-- **Aura type**: Might (main-lift gauges), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (different exercises ticked over 2 weeks), Discipline (exercises fully ticked at or above the planned load), Control (sets at actual RPE 6–8), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
+- **Aura type**: Might (main-lift gauges), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (variety: different exercises done over the last 2 weeks, each counted once, 20 = 100%), Discipline (sticking to your program: exercises with every planned set ticked at the planned load or more ÷ exercises planned this week), Control (sticking to the planned RPE: up to 3 exercises off the planned RPE in the week = 100%, then the drop doubles with each miss: 95, 90, 80, 60, 20, then 0%), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
 - **Four pillars**: Flow ("Done" sessions ÷ weekly goal), Stillness (share of sets under control: actual RPE ≤ planned RPE + 0.5), Surge (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Signature (best main-lift gauge). Flow, Stillness and Surge are smoothed: 40% this week + 60% the average of the 3 previous active weeks.
 - **Aura level**: average of the four pillars. It gives your **Tracker rank**: E < 20 ≤ D < 40 ≤ C < 60 ≤ B < 75 ≤ A < 90 ≤ S.
 - **Main lifts**: each PR is compared with the **official world rankings** of your class, which is why the profile asks for your **sex** and **bodyweight** (men and women compete separately, by weight class; an ⓘ button explains it). S = world top 10 level (90%), A = top 10% of ranked athletes (75%), B = top 25% (60%), C = median (40%), D = beginner competitor (20%). Sources: [Official Streetlifting](https://rankings.officialstreetlifting.com/) for streetlifting, [OpenIPF](https://www.openipf.org/) (IPF, drug-tested, raw) for powerlifting and for the bodybuilding squat, bench and deadlift. In **Edit profile** you only fill in your PRs: a read-only timeline under each lift shows your current rank, the next rank with the weight to reach, where your PR stands between them and how many kg are left. The overhead press, or a profile without sex or weight, uses a fixed goal (PR ÷ goal).
@@ -287,10 +295,11 @@ Stats form a manga-style **aura system**. They are computed on the displayed wee
 
 Everything you unlock **stays unlocked**, even if your stats drop. Find it all in the **Titles, emblems & challenges** window on your license.
 
-- **Titles**: Guild Aspirant (start), Iron Initiate (2 complete weeks), Certified Tracker (Flow and Stillness ≥ 50), Aura Master (aura ≥ 75, Surge and Signature ≥ 70), Arena Sovereign (rank A or S and Signature ≥ 90). By default the license shows your best one; you can pick another.
+- **Titles**: Guild Aspirant (start), Iron Initiate (2 complete weeks), Certified Tracker (Flow and Stillness ≥ 50), Aura Master (aura ≥ 75, Surge and Signature ≥ 70), Arena Sovereign (rank A or S and Signature ≥ 90). By default the license shows your best one; you can pick another. In French, titles follow the sex chosen in the profile (e.g. Traqueur / Traqueuse Certifiée); English titles are already neutral.
 - **Stars** (★ to ★★★): main lifts at S level, regularity, complete weeks and challenges.
 - **Discipline emblem**: your discipline (streetlifting, powerlifting or bodybuilding) has its own emblem, shown on your photo.
 - **Rank emblems**: each rank unlocks its emblem (and the ones below). Higher ranks add ornaments and animations: silver sheen and floating (C), orbiting aura (B), laurel and twinkling gems (A), double orbit and aura sparks (S). Animations stop if your phone asks for reduced motion.
+- **Crown of the Twelve**: a special emblem, only for those who complete **all 12 challenges**: aurora colors, "XII" in the center and a crown of 12 gems twinkling in turn, one per challenge. In **Automatic** mode, it shows on your license as soon as it is unlocked. An **ⓘ** button next to "Your emblem" explains how to get each emblem.
 - **12 Order challenges**, unlocked automatically: complete weeks, streaks, RPE control, precision, heavy sets, progressive overload, volume, new PRs, main lifts at rank A or S level and a 10,000 kg session.
 
 ### 📲 Install on your phone
@@ -303,3 +312,5 @@ Open the site on your phone. **Android (Chrome)**: tap **Install app** in the he
 - On iPhone, Safari may erase data from a site that is **not installed** after 7 days without a visit: install the app to keep it.
 - The photo is cropped to a square and resized to 1080 px: sharp on phones without taking too much space.
 - Google Sheets import is one-way and requires a sheet shared by link: anyone with the link can read it.
+- No cookies or analytics: details are in the **Privacy (GDPR)** page, at the bottom of the app.
+- Each page has its own address (React Router): `/bienvenue`, `/dashboard`, `/training`, `/mentions-legales` and `/confidentialite`. On GitHub Pages, a copy of `index.html` as `404.html` lets these addresses open directly.

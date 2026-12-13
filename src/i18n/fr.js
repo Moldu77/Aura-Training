@@ -182,7 +182,6 @@ const fr = {
     height: "Taille (cm)",
     weight: "Poids (kg)",
     sport: "Quel est ton sport ?",
-    chooseDiscipline: "-- Choisis une discipline --",
     recordsLegend: "Records personnels et objectifs (kg)",
     hintNoDiscipline: "Choisis une discipline pour saisir tes records.",
     hintWeighted:
@@ -649,8 +648,6 @@ const fr = {
     hybrid: "Séance hybride",
     run: "Course",
     setsCount: { one: "{n} série", other: "{n} séries" },
-    watermark: "Généré par Aura Training • 100% Ordre",
-    watermarkShort: "Aura Training",
     anonymous: "Traqueur", // nom affiché si le profil n'a ni nom ni prénom
     platforms: {
       instagram: "Instagram",

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-// En ligne sur GitHub Pages, l'app vit dans le sous-dossier /Dashboard-Training/.
+// En ligne sur GitHub Pages, l'app vit dans le sous-dossier /Aura-Training/ (nom du dépôt).
 // La variable BASE_PATH est fournie par le déploiement automatique (voir .github/workflows).
 const base = process.env.BASE_PATH || "/";
 

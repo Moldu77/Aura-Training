@@ -1,7 +1,7 @@
 /* Configuration de l'application : valeurs fixes utilisées partout */
 
 // Chemin de base des fichiers publics (icônes, modèle CSV).
-// Vite le remplit selon l'hébergement ("/" en local, "/Dashboard-Training/" sur GitHub Pages).
+// Vite le remplit selon l'hébergement ("/" en local, "/Aura-Training/" sur GitHub Pages).
 const BASE = import.meta.env.BASE_URL;
 
 // Langues de l'interface. Les textes sont dans src/i18n/en.js et src/i18n/fr.js.

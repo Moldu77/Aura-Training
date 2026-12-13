@@ -24,15 +24,20 @@ const PLATFORM_URLS = {
 function isTouchDevice() {
   return window.matchMedia("(pointer: coarse)").matches;
 }
-// Icône de l'app (même fichier que l'icône du téléphone), en signature du sticker
+// Logo de l'app (même fichier que l'icône du téléphone), en haut du sticker
 const APP_ICON = import.meta.env.BASE_URL + "icon.png";
+const APP_NAME = "Aura Training";
 
-// Signature : icône + nom de l'app
-function Watermark({ text }) {
+// Adresse du site, envoyée avec le partage (lien cliquable dans WhatsApp, Messages…).
+// Calculée depuis la page ouverte : elle reste juste même si le dépôt est renommé.
+const SITE_URL = window.location.origin + import.meta.env.BASE_URL;
+
+// Bandeau du haut de chaque sticker : logo + nom de l'app
+function AppHeader() {
   return (
-    <div className="stk-watermark">
-      <img src={APP_ICON} alt="" width="16" height="16" />
-      <span>{text}</span>
+    <div className="stk-app-header">
+      <img src={APP_ICON} alt="" width="22" height="22" />
+      <span>{APP_NAME}</span>
     </div>
   );
 }
@@ -211,8 +216,10 @@ export default function StoryShareModal({
         setStatus("");
         await navigator.share({
           files: [file],
-          title: "Aura Training",
+          title: APP_NAME,
           text: t("story.shareText", { session: sessionTitle, result }),
+          // Lien cliquable sous l'image (WhatsApp, Messages, Messenger…)
+          url: SITE_URL,
         });
       } else {
         download(blob);
@@ -287,6 +294,7 @@ export default function StoryShareModal({
             {/* ----- Modèle 1 : compact ----- */}
             {template === "compact" && (
               <div className="stk-card stk-compact">
+                <AppHeader />
                 <div className="stk-compact-head">
                   <HunterEmblem
                     id={isAdmin ? "admin" : emblemId}
@@ -319,13 +327,13 @@ export default function StoryShareModal({
                     </div>
                   </div>
                 )}
-                <Watermark text={t("story.watermark")} />
               </div>
             )}
 
             {/* ----- Modèle 2 : carte Licence ----- */}
             {template === "license" && (
               <div className="stk-card stk-license">
+                <AppHeader />
                 <div className="stk-lic-top">
                   <HunterEmblem
                     id={isAdmin ? "admin" : emblemId}
@@ -386,13 +394,13 @@ export default function StoryShareModal({
                     {t("story.more", { n: session.moreExercises })}
                   </p>
                 )}
-                <Watermark text={t("story.watermark")} />
               </div>
             )}
 
             {/* ----- Modèle 3 : jauge d'Aura Nen ----- */}
             {template === "aura" && (
               <div className="stk-card stk-aura">
+                <AppHeader />
                 <HunterEmblem
                   id={isAdmin ? "admin" : emblemId}
                   className="stk-emblem stk-emblem-big"
@@ -418,7 +426,6 @@ export default function StoryShareModal({
                       : result}
                   </span>
                 )}
-                <Watermark text={t("story.watermarkShort")} />
               </div>
             )}
           </div>

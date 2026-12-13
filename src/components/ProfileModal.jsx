@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
+import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
 import { DISCIPLINES } from "../config.js";
 import { isDecimal, toNumber } from "../utils/format.js";
 import { cropPicture, loadImage } from "../utils/photo.js";
@@ -292,20 +293,27 @@ function ProfileForm({ profile, onSave }) {
         onChange={(event) => update("weight", event.target.value)}
       />
 
-      <label htmlFor="discipline">{t("profileModal.sport")}</label>
-      <select
-        id="discipline"
-        required
-        value={draft.discipline}
-        onChange={(event) => update("discipline", event.target.value)}
-      >
-        <option value="">{t("profileModal.chooseDiscipline")}</option>
-        {Object.entries(DISCIPLINES).map(([id, item]) => (
-          <option key={id} value={id}>
-            {item.label}
-          </option>
-        ))}
-      </select>
+      {/* Choix de la discipline : une carte par discipline, avec son emblème
+          (une liste déroulante <select> ne peut pas afficher d'image) */}
+      <fieldset className="discipline-choice">
+        <legend>{t("profileModal.sport")}</legend>
+        <div className="discipline-options">
+          {Object.entries(DISCIPLINES).map(([id, item]) => (
+            <label key={id} className="discipline-option">
+              <input
+                type="radio"
+                name="discipline"
+                value={id}
+                required
+                checked={draft.discipline === id}
+                onChange={() => update("discipline", id)}
+              />
+              <SpecialtyEmblem discipline={id} size={40} />
+              <span className="discipline-option-name">{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <fieldset className="records-fieldset">
         <legend>{t("profileModal.recordsLegend")}</legend>

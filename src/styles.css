@@ -3502,24 +3502,6 @@ button:focus-visible,
   color: #b9a97c;
 }
 
-.stk-watermark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(241, 210, 122, 0.6);
-}
-
-.stk-watermark img {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-}
-
 .story-status {
   min-height: 1.2em;
   margin: 0;
@@ -3887,4 +3869,147 @@ button:focus-visible,
 
 .stk-hybrid .stk-hybrid-label {
   font-size: 9.5px;
+}
+
+/* ===== Choix de la discipline (modale du profil) : cartes avec emblème ===== */
+.discipline-choice {
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.discipline-choice legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.discipline-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* #profile-form devant : passe avant les styles des labels et champs du formulaire */
+#profile-form .discipline-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 4px 8px;
+  text-align: center;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 2px solid var(--field-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Le bouton radio reste dans la page (clavier, lecteurs d'écran) mais invisible :
+   c'est la carte entière qui montre le choix */
+#profile-form .discipline-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.discipline-option-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Téléphone : « Bodybuilding » tient sur une ligne dans sa carte */
+@media (max-width: 719px) {
+  .discipline-options {
+    gap: 6px;
+  }
+
+  #profile-form .discipline-option {
+    padding: 10px 2px 8px;
+  }
+
+  .discipline-option-name {
+    font-size: 0.72rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+#profile-form .discipline-option:hover {
+  border-color: var(--ink);
+}
+
+/* Discipline choisie : cadre doré, emblème en couleur */
+#profile-form .discipline-option:has(input:checked) {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    var(--shadow-small);
+}
+
+#profile-form .discipline-option:has(input:checked) .discipline-option-name {
+  color: var(--gold);
+}
+
+/* Les autres disciplines : emblème un peu éteint */
+.discipline-options:has(input:checked)
+  .discipline-option:not(:has(input:checked))
+  .specialty-emblem {
+  filter: grayscale(0.6);
+  opacity: 0.7;
+}
+
+#profile-form .discipline-option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #profile-form .discipline-option {
+    transition: none;
+  }
+}
+
+/* Bandeau du haut des stickers : logo + nom de l'app */
+.stk-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: -2px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(201, 162, 74, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f1d27a;
+  white-space: nowrap;
+}
+
+.stk-app-header img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(241, 210, 122, 0.35);
+}
+
+/* Jauge d'Aura : le haut est arrondi, le bandeau reste dans la partie droite */
+.stk-aura .stk-app-header {
+  width: auto;
+  margin-top: 0;
+  padding: 0 0 6px;
 }

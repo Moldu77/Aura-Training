@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import EditableProfileCard from "./EditableProfileCard.jsx";
 import InfoTip from "./InfoTip.jsx";
+import { track } from "../utils/analytics.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { createBlankProfile } from "../utils/planning.js";
 import {
@@ -62,6 +63,8 @@ export default function OnboardingPage({
   useEffect(() => {
     window.scrollTo(0, 0);
     heading.current?.focus();
+    // Statistique : étape du guide atteinte (1 à 4), pour voir où l'on abandonne
+    track("onboarding_step", { step: step + 1 });
   }, [step]);
 
   function update(field, value) {
@@ -73,6 +76,7 @@ export default function OnboardingPage({
       return;
     }
     onSaveProfile(cleanProfile(draft));
+    track("onboarding_done");
     onFinish();
   }
 
@@ -196,7 +200,7 @@ function InstallTip() {
     <p className="welcome-install">
       <span aria-hidden="true">📲 </span>
       {t("welcome.install.text")}{" "}
-      <InfoTip floating label={t("welcome.install.button")}>
+      <InfoTip floating name="install" label={t("welcome.install.button")}>
         <span className="info-tip-title">{t("welcome.install.title")}</span>
         <span className="info-tip-title">
           {t("welcome.install.iphoneTitle")}

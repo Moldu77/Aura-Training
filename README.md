@@ -217,7 +217,8 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 - Sur iPhone, Safari peut effacer les données d'un site **non installé** après 7 jours sans visite : installe l'app pour les garder.
 - La photo est recadrée en carré et réduite à 1080 px, pour rester nette sur téléphone sans prendre trop de place.
 - L'import Google Sheets va dans un seul sens (tableur → dashboard) et demande un tableur **partagé par lien** : toute personne qui a le lien peut le lire.
-- Aucun cookie ni mesure d'audience : le détail est dans la page **Confidentialité (RGPD)**, en bas de l'app.
+- Aucun cookie. Seules des **statistiques anonymes** (Umami, sans cookie) comptent les pages vues et quelques actions, sans jamais envoyer ton pseudo, tes records ni ton planning ; tu peux les refuser sur la page **Confidentialité (RGPD)**, en bas de l'app.
+- Un problème ou une idée ? Le lien **Signaler un problème**, en bas de l'app, ouvre une issue GitHub préremplie.
 - Chaque page a sa propre adresse (React Router) : `/bienvenue`, `/dashboard`, `/training`, `/mentions-legales` et `/confidentialite`. Sur GitHub Pages, une copie de `index.html` en `404.html` permet d'ouvrir ces adresses directement.
 
 ---
@@ -314,5 +315,6 @@ Open the site on your phone. **Android (Chrome)**: tap **Install app** in the he
 - On iPhone, Safari may erase data from a site that is **not installed** after 7 days without a visit: install the app to keep it.
 - The photo is cropped to a square and resized to 1080 px: sharp on phones without taking too much space.
 - Google Sheets import is one-way and requires a sheet shared by link: anyone with the link can read it.
-- No cookies or analytics: details are in the **Privacy (GDPR)** page, at the bottom of the app.
+- No cookies. Only **anonymous statistics** (Umami, cookie-free) count page views and a few actions, never your nickname, records or plan; you can refuse them on the **Privacy (GDPR)** page, at the bottom of the app.
+- A problem or an idea? The **Report a problem** link at the bottom of the app opens a pre-filled GitHub issue.
 - Each page has its own address (React Router): `/bienvenue`, `/dashboard`, `/training`, `/mentions-legales` and `/confidentialite`. On GitHub Pages, a copy of `index.html` as `404.html` lets these addresses open directly.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import InfoTip from "./InfoTip.jsx";
+import { track } from "../utils/analytics.js";
 import { EXERCISE_FIELDS, RUN_FIELDS } from "../config.js";
 import {
   countSetsDone,
@@ -191,6 +192,13 @@ export default function DaySection({
   function toggleExerciseSet(exercise, rowIndex, setIndex, row) {
     const setsDone = toggleSet(exercise, setIndex);
     onChangeExercise(rowIndex, "setsDone", setsDone);
+    // Statistique : une série de plus cochée (on ne compte pas les décochages)
+    if (
+      setsDone.filter(Boolean).length >
+      (exercise.setsDone ?? []).filter(Boolean).length
+    ) {
+      track("set_checked");
+    }
     if (isExerciseDone({ ...exercise, setsDone })) {
       // Hauteur de départ de l'animation : la hauteur actuelle de la carte
       row?.style.setProperty("--full-height", row.offsetHeight + "px");
@@ -218,7 +226,11 @@ export default function DaySection({
       <input
         type="checkbox"
         checked={isDone}
-        onChange={(event) => onToggleDone(event.target.checked)}
+        onChange={(event) => {
+          onToggleDone(event.target.checked);
+          // Statistique : séance cochée « Fait »
+          if (event.target.checked) track("day_done");
+        }}
       />
       <span>{t("day.done")}</span>
     </label>
@@ -390,7 +402,11 @@ export default function DaySection({
                   {input}
                   {/* Bulle ⓘ (charge prévue seulement) : pourquoi une charge négative */}
                   {field.key === "load" && (
-                    <InfoTip floating label={t("day.loadAssist.button")}>
+                    <InfoTip
+                      floating
+                      name="negativeLoad"
+                      label={t("day.loadAssist.button")}
+                    >
                       <span className="info-tip-title">
                         {t("day.loadAssist.title")}
                       </span>

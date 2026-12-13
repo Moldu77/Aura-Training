@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { isAnalyticsRefused, setAnalyticsRefused } from "../utils/analytics.js";
 
 // Chemins des pages légales (routes de App.jsx) ; la clé = leurs textes dans legalPages
 export const LEGAL_PAGES = {
@@ -59,6 +60,7 @@ export default function LegalPage({ page }) {
           ))}
         </section>
       ))}
+      {page === "privacy" && <AnalyticsChoice />}
       <nav className="legal-other" aria-label={t("legalPages.otherPages")}>
         {Object.entries(LEGAL_PAGES)
           .filter(([id]) => id !== page)
@@ -70,5 +72,30 @@ export default function LegalPage({ page }) {
           ))}
       </nav>
     </article>
+  );
+}
+
+// Case « Participer aux statistiques anonymes » (cochée par défaut) : la décocher
+// coupe tout envoi à Umami, pour ce navigateur
+function AnalyticsChoice() {
+  const { t } = useTranslation();
+  const [accepted, setAccepted] = useState(() => !isAnalyticsRefused());
+
+  function change(event) {
+    setAnalyticsRefused(!event.target.checked);
+    setAccepted(event.target.checked);
+  }
+
+  return (
+    <section className="legal-section analytics-choice">
+      <h3>{t("legalPages.analytics.title")}</h3>
+      <label className="analytics-toggle">
+        <input type="checkbox" checked={accepted} onChange={change} />
+        <span>{t("legalPages.analytics.label")}</span>
+      </label>
+      <p role="status" className="analytics-status">
+        {t(accepted ? "legalPages.analytics.on" : "legalPages.analytics.off")}
+      </p>
+    </section>
   );
 }

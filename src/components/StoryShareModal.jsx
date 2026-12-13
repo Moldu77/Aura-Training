@@ -6,6 +6,7 @@ import { summarizeSession } from "../utils/story.js";
 import { formatDuration } from "../utils/run.js";
 import { getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { track } from "../utils/analytics.js";
 import { getAdminKey, getTitleKey } from "../utils/nenCalculator.js";
 
 // Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
@@ -211,9 +212,12 @@ export default function StoryShareModal({
     try {
       const blob = await makeStickerBlob(stickerRef.current);
       const file = new File([blob], fileName, { type: "image/png" });
+      // Statistique : story créée, avec le réseau choisi et le modèle
+      const shared = { platform: platform || "share", template };
       if (onComputer) {
         download(blob);
         setStatus(t("story.computerHint." + platform));
+        track("story_shared", shared);
       } else if (navigator.canShare?.({ files: [file] })) {
         setStatus("");
         await navigator.share({
@@ -223,8 +227,10 @@ export default function StoryShareModal({
           // Lien cliquable sous l'image (WhatsApp, Messages, Messenger…)
           url: SITE_URL,
         });
+        track("story_shared", shared);
       } else {
         download(blob);
+        track("story_shared", { ...shared, platform: "download" });
       }
     } catch (error) {
       // AbortError = l'utilisateur a fermé la feuille de partage : rien à signaler
@@ -246,6 +252,7 @@ export default function StoryShareModal({
       });
       await navigator.clipboard.write([item]);
       setStatus(t("story.copied"));
+      track("story_shared", { platform: "copy", template });
       setBusy(false);
     } catch {
       // Presse-papier d'images indisponible : on passe par le partage

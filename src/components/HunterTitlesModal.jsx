@@ -117,7 +117,11 @@ export default function HunterTitlesModal({
         <fieldset className="emblem-choice">
           <legend>
             {t("titlesModal.emblemsLegend")}
-            <InfoTip id="emblems-info" label={t("emblemsInfo.button")}>
+            <InfoTip
+              id="emblems-info"
+              name="emblems"
+              label={t("emblemsInfo.button")}
+            >
               <span className="info-tip-title">{t("emblemsInfo.title")}</span>
               <span className="info-tip-text">{t("emblemsInfo.ranks")}</span>
               <span className="info-tip-text">{t("emblemsInfo.forever")}</span>

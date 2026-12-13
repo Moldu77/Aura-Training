@@ -6,6 +6,7 @@ import { mergeWeeks, weekHasData } from "../utils/planning.js";
 import { csvToTabs, parseSheetLink, readProgram } from "../utils/sheets.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { useTranslation } from "../hooks/useTranslation.js";
+import { track } from "../utils/analytics.js";
 
 const EMPTY_SETTINGS = { url: "", syncOnLoad: false, lastSync: "" };
 
@@ -30,6 +31,7 @@ export default function SheetsBar({ planning, setPlanning }) {
     const link = parseSheetLink(url);
     if (!link) {
       setStatus({ message: t("sheets.notALink"), type: "error" });
+      track("sheets_import", { result: "error", error: "notALink" });
       return false;
     }
 
@@ -48,6 +50,7 @@ export default function SheetsBar({ planning, setPlanning }) {
           }),
           type: "error",
         });
+        track("sheets_import", { result: "error", error: result.error });
         return false;
       }
 
@@ -85,9 +88,18 @@ export default function SheetsBar({ planning, setPlanning }) {
         message += " " + t("sheets.ignored", { n: result.ignored });
       }
       setStatus({ message, type: "success" });
+      track("sheets_import", {
+        result: "success",
+        automatic: isAutomatic ? "yes" : "no",
+      });
       return true;
     } catch (error) {
       console.error("Google Sheets sync failed", error);
+      track("sheets_import", {
+        result: "error",
+        error:
+          error instanceof TypeError ? "network" : error.message || "unknown",
+      });
       setStatus({
         message:
           error.message === "http" ||

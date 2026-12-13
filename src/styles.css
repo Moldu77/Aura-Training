@@ -1727,6 +1727,40 @@ button:focus-visible,
   width: min(280px, calc(100vw - 16px));
 }
 
+/* Page RGPD : case « Participer aux statistiques anonymes » (grande, au doigt) */
+.analytics-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-weight: 700;
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.analytics-toggle input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.analytics-toggle:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.analytics-status {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* Guide de bienvenue : ligne « Installe l'app » et son ⓘ */
 .welcome-install {
   margin: 12px 0 0;

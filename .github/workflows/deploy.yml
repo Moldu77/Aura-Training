@@ -31,6 +31,9 @@ jobs:
         env:
           # L'app est servie dans https://<compte>.github.io/<dépôt>/
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Statistiques Umami : identifiant du site, dans Settings → Secrets and
+          # variables → Actions → Variables (UMAMI_WEBSITE_ID). Vide = pas de stats.
+          VITE_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -29,11 +29,40 @@ const fr = {
     legalNav: "Informations légales",
     legalLink: "Mentions légales",
     privacyLink: "Confidentialité (RGPD)",
+    reportIssue: "Signaler un problème",
+    newTab: "(ouvre GitHub dans un nouvel onglet)",
+  },
+  // Signalement d'un problème (issue GitHub préremplie)
+  issue: {
+    title: "[Bug] ",
+    // Trame du message, une ligne par élément (jointes avec des retours à la ligne)
+    body: [
+      "**Ce qui se passe :**",
+      "",
+      "",
+      "**Ce que j'attendais :**",
+      "",
+      "",
+      "**Comment le reproduire (étapes) :**",
+      "1. ",
+      "2. ",
+      "",
+      "---",
+      "Page : {page}",
+      "Appareil : {device}",
+    ],
   },
   // Pages « Mentions légales » et « Confidentialité (RGPD) », ouvertes depuis le pied de page
   legalPages: {
     back: "Retour à l'app",
     updated: "Dernière mise à jour : 13 décembre 2026",
+    // Case de la page RGPD
+    analytics: {
+      title: "Ton choix pour les statistiques",
+      label: "Participer aux statistiques anonymes d'utilisation",
+      on: "Merci ! Tes actions sont comptées de façon anonyme pour améliorer l'app.",
+      off: "Aucune statistique n'est envoyée depuis ce navigateur.",
+    },
     otherPages: "Autres informations légales",
     legal: {
       title: "Mentions légales",
@@ -78,7 +107,7 @@ const fr = {
     privacy: {
       title: "Confidentialité et données personnelles (RGPD)",
       intro:
-        "En bref : tes données restent sur ton appareil. Aura Training n'a ni compte, ni serveur, ni base de données : l'éditeur ne voit, ne collecte et ne vend aucune de tes informations.",
+        "En bref : tes données restent sur ton appareil. Aura Training n'a ni compte, ni serveur, ni base de données : l'éditeur ne voit, ne collecte et ne vend aucune de tes informations. Seules des statistiques anonymes d'utilisation sont comptées, et tu peux les refuser (en bas de cette page).",
       sections: [
         {
           title: "Responsable du traitement",
@@ -105,12 +134,17 @@ const fr = {
         {
           title: "Cookies et mesure d'audience",
           paragraphs: [
-            "Aucun cookie, aucune publicité, aucune mesure d'audience, aucun traceur.",
+            "Aucun cookie, aucune publicité, aucun traceur publicitaire.",
+            "Mesure d'audience anonyme avec Umami (https://umami.is), un outil open source sans cookie. Il compte les pages vues et quelques actions pour savoir ce qui sert ou non dans l'app : étapes du guide, séries cochées, séances « Fait », imports Google Sheets (réussis ou en erreur), stories partagées, bulles ⓘ ouvertes, app installée.",
+            "Ne sont jamais envoyés : ton pseudo, ta photo, ton âge, ton poids, ton sexe, tes records, ton planning ni le lien de ton tableur. Umami ne conserve pas ton adresse IP et ne permet pas de te reconnaître.",
+            "Le réglage « Ne pas me pister » (Do Not Track) de ton navigateur est respecté. Tu peux aussi refuser ces statistiques à tout moment avec la case en bas de cette page.",
           ],
         },
         {
           title: "Services tiers",
           paragraphs: [
+            "Statistiques : Umami Software, Inc. (service Umami Cloud) reçoit les compteurs anonymes décrits plus haut. Voir sa politique : https://umami.is/privacy",
+            "Signalement d'un problème (seulement si tu l'utilises) : le lien « Signaler un problème » ouvre GitHub, où tu écris toi-même ton message avec ton compte GitHub. Le message est prérempli avec la page et le type de navigateur, que tu peux effacer avant d'envoyer.",
             "Hébergement : comme tout site, GitHub Pages reçoit des données techniques (adresse IP, navigateur) pour afficher les pages et assurer la sécurité. Voir la politique de GitHub : https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Import Google Sheets (seulement si tu l'utilises) : ton navigateur télécharge directement ton tableur depuis Google, qui reçoit alors ton adresse IP. Voir la politique de Google : https://policies.google.com/privacy",
             "Partage en story (seulement si tu l'utilises) : l'image est créée sur ton appareil. Elle n'est envoyée qu'au réseau social que tu choisis (Instagram, TikTok, Facebook), selon ses propres règles.",

@@ -34,7 +34,7 @@ export default function ProfileModal({ open, profile, onClose, onSave }) {
 export function ReferenceInfo() {
   const { t } = useTranslation();
   return (
-    <InfoTip id="sex-info" label={t("profileModal.sexInfo.button")}>
+    <InfoTip id="sex-info" name="sex" label={t("profileModal.sexInfo.button")}>
       <span className="info-tip-title">{t("profileModal.sexInfo.title")}</span>
       <span className="info-tip-text">{t("profileModal.sexInfo.why")}</span>
       <span className="info-tip-text">{t("profileModal.sexInfo.how")}</span>

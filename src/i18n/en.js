@@ -31,11 +31,40 @@ const en = {
     legalNav: "Legal information",
     legalLink: "Legal notice",
     privacyLink: "Privacy (GDPR)",
+    reportIssue: "Report a problem",
+    newTab: "(opens GitHub in a new tab)",
+  },
+  // Problem report (pre-filled GitHub issue)
+  issue: {
+    title: "[Bug] ",
+    // Trame du message, une ligne par élément (jointes avec des retours à la ligne)
+    body: [
+      "**What happens:**",
+      "",
+      "",
+      "**What I expected:**",
+      "",
+      "",
+      "**How to reproduce it (steps):**",
+      "1. ",
+      "2. ",
+      "",
+      "---",
+      "Page: {page}",
+      "Device: {device}",
+    ],
   },
   // "Legal notice" and "Privacy (GDPR)" pages, opened from the footer
   legalPages: {
     back: "Back to the app",
     updated: "Last updated: December 13, 2026",
+    // Privacy page checkbox
+    analytics: {
+      title: "Your choice for statistics",
+      label: "Take part in anonymous usage statistics",
+      on: "Thanks! Your actions are counted anonymously to improve the app.",
+      off: "No statistics are sent from this browser.",
+    },
     otherPages: "Other legal information",
     legal: {
       title: "Legal notice",
@@ -80,7 +109,7 @@ const en = {
     privacy: {
       title: "Privacy and personal data (GDPR)",
       intro:
-        "In short: your data stays on your device. Aura Training has no account, no server and no database: the publisher does not see, collect or sell any of your information.",
+        "In short: your data stays on your device. Aura Training has no account, no server and no database: the publisher does not see, collect or sell any of your information. Only anonymous usage statistics are counted, and you can refuse them (at the bottom of this page).",
       sections: [
         {
           title: "Data controller",
@@ -106,11 +135,18 @@ const en = {
         },
         {
           title: "Cookies and analytics",
-          paragraphs: ["No cookies, no ads, no analytics, no trackers."],
+          paragraphs: [
+            "No cookies, no ads, no advertising trackers.",
+            'Anonymous analytics with Umami (https://umami.is), an open-source, cookie-free tool. It counts page views and a few actions to learn what is useful in the app: guide steps, ticked sets, "Done" sessions, Google Sheets imports (successful or failed), shared stories, opened ⓘ bubbles, installed app.',
+            "Never sent: your nickname, photo, age, weight, sex, records, plan or sheet link. Umami does not keep your IP address and cannot recognize you.",
+            'Your browser\'s "Do Not Track" setting is respected. You can also refuse these statistics at any time with the checkbox at the bottom of this page.',
+          ],
         },
         {
           title: "Third-party services",
           paragraphs: [
+            "Statistics: Umami Software, Inc. (Umami Cloud service) receives the anonymous counters described above. See its policy: https://umami.is/privacy",
+            'Problem report (only if you use it): the "Report a problem" link opens GitHub, where you write your own message with your GitHub account. The message is pre-filled with the page and browser type, which you can delete before sending.',
             "Hosting: like any website, GitHub Pages receives technical data (IP address, browser) to serve pages and keep them secure. See GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Google Sheets import (only if you use it): your browser downloads your sheet directly from Google, which then receives your IP address. See Google's policy: https://policies.google.com/privacy",
             "Story sharing (only if you use it): the image is created on your device and only sent to the social network you choose (Instagram, TikTok, Facebook), under its own rules.",

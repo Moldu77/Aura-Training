@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { track } from "../utils/analytics.js";
 
 // Marge entre la bulle flottante et les bords de l'écran (px)
 const SCREEN_MARGIN = 8;
@@ -24,10 +25,17 @@ function getBubblePosition(anchorElement, bubbleElement) {
 // Ouverture au clic (pas au survol) pour marcher au doigt sur téléphone ;
 // fermeture avec Échap ou en touchant ailleurs.
 // - id : facultatif (un identifiant unique est créé sinon, utile dans une liste)
+// - name : nom de la bulle pour les statistiques (« quelle bulle est ouverte ? »)
 // - floating : la bulle se place par rapport à l'écran, sous le bouton (ou au-dessus
 //   s'il n'y a pas la place). Utile dans un tableau qui défile, qui couperait la bulle.
 //   Elle suit le bouton quand la page défile (ou quand le clavier du téléphone se ferme).
-export default function InfoTip({ id, label, floating = false, children }) {
+export default function InfoTip({
+  id,
+  name,
+  label,
+  floating = false,
+  children,
+}) {
   const autoId = useId();
   const bubbleId = id ?? autoId;
   const [open, setOpen] = useState(false);
@@ -84,6 +92,8 @@ export default function InfoTip({ id, label, floating = false, children }) {
 
   function toggle() {
     setPosition(null);
+    // Statistique : une bulle ouverte souvent = un endroit pas assez clair
+    if (!open) track("info_tip_open", { tip: name || "other" });
     setOpen((current) => !current);
   }
 

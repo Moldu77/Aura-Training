@@ -147,6 +147,10 @@ export const MOVEMENT_KEYWORDS = {
 
 // Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
 // ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
+// Signalement d'un problème : nouvelle « issue » sur le dépôt GitHub du projet
+// (lien en bas de page ; il faut un compte GitHub, gratuit)
+export const ISSUES_URL = "https://github.com/Moldu77/Aura-Training/issues/new";
+
 // Longueur maximale d'un pseudo (il doit tenir sur la licence et la story)
 export const PSEUDO_MAX_LENGTH = 24;
 

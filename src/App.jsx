@@ -21,6 +21,7 @@ import AdminCodeModal from "./components/AdminCodeModal.jsx";
 import StoryShareModal from "./components/StoryShareModal.jsx";
 import LegalPage, { LEGAL_PAGES } from "./components/LegalPage.jsx";
 import { STORAGE_KEYS } from "./config.js";
+import { buildIssueUrl } from "./utils/issue.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { LanguageContext } from "./hooks/useTranslation.js";
 import {
@@ -75,7 +76,8 @@ export default function App() {
   );
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const navigate = useNavigate();
-  const isOnboarding = useLocation().pathname === ONBOARDING_PATH;
+  const { pathname } = useLocation();
+  const isOnboarding = pathname === ONBOARDING_PATH;
   // Modale « Titres et défis » (ouverte depuis la licence)
   const [titlesOpen, setTitlesOpen] = useState(false);
   // Guide de bienvenue terminé (carte de profil créée) ? Tant que non, le dashboard
@@ -432,6 +434,17 @@ export default function App() {
         <button type="button" className="btn-link" onClick={resetAllData}>
           {t("app.reset")}
         </button>
+        {/* Signaler un bug ou proposer une idée : issue GitHub préremplie */}
+        <a
+          className="btn-link footer-issue"
+          href={buildIssueUrl(t, pathname)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span aria-hidden="true">🐞 </span>
+          {t("app.reportIssue")}
+          <span className="visually-hidden"> {t("app.newTab")}</span>
+        </a>
         <nav className="footer-legal" aria-label={t("app.legalNav")}>
           <Link to={LEGAL_PAGES.legal}>{t("app.legalLink")}</Link>
           <Link to={LEGAL_PAGES.privacy}>{t("app.privacyLink")}</Link>

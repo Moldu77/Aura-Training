@@ -1,4 +1,5 @@
-// Génère les icônes de l'app (PNG, favicon, icône Apple) à partir de public/icon.svg :
+// Génère les icônes de l'app (PNG, favicon, icône Apple) à partir de public/icon.png
+// (le badge recadré en carré 512 px, coins transparents) :
 // npm run icons
 import {
   defineConfig,
@@ -19,5 +20,5 @@ export default defineConfig({
       resizeOptions: { background: "#12141a" },
     },
   },
-  images: ["public/icon.svg"],
+  images: ["public/icon.png"],
 });

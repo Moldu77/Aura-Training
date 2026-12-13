@@ -15,7 +15,7 @@ export default defineConfig({
       includeAssets: [
         "favicon.ico",
         "apple-touch-icon-180x180.png",
-        "icon.svg",
+        "icon.png",
         "icons/*.svg",
         "template-program.csv",
       ],

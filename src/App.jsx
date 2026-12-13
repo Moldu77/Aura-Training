@@ -20,6 +20,7 @@ import OnboardingPage from "./components/OnboardingPage.jsx";
 import AdminCodeModal from "./components/AdminCodeModal.jsx";
 import StoryShareModal from "./components/StoryShareModal.jsx";
 import LegalPage, { LEGAL_PAGES } from "./components/LegalPage.jsx";
+import AboutPage, { ABOUT_PATH } from "./components/AboutPage.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { buildIssueUrl } from "./utils/issue.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
@@ -418,6 +419,7 @@ export default function App() {
             path={LEGAL_PAGES.privacy}
             element={<LegalPage page="privacy" />}
           />
+          <Route path={ABOUT_PATH} element={<AboutPage />} />
           {/* Adresse inconnue : retour à l'accueil */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -446,6 +448,7 @@ export default function App() {
           <span className="visually-hidden"> {t("app.newTab")}</span>
         </a>
         <nav className="footer-legal" aria-label={t("app.legalNav")}>
+          <Link to={ABOUT_PATH}>{t("app.aboutLink")}</Link>
           <Link to={LEGAL_PAGES.legal}>{t("app.legalLink")}</Link>
           <Link to={LEGAL_PAGES.privacy}>{t("app.privacyLink")}</Link>
         </nav>

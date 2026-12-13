@@ -27,6 +27,7 @@ const fr = {
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
     guide: "Revoir le guide",
     legalNav: "Informations légales",
+    aboutLink: "À propos",
     legalLink: "Mentions légales",
     privacyLink: "Confidentialité (RGPD)",
     reportIssue: "Signaler un problème",
@@ -53,6 +54,24 @@ const fr = {
     ],
   },
   // Pages « Mentions légales » et « Confidentialité (RGPD) », ouvertes depuis le pied de page
+  about: {
+    title: "À propos",
+    intro:
+      "Aura Training est un carnet d'entraînement gratuit pour le streetlifting, le powerlifting et le bodybuilding, inspiré des fiches de chasseur et du Nen.",
+    creatorTitle: "Le créateur",
+    creatorText:
+      "Cet emblème et ce titre sont réservés au créateur d'Aura Training : ils ne peuvent pas être débloqués avec les défis.",
+    projectTitle: "Le projet",
+    project: [
+      "Aura Training est un projet personnel, sans publicité et non commercial. Il est conçu d'abord pour le téléphone et s'installe comme une application.",
+      "Tes données (profil, planning, photo) restent dans ton navigateur : il n'y a ni compte ni serveur.",
+      "Le code est ouvert : tu peux le lire et suivre son évolution sur GitHub.",
+    ],
+    contactTitle: "Une idée, un bug ?",
+    contact:
+      "Tes retours aident à améliorer le site. Tu peux signaler un problème ou proposer une idée sur GitHub (compte gratuit).",
+    sourceCode: "Voir le code source",
+  },
   legalPages: {
     back: "Retour à l'app",
     updated: "Dernière mise à jour : 13 décembre 2026",

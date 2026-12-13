@@ -145,15 +145,23 @@ export const MOVEMENT_KEYWORDS = {
   ohp: ["overhead press", "developpe militaire", "ohp"],
 };
 
-// Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
-// ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
+// Dépôt GitHub public du projet (code source, page « À propos »)
+export const REPO_URL = "https://github.com/Moldu77/Aura-Training";
+
 // Signalement d'un problème : nouvelle « issue » sur le dépôt GitHub du projet
 // (lien en bas de page ; il faut un compte GitHub, gratuit)
-export const ISSUES_URL = "https://github.com/Moldu77/Aura-Training/issues/new";
+export const ISSUES_URL = REPO_URL + "/issues/new";
+
+// Créateur du site, montré sur la page « À propos » avec l'emblème et le titre
+// de Grand Architecte. Écrit dans le code : personne ne peut prendre sa place.
+// sex : "" (textes au masculin) ou "female"
+export const CREATOR = { pseudo: "Moldu77", sex: "" };
 
 // Longueur maximale d'un pseudo (il doit tenir sur la licence et la story)
 export const PSEUDO_MAX_LENGTH = 24;
 
+// Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
+// ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
 export const ASSISTED_MOVEMENTS = ["muscleUp", "pullUp", "dip"];
 // Autres noms acceptés pour l'élastique : tractions supination écrites « chin up »
 // (« Tractions supination » et « Chin-up » sont déjà reconnus par le mot-clé des tractions).

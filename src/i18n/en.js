@@ -29,6 +29,7 @@ const en = {
       "Delete your profile and all your sessions from this browser?",
     guide: "Show the guide again",
     legalNav: "Legal information",
+    aboutLink: "About",
     legalLink: "Legal notice",
     privacyLink: "Privacy (GDPR)",
     reportIssue: "Report a problem",
@@ -55,6 +56,24 @@ const en = {
     ],
   },
   // "Legal notice" and "Privacy (GDPR)" pages, opened from the footer
+  about: {
+    title: "About",
+    intro:
+      "Aura Training is a free training log for streetlifting, powerlifting and bodybuilding, inspired by hunter licenses and Nen.",
+    creatorTitle: "The creator",
+    creatorText:
+      "This emblem and title are reserved for the creator of Aura Training: they can't be unlocked with challenges.",
+    projectTitle: "The project",
+    project: [
+      "Aura Training is a personal, ad-free and non-commercial project. It is designed for phones first and can be installed like an app.",
+      "Your data (profile, planning, photo) stays in your browser: there is no account and no server.",
+      "The code is open: you can read it and follow its progress on GitHub.",
+    ],
+    contactTitle: "An idea, a bug?",
+    contact:
+      "Your feedback helps improve the site. You can report a problem or suggest an idea on GitHub (free account).",
+    sourceCode: "View the source code",
+  },
   legalPages: {
     back: "Back to the app",
     updated: "Last updated: December 13, 2026",

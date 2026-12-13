@@ -48,6 +48,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 📱  | Adapté au téléphone, à la tablette et à l'ordinateur                                                                                               |
 | 📲  | Installable comme une app, fonctionne hors ligne                                                                                                   |
 | ⚖️  | Pages **Mentions légales** et **Confidentialité (RGPD)**, avec un lien dans le pied de page                                                        |
+| ℹ️  | Page **À propos** : le projet, la carte du créateur et les liens vers le code et les signalements                                                  |
 
 ### 🕹️ Utilisation
 
@@ -260,6 +261,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 📱  | Works on phone, tablet and desktop                                                                                              |
 | 📲  | Installable app, works offline                                                                                                  |
 | ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                                           |
+| ℹ️  | **About** page: the project, the creator card and links to the code and issue reports                                           |
 
 ### 🕹️ How to use it
 

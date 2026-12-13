@@ -34,7 +34,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                          |
 | 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **charge et RPE réels**, commentaire         |
 | 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé               |
-| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression                                                      |
+| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression de la semaine choisie                                |
 | 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul          |
 | ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre        |
 | ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                                     |
@@ -55,7 +55,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
    Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
-6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées.
+6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées. **Supprimer la semaine X** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
 7. Les **stats d'aura** et ton **rang** se mettent à jour tout seuls. Sur téléphone, le lien **Stats** du menu les ouvre dans une fenêtre. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
 8. Le bouton **🏆 Titres, emblèmes et défis**, sur ta licence, affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
 9. En haut de la page, **EN / FR** change la langue et l'interrupteur ☀ / ☾ passe en mode sombre. Au premier lancement, l'app prend la langue de ton téléphone, puis garde ton choix.
@@ -238,7 +238,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 🏷️  | Records compared with world rankings (by sex and weight class)                                       |
 | 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment                    |
 | 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time             |
-| 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                            |
+| 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                    |
 | 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                    |
 | ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                    |
 | ✅  | "Done" checkbox: a finished session is shown as a summary                                            |

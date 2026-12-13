@@ -248,9 +248,12 @@ const en = {
     weekOption: "Week {n} / {total}",
     addWeek: "+ Add a week",
     copyWeek: "Copy previous week",
-    deleteWeek: "Delete last week",
+    deleteWeek: "Delete week {week}",
     confirmCopy: "Replace week {week} with a copy of week {previous}?",
     confirmDelete: "Delete week {week} and all its sessions?",
+    confirmDeleteRenumber:
+      "Delete week {week} and all its sessions? The following weeks move up one " +
+      "number (week {next} becomes week {week}).",
     lifted: "{kg} kg lifted",
     km: "{km} km run",
     doneCount: "{done} / {total} done",

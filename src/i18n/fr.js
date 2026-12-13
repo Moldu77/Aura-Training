@@ -248,10 +248,13 @@ const fr = {
     weekOption: "Semaine {n} / {total}",
     addWeek: "+ Ajouter une semaine",
     copyWeek: "Copier la semaine précédente",
-    deleteWeek: "Supprimer la dernière semaine",
+    deleteWeek: "Supprimer la semaine {week}",
     confirmCopy:
       "Remplacer la semaine {week} par une copie de la semaine {previous} ?",
     confirmDelete: "Supprimer la semaine {week} et toutes ses séances ?",
+    confirmDeleteRenumber:
+      "Supprimer la semaine {week} et toutes ses séances ? Les semaines suivantes " +
+      "avancent d'un numéro (la semaine {next} devient la semaine {week}).",
     lifted: "{kg} kg soulevés",
     km: "{km} km de course",
     doneCount: "{done} / {total} faites",

@@ -362,3 +362,23 @@ export function mergeWeeks(planning, sheetWeeks) {
   // On garde la semaine que l'utilisateur regardait : c'est lui qui change de semaine
   return { ...planning, weeks, currentWeek: planning.currentWeek };
 }
+
+// Supprime la semaine n° index (0 = semaine 1). Les semaines suivantes avancent d'un
+// rang (la semaine 4 devient la 3). On reste sur la même place dans la liste : la
+// semaine qui suit s'affiche, ou la précédente si on a supprimé la dernière.
+// La dernière semaine restante ne se supprime pas.
+export function removeWeek(planning, index) {
+  if (
+    planning.weeks.length <= 1 ||
+    index < 0 ||
+    index >= planning.weeks.length
+  ) {
+    return planning;
+  }
+  const weeks = planning.weeks.filter((week, position) => position !== index);
+  return {
+    ...planning,
+    weeks,
+    currentWeek: Math.min(index, weeks.length - 1),
+  };
+}

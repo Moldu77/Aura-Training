@@ -10,6 +10,7 @@ import {
   createEmptyExercise,
   createEmptyWeek,
   getWeekTotals,
+  removeWeek,
   repairChosenDay,
   resetDoneDays,
   weekHasData,
@@ -86,17 +87,19 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
     });
   }
 
-  function removeLastWeek() {
-    if (!window.confirm(t("sessions.confirmDelete", { week: weeks.length }))) {
+  // Supprime la semaine choisie dans le menu déroulant (après confirmation)
+  function removeShownWeek() {
+    const isLast = currentWeek === weeks.length - 1;
+    const message = isLast
+      ? t("sessions.confirmDelete", { week: currentWeek + 1 })
+      : t("sessions.confirmDeleteRenumber", {
+          week: currentWeek + 1,
+          next: currentWeek + 2,
+        });
+    if (!window.confirm(message)) {
       return;
     }
-    setPlanning((current) => {
-      const updatedWeeks = current.weeks.slice(0, -1);
-      return {
-        weeks: updatedWeeks,
-        currentWeek: Math.min(current.currentWeek, updatedWeeks.length - 1),
-      };
-    });
+    setPlanning((current) => removeWeek(current, current.currentWeek));
   }
 
   return (
@@ -167,9 +170,9 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
             type="button"
             className="btn-danger"
             disabled={weeks.length === 1}
-            onClick={removeLastWeek}
+            onClick={removeShownWeek}
           >
-            {t("sessions.deleteWeek")}
+            {t("sessions.deleteWeek", { week: currentWeek + 1 })}
           </button>
         </div>
 

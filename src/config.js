@@ -174,7 +174,7 @@ export const DAY_ALIASES = [
 // Empreinte SHA-256 du code secret « Président de l'Association » (jamais le code lui-même).
 // Pour choisir ou changer le code : npm run admin-code (la commande remplit cette ligne).
 // Vide = aucun code défini, le statut ne peut pas être activé.
-export const ADMIN_CODE_HASH = "";
+export const ADMIN_CODE_HASH = "b9b9027f73184abbf22c278595afd17d65c4d167daea1722d7c585e1b3551285";
 
 export const STORAGE_KEYS = {
   profile: "dashboard-training-profile",

@@ -10,7 +10,10 @@
    - séance « clôturée » = jour avec des exercices et la case « Fait » cochée.
    - objectifs du profil : sessionsGoal (séances / semaine), distanceGoal (km / semaine,
      0 = pas de course), repsGoal (reps / semaine, utilisé si distanceGoal = 0).
-   - mouvements principaux : ceux de la discipline, PR = records, objectif = goals. */
+   - mouvements principaux : ceux de la discipline, PR = records. Leur jauge compare le
+     PR aux références mondiales (src/utils/references.js) selon le sexe et le poids ;
+     sans référence (sexe ou poids pas indiqué, développé militaire), PR ÷ objectif fixe
+     de DISCIPLINES. L'utilisateur ne saisit plus d'objectif (profile.goals est ignoré). */
 
 import {
   CHALLENGES,
@@ -21,7 +24,6 @@ import {
 } from "../config.js";
 import {
   getDiscipline,
-  getGoal,
   getRank,
   normalize,
   toNumber,
@@ -29,6 +31,7 @@ import {
 } from "./format.js";
 import { findMovement, readDistance, readRpe } from "./nen.js";
 import { countReps, countSetsDone, getSetCount } from "./planning.js";
+import { getReference, getReferenceScore } from "./references.js";
 import { getRunDistance, getRunPace, isRun } from "./run.js";
 
 const SPECIALIZATION = NEN_TYPES.findIndex(
@@ -183,12 +186,29 @@ export function smooth(current, previous) {
   return Math.round(current * 0.4 + average(known) * 0.6);
 }
 
-// Jauges des mouvements principaux : PR ÷ objectif
+// Jauges des mouvements principaux. Avec une référence : score d'après les seuils
+// mondiaux, et l'« objectif » affiché est le seuil du rang S. Sinon : PR ÷ objectif fixe.
 export function getLifts(profile) {
   return getDiscipline(profile).movements.map((movement) => {
     const record = toNumber(profile.records?.[movement.id]);
-    const goal = getGoal({ goals: profile.goals ?? {} }, movement);
-    return { movement, record, goal, percent: toPercent(record, goal) };
+    const reference = getReference(profile, movement.id);
+    if (reference) {
+      return {
+        movement,
+        record,
+        goal: reference.levels[0],
+        percent: getReferenceScore(record, reference.levels),
+        reference,
+      };
+    }
+    const goal = movement.goal;
+    return {
+      movement,
+      record,
+      goal,
+      percent: toPercent(record, goal),
+      reference: null,
+    };
   });
 }
 
@@ -494,13 +514,15 @@ export function findCompletedChallenges(
     done.add("new_pr");
   }
 
-  // 10. Au moins 3 mouvements principaux à 75 % de l'objectif
+  // 10. Au moins 3 mouvements principaux au rang A (75 %)
   if (lifts.filter((lift) => lift.percent >= 75).length >= 3) {
     done.add("nen_versatility");
   }
 
-  // 11. Un mouvement principal à 100 % de l'objectif
-  if (lifts.some((lift) => lift.percent >= 100)) done.add("hatsu_awakening");
+  // 11. Un mouvement principal au niveau S de la référence (ou à son objectif)
+  if (lifts.some((lift) => lift.goal > 0 && lift.record >= lift.goal)) {
+    done.add("hatsu_awakening");
+  }
 
   return done;
 }

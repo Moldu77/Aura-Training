@@ -18,6 +18,7 @@ export function createDefaultProfile() {
     age: 22,
     height: 175,
     weight: 75,
+    sex: "male", // "male" ou "female" : choisit les références mondiales des PR
     discipline: "streetlifting",
     photo: "",
     records: { muscleUp: 15, pullUp: 40, dip: 70, squat: 150 },
@@ -194,6 +195,8 @@ export function repairProfile(profile) {
   return {
     ...createDefaultProfile(),
     ...profile,
+    // Un ancien profil sans sexe n'en reçoit pas un au hasard : vide = objectifs perso
+    sex: profile.sex ?? "",
     records: profile.records || {},
     goals: profile.goals || {},
   };

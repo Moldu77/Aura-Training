@@ -55,9 +55,9 @@ const fr = {
         title: "1. Crée ta carte de profil",
         points: [
           "Appuie sur « Modifier le profil » sous ta licence de Traqueur.",
-          "Renseigne ton nom, ton âge, ta taille, ton poids et ta discipline.",
+          "Renseigne ton nom, ton âge, ta taille, ton poids, ton sexe et ta discipline.",
           "Ajoute une photo depuis ta galerie ou l'appareil photo, puis fais-la glisser et zoome pour la cadrer.",
-          "Note tes records (PR) et tes objectifs : ils servent au calcul de tes stats.",
+          "Note tes records (PR) : ils sont comparés aux classements mondiaux de ta catégorie pour calculer tes stats.",
         ],
       },
       planning: {
@@ -181,16 +181,50 @@ const fr = {
     age: "Âge",
     height: "Taille (cm)",
     weight: "Poids (kg)",
+    sex: "Sexe",
+    sexes: { male: "Homme", female: "Femme" },
+    sexesPlural: { male: "hommes", female: "femmes" },
+    sexInfo: {
+      button: "Pourquoi indiquer ton sexe ? Explication et sources",
+      title: "Pourquoi le sexe et le poids ?",
+      why:
+        "Tes PR sont comparés aux classements mondiaux officiels. En compétition, hommes " +
+        "et femmes sont classés à part, et par catégorie de poids : à force égale, un " +
+        "PR ne vaut pas la même chose selon le sexe et le poids de corps.",
+      how:
+        "Ton sexe et ton poids choisissent donc la bonne catégorie (par exemple hommes " +
+        "-80 kg). Ils ne servent qu'à ce calcul et restent sur ton appareil.",
+      levels:
+        "Rang S : niveau du top 10 mondial de ta catégorie. A : top 10 % des athlètes " +
+        "classés. B : top 25 %. C : la moitié. D : athlète qui débute en compétition.",
+      sources: "Sources",
+      streetlifting: "Streetlifting : classements Official Streetlifting",
+      powerlifting:
+        "Powerlifting : OpenIPF (IPF, contrôlé antidopage, sans équipement)",
+      bodybuilding:
+        "Bodybuilding : pas de classement de force, on reprend OpenIPF pour le squat, " +
+        "le développé couché et le soulevé de terre ; le développé militaire garde ton objectif.",
+    },
     sport: "Quel est ton sport ?",
-    recordsLegend: "Records personnels et objectifs (kg)",
+    recordsLegend: "Records personnels (kg)",
+    referenceClass:
+      "Charge à atteindre pour chaque rang ({sex} {weightClass} kg). Seul le PR se remplit.",
+    ladder: {
+      you: "Toi : {value}",
+      gauge: "Jauge en {movement}",
+      noPr: "Indique ton PR pour voir ton rang.",
+      next: "Rang {rank} · prochain : {next} à {value} (encore {diff})",
+      top: "Rang S : niveau du top 10 mondial de ta catégorie !",
+    },
+    referenceMissing:
+      "Indique ton sexe et ton poids pour voir la charge à atteindre pour chaque rang.",
+    fixedGoal: "Pas de classement officiel : objectif fixe de {goal}.",
     hintNoDiscipline: "Choisis une discipline pour saisir tes records.",
     hintWeighted:
       "Mouvements lestés : indique la charge ajoutée (10 = +10 kg).",
     hintBest: "Indique ta meilleure charge pour chaque mouvement.",
     pr: "PR",
-    goal: "Objectif",
     prAria: "PR en {movement}",
-    goalAria: "Objectif en {movement}",
     sessionsGoal: "Objectif de séances par semaine (Flux)",
     distanceGoal:
       "Objectif de course par semaine, km (Endurance, 0 = pas de course)",
@@ -198,12 +232,11 @@ const fr = {
     save: "Enregistrer",
     errors: {
       names: "Indique ton nom et ton prénom.",
+      sex: "Indique ton sexe (il choisit les classements de référence).",
       discipline: "Choisis une discipline.",
       negative:
         "L'âge, la taille, le poids et les objectifs ne peuvent pas être négatifs.",
-      notNumbers:
-        "Les PR et objectifs doivent être des nombres (par exemple 37.5 ou 37,5).",
-      goalsPositive: "Les objectifs doivent être supérieurs à 0.",
+      notNumbers: "Les PR doivent être des nombres (par exemple 37.5 ou 37,5).",
     },
   },
 
@@ -377,7 +410,8 @@ const fr = {
     zetsuDetail: "{mastered}/{total} séries maîtrisées",
     renDetail: "charge {load}% du PR · RPE {rpe}%",
     mainLifts: "Mouvements principaux",
-    prGoal: "(PR / objectif)",
+    prGoal: "(PR / niveau S de ta catégorie)",
+    refClass: "réf. {weightClass} kg",
     help: "Comment l'aura est-elle calculée ?",
     gaugeValue: "{n}%, rang {rank}",
     hexagon: "Hexagone de l'aura",
@@ -486,11 +520,11 @@ const fr = {
     },
     nen_versatility: {
       name: "Polyvalence de l'Aura",
-      text: "Au moins 3 mouvements principaux à 75 % de leur objectif.",
+      text: "Au moins 3 mouvements principaux au rang A (75 %).",
     },
     hatsu_awakening: {
       name: "Éveil de la Signature",
-      text: "Un mouvement principal à 100 % de son objectif.",
+      text: "Un mouvement principal au niveau S : le top 10 mondial de ta catégorie.",
     },
     chimera_force: {
       name: "Force des Titans",
@@ -512,7 +546,7 @@ const fr = {
     types: [
       {
         term: "Puissance",
-        text: " : moyenne des jauges de tes mouvements principaux (PR ÷ objectif).",
+        text: " : moyenne des jauges de tes mouvements principaux (PR comparé aux classements mondiaux de ta catégorie).",
       },
       {
         term: "Endurance",
@@ -555,7 +589,7 @@ const fr = {
       },
       {
         term: "Signature",
-        text: " (capacité personnelle) : la jauge de ton meilleur mouvement (PR ÷ objectif), ta technique signature.",
+        text: " (capacité personnelle) : la jauge de ton meilleur mouvement, ta technique signature.",
       },
     ],
     rankTitle: "Niveau d'aura et rang",
@@ -585,7 +619,7 @@ const fr = {
     stars: [
       {
         term: "★",
-        text: " : un mouvement principal à son objectif et rang C ou plus.",
+        text: " : un mouvement principal au niveau S et rang C ou plus.",
       },
       {
         term: "★★",
@@ -593,7 +627,7 @@ const fr = {
       },
       {
         term: "★★★",
-        text: " : ★★, tous les mouvements principaux à leur objectif et rang S.",
+        text: " : ★★, tous les mouvements principaux au niveau S et rang S.",
       },
     ],
     emblemsTitle: "Emblèmes de rang",

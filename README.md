@@ -31,7 +31,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 👋  | Guide de bienvenue en 3 étapes à la première ouverture (« Compris, ne plus afficher »)                      |
 | 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                 |
 | 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                 |
-| 🏷️  | Records et objectifs selon la discipline                                                                    |
+| 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                          |
 | 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **charge et RPE réels**, commentaire         |
 | 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé               |
 | 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression                                                      |
@@ -50,7 +50,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 ### 🕹️ Utilisation
 
 1. À la première ouverture, un **guide** présente l'app en 3 étapes. Le bouton **Compris, ne plus afficher** le fait disparaître pour les visites suivantes ; le lien **Revoir le guide**, en bas de la page, le rouvre.
-2. Clique sur **Modifier le profil** pour renseigner ton nom, ta discipline, tes PR, tes objectifs et ta photo. Fais glisser la photo (ou pince pour zoomer) pour la placer dans le cadre.
+2. Clique sur **Modifier le profil** pour renseigner ton nom, ton poids, ton sexe, ta discipline, tes PR et ta photo. Fais glisser la photo (ou pince pour zoomer) pour la placer dans le cadre.
 3. Dans **Séances d'entraînement**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
    Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
@@ -105,7 +105,7 @@ Les stats forment un **système d'aura** façon manga. Elles sont calculées sur
 
 | Type          | Calcul                                                                                                     |
 | ------------- | ---------------------------------------------------------------------------------------------------------- |
-| Puissance     | Moyenne des jauges des mouvements principaux (PR ÷ objectif)                                               |
+| Puissance     | Moyenne des jauges des mouvements principaux (PR comparé aux classements mondiaux)                         |
 | Endurance     | Distance courue dans la semaine ÷ objectif de course ; sans course : reps cochées ÷ objectif de reps (150) |
 | Polyvalence   | Exercices différents cochés sur les 2 dernières semaines (20 = 100 %)                                      |
 | Discipline    | Part des exercices dont toutes les séries sont cochées, avec une charge réelle au moins égale à la prévue  |
@@ -127,11 +127,27 @@ Flux, Calme et Surge sont **lissés** pour ne pas retomber à 0 chaque lundi : 4
 
 **Niveau d'aura** = moyenne des quatre piliers. Il donne ton **rang de Traqueur** : **E** < 20 ≤ **D** < 40 ≤ **C** < 60 ≤ **B** < 75 ≤ **A** < 90 ≤ **S**. Les objectifs de séances, de course et de reps se règlent dans **Modifier le profil**.
 
-| Discipline    | Mouvements principaux                           | Objectifs par défaut    |
-| ------------- | ----------------------------------------------- | ----------------------- |
-| Streetlifting | Muscle-up, Pull-up, Dip (charge ajoutée), Squat | +40, +100, +140, 220 kg |
-| Powerlifting  | Squat, Bench press, Deadlift                    | 250, 180, 300 kg        |
-| Bodybuilding  | Bench press, Squat, Deadlift, Overhead press    | 140, 180, 220, 90 kg    |
+#### Rang des mouvements principaux
+
+Chaque PR est comparé aux **classements mondiaux officiels** de ta catégorie. C'est pour ça que le profil demande ton **sexe** et ton **poids** : en compétition, hommes et femmes sont classés à part, et par catégorie de poids (un bouton ⓘ l'explique à côté du choix du sexe). Ces infos ne servent qu'à ce calcul et restent sur ton appareil.
+
+| Rang | Seuil (dans ta catégorie)                       | Jauge |
+| ---- | ----------------------------------------------- | ----- |
+| S    | niveau du top 10 mondial                        | 90 %  |
+| A    | top 10 % des athlètes classés                   | 75 %  |
+| B    | top 25 %                                        | 60 %  |
+| C    | la moitié des athlètes classés                  | 40 %  |
+| D    | un athlète qui débute en compétition (top 80 %) | 20 %  |
+
+Entre deux seuils, la jauge avance en ligne droite ; 100 % = 10 % au-dessus du niveau S.
+
+| Discipline    | Mouvements principaux                           | Référence                                                                       |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------------- |
+| Streetlifting | Muscle-up, Pull-up, Dip (charge ajoutée), Squat | [Official Streetlifting](https://rankings.officialstreetlifting.com/)           |
+| Powerlifting  | Squat, Bench press, Deadlift                    | [OpenIPF](https://www.openipf.org/) (IPF, contrôlé antidopage, sans équipement) |
+| Bodybuilding  | Bench press, Squat, Deadlift, Overhead press    | OpenIPF pour les trois premiers ; l'overhead press a un objectif fixe (90 kg)   |
+
+Dans **Modifier le profil**, seul le PR se remplit : sous chaque mouvement, les charges à atteindre pour les rangs S, A, B, C et D s'affichent en lecture seule, et le rang atteint est mis en avant. Sans sexe ou sans poids indiqué, la jauge utilise un objectif fixe (PR ÷ objectif).
 
 ### 🏆 Titres, emblèmes et défis
 
@@ -147,7 +163,7 @@ Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensu
 | Initié d'Acier        | Au moins 2 semaines complètes (toutes les séances « Fait ») |
 | Aspirant de la Guilde | Au départ                                                   |
 
-**Étoiles.** ★ : un mouvement principal à son objectif et rang C ou plus. ★★ : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux à leur objectif et rang S.
+**Étoiles.** ★ : un mouvement principal au niveau S et rang C ou plus. ★★ : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux au niveau S et rang S.
 
 **Emblème de discipline.** Ta discipline (streetlifting, powerlifting ou bodybuilding) a son propre emblème, affiché sur ta photo.
 
@@ -177,8 +193,8 @@ Les animations s'arrêtent si ton téléphone est réglé pour réduire les anim
 | Camp d'Entraînement    | Une séance « Fait » d'au moins 20 séries cochées                            |
 | Serment de Force       | Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus                   |
 | Nouveau Record (PR)    | Battre un ancien PR dans **Modifier le profil**                             |
-| Polyvalence de l'Aura  | Au moins 3 mouvements principaux à 75 % de leur objectif                    |
-| Éveil de la Signature  | Un mouvement principal à 100 % de son objectif                              |
+| Polyvalence de l'Aura  | Au moins 3 mouvements principaux au rang A (75 %)                           |
+| Éveil de la Signature  | Un mouvement principal au niveau S (top 10 mondial de ta catégorie)         |
 | Force des Titans       | 10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait »     |
 
 ### 📲 Installer l'app sur son téléphone
@@ -219,7 +235,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                                    |
 | 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                             |
 | 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                 |
-| 🏷️  | Records and goals per discipline                                                                     |
+| 🏷️  | Records compared with world rankings (by sex and weight class)                                       |
 | 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment                    |
 | 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time             |
 | 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                            |
@@ -238,7 +254,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 ### 🕹️ How to use it
 
 1. On first launch, a **guide** presents the app in 3 steps. **Got it, don't show again** hides it for next time; the **Show the guide again** link at the bottom of the page reopens it.
-2. Click **Edit profile** to fill in your name, discipline, PRs, goals and photo. Drag the photo (or pinch to zoom) to place it in the frame.
+2. Click **Edit profile** to fill in your name, weight, sex, discipline, PRs and photo. Drag the photo (or pinch to zoom) to place it in the frame.
 3. In **Training sessions**, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
 4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
    For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
@@ -262,19 +278,20 @@ Weeks found in the sheet replace the same weeks in the dashboard; other weeks ar
 
 Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
 
-- **Aura type**: Might (main-lift gauges, PR ÷ goal), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (different exercises ticked over 2 weeks), Discipline (exercises fully ticked at or above the planned load), Control (sets at actual RPE 6–8), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
+- **Aura type**: Might (main-lift gauges), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (different exercises ticked over 2 weeks), Discipline (exercises fully ticked at or above the planned load), Control (sets at actual RPE 6–8), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
 - **Four pillars**: Flow ("Done" sessions ÷ weekly goal), Stillness (share of sets under control: actual RPE ≤ planned RPE + 0.5), Surge (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Signature (best main-lift gauge). Flow, Stillness and Surge are smoothed: 40% this week + 60% the average of the 3 previous active weeks.
 - **Aura level**: average of the four pillars. It gives your **Tracker rank**: E < 20 ≤ D < 40 ≤ C < 60 ≤ B < 75 ≤ A < 90 ≤ S.
+- **Main lifts**: each PR is compared with the **official world rankings** of your class, which is why the profile asks for your **sex** and **bodyweight** (men and women compete separately, by weight class; an ⓘ button explains it). S = world top 10 level (90%), A = top 10% of ranked athletes (75%), B = top 25% (60%), C = median (40%), D = beginner competitor (20%). Sources: [Official Streetlifting](https://rankings.officialstreetlifting.com/) for streetlifting, [OpenIPF](https://www.openipf.org/) (IPF, drug-tested, raw) for powerlifting and for the bodybuilding squat, bench and deadlift. In **Edit profile** you only fill in your PRs: the weight to reach for each rank (S to D) is shown read-only under each lift, with your current rank highlighted. The overhead press, or a profile without sex or weight, uses a fixed goal (PR ÷ goal).
 
 ### 🏆 Titles, emblems and challenges
 
 Everything you unlock **stays unlocked**, even if your stats drop. Find it all in the **Titles, emblems & challenges** window on your license.
 
 - **Titles**: Guild Aspirant (start), Iron Initiate (2 complete weeks), Certified Tracker (Flow and Stillness ≥ 50), Aura Master (aura ≥ 75, Surge and Signature ≥ 70), Arena Sovereign (rank A or S and Signature ≥ 90). By default the license shows your best one; you can pick another.
-- **Stars** (★ to ★★★): main lifts at their goal, regularity, complete weeks and challenges.
+- **Stars** (★ to ★★★): main lifts at S level, regularity, complete weeks and challenges.
 - **Discipline emblem**: your discipline (streetlifting, powerlifting or bodybuilding) has its own emblem, shown on your photo.
 - **Rank emblems**: each rank unlocks its emblem (and the ones below). Higher ranks add ornaments and animations: silver sheen and floating (C), orbiting aura (B), laurel and twinkling gems (A), double orbit and aura sparks (S). Animations stop if your phone asks for reduced motion.
-- **12 Order challenges**, unlocked automatically: complete weeks, streaks, RPE control, precision, heavy sets, progressive overload, volume, new PRs, main-lift goals and a 10,000 kg session.
+- **12 Order challenges**, unlocked automatically: complete weeks, streaks, RPE control, precision, heavy sets, progressive overload, volume, new PRs, main lifts at rank A or S level and a 10,000 kg session.
 
 ### 📲 Install on your phone
 

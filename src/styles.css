@@ -1066,17 +1066,33 @@ body.modal-open {
   color: var(--text-muted);
 }
 
+/* Une ligne par mouvement : nom + PR, puis les références sur toute la largeur */
 .record-row {
   display: grid;
-  grid-template-columns: 1fr 80px 80px;
+  grid-template-columns: 1fr 96px;
   align-items: end;
-  gap: 8px;
-  padding: 6px 0;
+  gap: 6px 8px;
+  padding: 8px 0;
 }
 
-.record-name {
+/* Mouvement classé : petite carte autour du nom, du PR et de l'échelle des rangs */
+.record-row:has(.reference-ladder) {
+  margin: 10px 0 0;
+  padding: 10px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--panel-bg));
+  border: 1.5px solid var(--field-border);
+  border-radius: 10px;
+}
+
+.record-row + .record-row:not(:has(.reference-ladder)) {
+  border-top: 1px dashed var(--field-border);
+}
+
+#profile-form .record-name {
+  margin: 0;
   padding-bottom: 9px;
   font-weight: 600;
+  color: var(--text);
 }
 
 .record-input {
@@ -4012,4 +4028,332 @@ button:focus-visible,
   width: auto;
   margin-top: 0;
   padding: 0 0 6px;
+}
+
+/* ===== Choix du sexe (modale du profil) + bulle d'info sur les références ===== */
+.sex-choice {
+  position: relative; /* la bulle d'info se place par rapport au groupe */
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.sex-choice legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sex-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Même style que les cartes de discipline : la case entière se touche */
+#profile-form .sex-option {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 10px 4px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 2px solid var(--field-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+#profile-form .sex-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#profile-form .sex-option:hover {
+  border-color: var(--ink);
+}
+
+#profile-form .sex-option:has(input:checked) {
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    var(--shadow-small);
+}
+
+#profile-form .sex-option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Le « i » est dans le titre du groupe ; la bulle s'ouvre en dessous, sur toute la
+   largeur du formulaire (assez de place sur téléphone) */
+.info-tip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.info-tip-button[aria-expanded="true"] {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.info-tip-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.info-tip-bubble {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text);
+  text-align: left;
+  background: var(--panel-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info-tip-title {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.info-tip-bubble a {
+  font-weight: 600;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+/* ===== Frise des rangs d'un mouvement (lecture seule, modale du profil) =====
+   Rang actuel à gauche, rang suivant à droite, le PR placé entre les deux.
+   Couleurs reprises des emblèmes : D bronze, C argent, B bleu, A or, S or et violet.
+   Chaque rang donne sa couleur dans --rank (et --rank-light pour les reflets). */
+.reference-ladder {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rank-e {
+  --rank: #7f8c8d;
+  --rank-light: #d5dbdf;
+}
+.rank-d {
+  --rank: #cd7f32;
+  --rank-light: #f6c896;
+}
+.rank-c {
+  --rank: #7b8a9c;
+  --rank-light: #f1f5f9;
+}
+.rank-b {
+  --rank: #0284c7;
+  --rank-light: #7dd3fc;
+}
+.rank-a {
+  --rank: #d99a00;
+  --rank-light: #fff2b0;
+}
+.rank-s {
+  --rank: #9333ea;
+  --rank-light: #ffd700;
+}
+
+/* Médaille | ligne | médaille. La place en haut accueille l'étiquette « Toi ». */
+.reference-frieze {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0 6px;
+  padding-top: 24px;
+}
+
+.frieze-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 56px;
+}
+
+/* Médaille ronde avec la lettre, dégradé métal du rang */
+.frieze-medal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--rank-light) 0%,
+    var(--rank) 70%
+  );
+  border: 2px solid color-mix(in srgb, var(--rank) 70%, #000);
+  border-radius: 50%;
+}
+
+/* Argent et acier : lettre foncée, sinon le blanc se perd sur le métal clair */
+.frieze-node.rank-c .frieze-medal,
+.frieze-node.rank-e .frieze-medal {
+  color: #1e293b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.frieze-node.rank-s .frieze-medal {
+  background:
+    radial-gradient(circle at 35% 30%, #fff7c7 0%, transparent 45%),
+    conic-gradient(from 200deg, #ffd700, #9333ea, #ff2a5f, #ffd700);
+}
+
+/* Rang actuel : halo de sa couleur */
+.frieze-node.is-current .frieze-medal {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--rank) 30%, transparent),
+    0 3px 10px color-mix(in srgb, var(--rank) 45%, transparent);
+}
+
+/* Rang suivant : pas encore atteint, médaille éteinte et cercle en pointillés */
+.frieze-node.is-next .frieze-medal {
+  filter: grayscale(0.7);
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.frieze-load {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.frieze-node.is-next .frieze-load {
+  color: var(--text-muted);
+}
+
+/* La ligne passe à mi-hauteur des médailles */
+.frieze-line {
+  position: relative;
+  height: 6px;
+  margin-top: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 18%, transparent) 0 6px,
+    transparent 6px 10px
+  );
+  border-radius: 999px;
+}
+
+/* Partie déjà faite : dégradé du rang actuel vers le suivant */
+.frieze-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--rank), var(--rank-light));
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* Le PR : un point sur la ligne, avec son étiquette au-dessus */
+.frieze-marker {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--field-bg);
+  border: 3px solid var(--rank);
+  border-radius: 50%;
+  box-shadow: var(--shadow-small);
+  transform: translate(-50%, -50%);
+  transition: left 0.3s ease;
+}
+
+.frieze-marker-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--on-ink);
+  background: var(--ink);
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+
+.reference-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.reference-status-rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #fff;
+  background: var(--rank);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frieze-fill,
+  .frieze-marker {
+    transition: none;
+  }
+}
+
+.reference-missing {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }

@@ -39,12 +39,6 @@ export function getDiscipline(profile) {
   return DISCIPLINES[profile.discipline] || DISCIPLINES.streetlifting;
 }
 
-// Objectif d'un mouvement : celui du profil, sinon celui par défaut
-export function getGoal(profile, movement) {
-  const customGoal = toNumber(profile.goals[movement.id]);
-  return customGoal > 0 ? customGoal : movement.goal;
-}
-
 // "+10 kg" pour un mouvement lesté, "160 kg" sinon
 export function formatRecord(movement, value) {
   if (value === "" || value === undefined || value === null) {

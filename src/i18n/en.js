@@ -57,9 +57,9 @@ const en = {
         title: "1. Create your profile card",
         points: [
           "Tap “Edit profile” under your Tracker license.",
-          "Fill in your name, age, height, weight and discipline.",
+          "Fill in your name, age, height, weight, sex and discipline.",
           "Add a picture from your gallery or camera, then drag and zoom to frame it.",
-          "Enter your records (PR) and goals: they are used to compute your stats.",
+          "Enter your records (PR): they are compared with the world rankings of your class to compute your stats.",
         ],
       },
       planning: {
@@ -186,24 +186,57 @@ const en = {
     height: "Height (cm)",
     weight: "Weight (kg)",
     sport: "What's your sport?",
-    recordsLegend: "Personal records and goals (kg)",
+    recordsLegend: "Personal records (kg)",
+    referenceClass:
+      "Weight to reach for each rank ({sex} {weightClass} kg). Only the PR can be filled in.",
+    ladder: {
+      you: "You: {value}",
+      gauge: "{movement} gauge",
+      noPr: "Enter your PR to see your rank.",
+      next: "Rank {rank} · next: {next} at {value} ({diff} to go)",
+      top: "Rank S: world top 10 level of your class!",
+    },
+    referenceMissing:
+      "Enter your sex and weight to see the weight to reach for each rank.",
+    fixedGoal: "No official ranking: fixed goal of {goal}.",
+    sex: "Sex",
+    sexes: { male: "Male", female: "Female" },
+    sexesPlural: { male: "men", female: "women" },
+    sexInfo: {
+      button: "Why enter your sex? Explanation and sources",
+      title: "Why sex and bodyweight?",
+      why:
+        "Your PRs are compared with the official world rankings. In competition, men and " +
+        "women are ranked separately, and by weight class: the same lift is not worth " +
+        "the same depending on sex and bodyweight.",
+      how:
+        "Your sex and weight pick the right class (for example men -80 kg). They are " +
+        "only used for this and stay on your device.",
+      levels:
+        "Rank S: world top 10 of your class. A: top 10% of ranked athletes. B: top 25%. " +
+        "C: half of them. D: an athlete starting in competition.",
+      sources: "Sources",
+      streetlifting: "Streetlifting: Official Streetlifting rankings",
+      powerlifting: "Powerlifting: OpenIPF (IPF, drug-tested, raw)",
+      bodybuilding:
+        "Bodybuilding: no strength ranking, so OpenIPF is used for squat, bench press " +
+        "and deadlift; the overhead press keeps your own goal.",
+    },
     hintNoDiscipline: "Choose a discipline to enter your records.",
     hintWeighted: "Weighted movements: enter the added weight (10 = +10 kg).",
     hintBest: "Enter your best lift for each movement.",
     pr: "PR",
-    goal: "Goal",
     prAria: "{movement} PR",
-    goalAria: "{movement} goal",
     sessionsGoal: "Sessions per week goal (Flow)",
     distanceGoal: "Weekly running distance goal, km (Stamina, 0 = no running)",
     repsGoal: "Weekly reps goal (Stamina when there is no running)",
     save: "Save",
     errors: {
+      sex: "Enter your sex (it picks the reference rankings).",
       names: "Please enter your last name and first name.",
       discipline: "Please choose a discipline.",
       negative: "Age, height, weight and goals cannot be negative.",
-      notNumbers: "PRs and goals must be numbers (for example 37.5 or 37,5).",
-      goalsPositive: "Goals must be greater than 0.",
+      notNumbers: "PRs must be numbers (for example 37.5 or 37,5).",
     },
   },
 
@@ -377,7 +410,8 @@ const en = {
     zetsuDetail: "{mastered}/{total} sets under control",
     renDetail: "load {load}% of PR · RPE {rpe}%",
     mainLifts: "Main lifts",
-    prGoal: "(PR / goal)",
+    prGoal: "(PR / S level of your class)",
+    refClass: "ref. {weightClass} kg",
     help: "How is the aura calculated?",
     gaugeValue: "{n}%, rank {rank}",
     hexagon: "Aura hexagon",
@@ -484,11 +518,11 @@ const en = {
     },
     nen_versatility: {
       name: "Aura Versatility",
-      text: "At least 3 main lifts at 75% of their goal.",
+      text: "At least 3 main lifts at rank A (75%).",
     },
     hatsu_awakening: {
       name: "Signature Awakening",
-      text: "One main lift at 100% of its goal.",
+      text: "One main lift at S level: the world top 10 of your class.",
     },
     chimera_force: {
       name: "Titan Force",
@@ -511,7 +545,7 @@ const en = {
     types: [
       {
         term: "Might",
-        text: ": average of your main lift gauges (PR ÷ goal).",
+        text: ": average of your main lift gauges (PR compared with the world rankings of your class).",
       },
       {
         term: "Stamina",
@@ -553,7 +587,7 @@ const en = {
       },
       {
         term: "Signature",
-        text: " (personal ability): the gauge of your best lift (PR ÷ goal), your signature technique.",
+        text: " (personal ability): the gauge of your best lift, your signature technique.",
       },
     ],
     rankTitle: "Aura level and rank",
@@ -578,14 +612,14 @@ const en = {
     ],
     starsTitle: "Stars",
     stars: [
-      { term: "★", text: ": one main lift at its goal and rank C or higher." },
+      { term: "★", text: ": one main lift at S level and rank C or higher." },
       {
         term: "★★",
         text: ": ★, Flow ≥ 80, 8 complete weeks and 3 unlocked challenges.",
       },
       {
         term: "★★★",
-        text: ": ★★, every main lift at its goal and rank S.",
+        text: ": ★★, every main lift at S level and rank S.",
       },
     ],
     emblemsTitle: "Rank emblems",

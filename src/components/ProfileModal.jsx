@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
+import ReferenceLadder from "./ReferenceLadder.jsx";
 import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
 import { DISCIPLINES } from "../config.js";
-import { isDecimal, toNumber } from "../utils/format.js";
+import { formatRecord, isDecimal, toNumber } from "../utils/format.js";
+import { getReference, SEXES } from "../utils/references.js";
+import { REFERENCE_SOURCES } from "../data/liftReferences.js";
 import { cropPicture, loadImage } from "../utils/photo.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
@@ -25,12 +28,90 @@ export default function ProfileModal({ open, profile, onClose, onSave }) {
   );
 }
 
+// Bouton « i » à côté du choix du sexe : ouvre une bulle d'explication avec les sources.
+// Ouverture au clic (pas au survol) pour marcher au doigt sur téléphone.
+function ReferenceInfo() {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+
+  // Fermeture avec Échap ou en touchant ailleurs
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    function closeOnKey(event) {
+      if (event.key === "Escape") {
+        event.stopPropagation(); // ne ferme pas la modale entière
+        setOpen(false);
+      }
+    }
+    function closeOutside(event) {
+      if (box.current && !box.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("keydown", closeOnKey, true);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnKey, true);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open]);
+
+  return (
+    <span className="info-tip" ref={box}>
+      <button
+        type="button"
+        className="info-tip-button"
+        aria-expanded={open}
+        aria-controls="sex-info"
+        aria-label={t("profileModal.sexInfo.button")}
+        onClick={() => setOpen((current) => !current)}
+      >
+        i
+      </button>
+      {open && (
+        <span id="sex-info" className="info-tip-bubble" role="note">
+          <span className="info-tip-title">
+            {t("profileModal.sexInfo.title")}
+          </span>
+          <span className="info-tip-text">{t("profileModal.sexInfo.why")}</span>
+          <span className="info-tip-text">{t("profileModal.sexInfo.how")}</span>
+          <span className="info-tip-text">
+            {t("profileModal.sexInfo.levels")}
+          </span>
+          <span className="info-tip-title">
+            {t("profileModal.sexInfo.sources")}
+          </span>
+          <a
+            href={REFERENCE_SOURCES.streetlifting}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("profileModal.sexInfo.streetlifting")}
+          </a>
+          <a
+            href={REFERENCE_SOURCES.powerlifting}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("profileModal.sexInfo.powerlifting")}
+          </a>
+          <span className="info-tip-text">
+            {t("profileModal.sexInfo.bodybuilding")}
+          </span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 function ProfileForm({ profile, onSave }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(() => ({
     ...profile,
     records: { ...profile.records },
-    goals: { ...profile.goals },
   }));
   const [error, setError] = useState("");
   // Photo affichée dans le cadre : la photo enregistrée, ou celle qu'on vient de choisir
@@ -52,6 +133,13 @@ function ProfileForm({ profile, onSave }) {
   }, [photoSource]);
 
   const discipline = DISCIPLINES[draft.discipline];
+  // Sans sexe ou sans poids, pas de catégorie : pas de références à montrer
+  const missingProfile =
+    !SEXES.includes(draft.sex) || toNumber(draft.weight) <= 0;
+  const referenceClass =
+    discipline?.movements
+      .map((movement) => getReference(draft, movement.id)?.weightClass)
+      .find(Boolean) ?? null;
   const hasWeighted = discipline?.movements.some(
     (movement) => movement.weighted,
   );
@@ -61,7 +149,7 @@ function ProfileForm({ profile, onSave }) {
     setDraft((current) => ({ ...current, [field]: value }));
   }
 
-  // PR ou objectif d'un mouvement (kind = "records" ou "goals")
+  // PR d'un mouvement (kind = "records")
   function updateMovement(kind, movementId, value) {
     setDraft((current) => ({
       ...current,
@@ -126,6 +214,9 @@ function ProfileForm({ profile, onSave }) {
     if (!draft.lastname.trim() || !draft.firstname.trim()) {
       return "names";
     }
+    if (!SEXES.includes(draft.sex)) {
+      return "sex";
+    }
     if (!draft.discipline) {
       return "discipline";
     }
@@ -140,24 +231,14 @@ function ProfileForm({ profile, onSave }) {
     if (numbers.some((value) => value !== "" && Number(value) < 0)) {
       return "negative";
     }
-    // PR et objectifs : un nombre, avec un point ou une virgule (37.5 ou 37,5)
-    const recordValues = [
-      ...Object.values(draft.records),
-      ...Object.values(draft.goals),
-    ];
+    // PR : un nombre, avec un point ou une virgule (37.5 ou 37,5)
+    const recordValues = Object.values(draft.records);
     if (
       recordValues.some(
         (value) => String(value ?? "").trim() !== "" && !isDecimal(value),
       )
     ) {
       return "notNumbers";
-    }
-    if (
-      Object.values(draft.goals).some(
-        (goal) => String(goal ?? "").trim() !== "" && toNumber(goal) <= 0,
-      )
-    ) {
-      return "goalsPositive";
     }
     return "";
   }
@@ -193,7 +274,6 @@ function ProfileForm({ profile, onSave }) {
       ...draft,
       photo,
       records: withDot(draft.records),
-      goals: withDot(draft.goals),
       lastname: draft.lastname.trim(),
       firstname: draft.firstname.trim(),
       sessionsGoal: toNumber(draft.sessionsGoal) || 5,
@@ -293,6 +373,30 @@ function ProfileForm({ profile, onSave }) {
         onChange={(event) => update("weight", event.target.value)}
       />
 
+      {/* Sexe : choisit les classements mondiaux (hommes ou femmes) qui servent de
+          référence aux PR. L'info-bulle explique pourquoi et donne les sources. */}
+      <fieldset className="sex-choice">
+        <legend>
+          {t("profileModal.sex")}
+          <ReferenceInfo />
+        </legend>
+        <div className="sex-options">
+          {SEXES.map((sex) => (
+            <label key={sex} className="sex-option">
+              <input
+                type="radio"
+                name="sex"
+                value={sex}
+                required
+                checked={draft.sex === sex}
+                onChange={() => update("sex", sex)}
+              />
+              <span>{t("profileModal.sexes." + sex)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       {/* Choix de la discipline : une carte par discipline, avec son emblème
           (une liste déroulante <select> ne peut pas afficher d'image) */}
       <fieldset className="discipline-choice">
@@ -326,48 +430,62 @@ function ProfileForm({ profile, onSave }) {
                 : "profileModal.hintBest",
           )}
         </p>
-        {discipline?.movements.map((movement) => (
-          <div className="record-row" key={movement.id}>
-            <span className="record-name">{t("movements." + movement.id)}</span>
-            <div className="record-input">
-              <label htmlFor={"pr-" + movement.id} className="record-label">
-                {t("profileModal.pr")}
+        {referenceClass && (
+          <p className="form-hint reference-class">
+            {t("profileModal.referenceClass", {
+              sex: t("profileModal.sexesPlural." + draft.sex),
+              weightClass: referenceClass,
+            })}
+          </p>
+        )}
+        {discipline?.movements.map((movement) => {
+          const movementName = t("movements." + movement.id);
+          const reference = getReference(draft, movement.id);
+          return (
+            <div className="record-row" key={movement.id}>
+              <label htmlFor={"pr-" + movement.id} className="record-name">
+                {movementName}
               </label>
-              {/* Champ texte + clavier numérique : accepte la virgule (37,5), ce que
-                  refuse un champ "number" dans une page en anglais */}
-              <input
-                type="text"
-                inputMode="decimal"
-                id={"pr-" + movement.id}
-                aria-label={t("profileModal.prAria", {
-                  movement: t("movements." + movement.id),
-                })}
-                value={draft.records[movement.id] ?? ""}
-                onChange={(event) =>
-                  updateMovement("records", movement.id, event.target.value)
-                }
-              />
+              <div className="record-input">
+                <span className="record-label" aria-hidden="true">
+                  {t("profileModal.pr")}
+                </span>
+                {/* Champ texte + clavier numérique : accepte la virgule (37,5), ce que
+                    refuse un champ "number" dans une page en anglais */}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id={"pr-" + movement.id}
+                  aria-label={t("profileModal.prAria", {
+                    movement: movementName,
+                  })}
+                  value={draft.records[movement.id] ?? ""}
+                  onChange={(event) =>
+                    updateMovement("records", movement.id, event.target.value)
+                  }
+                />
+              </div>
+              {/* Références en lecture seule : la charge à atteindre pour chaque rang,
+                  selon le sexe et le poids. Le rang atteint par le PR est mis en avant. */}
+              {reference ? (
+                <ReferenceLadder
+                  movement={movement}
+                  movementName={movementName}
+                  record={draft.records[movement.id]}
+                  reference={reference}
+                />
+              ) : (
+                <p className="reference-missing">
+                  {missingProfile
+                    ? t("profileModal.referenceMissing")
+                    : t("profileModal.fixedGoal", {
+                        goal: formatRecord(movement, movement.goal),
+                      })}
+                </p>
+              )}
             </div>
-            <div className="record-input">
-              <label htmlFor={"goal-" + movement.id} className="record-label">
-                {t("profileModal.goal")}
-              </label>
-              <input
-                type="text"
-                inputMode="decimal"
-                id={"goal-" + movement.id}
-                placeholder={movement.goal}
-                aria-label={t("profileModal.goalAria", {
-                  movement: t("movements." + movement.id),
-                })}
-                value={draft.goals[movement.id] ?? ""}
-                onChange={(event) =>
-                  updateMovement("goals", movement.id, event.target.value)
-                }
-              />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </fieldset>
 
       <label htmlFor="sessions-goal">{t("profileModal.sessionsGoal")}</label>

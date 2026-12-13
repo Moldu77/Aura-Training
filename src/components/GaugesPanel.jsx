@@ -116,7 +116,14 @@ export default function GaugesPanel({ stats, inModal = false }) {
             detail={
               formatRecord(lift.movement, lift.record) +
               " / " +
-              formatRecord(lift.movement, lift.goal)
+              formatRecord(lift.movement, lift.goal) +
+              // Avec une référence : on rappelle la catégorie de poids utilisée
+              (lift.reference
+                ? " · " +
+                  t("stats.refClass", {
+                    weightClass: lift.reference.weightClass,
+                  })
+                : "")
             }
           />
         ))}

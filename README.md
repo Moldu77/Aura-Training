@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏋️ Nen Training
+# 🏋️ Aura Training
 
 **Ton planning d'entraînement, façon fiche de personnage.**
 _Your training planner, character-sheet style._
@@ -15,11 +15,11 @@ _Your training planner, character-sheet style._
 
 ### ✨ C'est quoi ?
 
-Nen Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
+Aura Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
 
 - 🪪 une **licence de Hunter** : ta carte de profil (photo, emblème de discipline, rang, titre, infos, records)
 - 📅 un **planning de séances** éditable, semaine par semaine et jour par jour
-- 📊 des **stats inspirées du Nen** de _Hunter × Hunter_ (type d'aura, Ten, Zetsu, Ren, Hatsu), calculées à partir de tes records personnels (PR) et des séries que tu coches
+- 📊 des **stats d'aura** façon manga (type d'aura, Ten, Zetsu, Ren, Hatsu), calculées à partir de tes records personnels (PR) et des séries que tu coches
 - 🏆 des **titres, emblèmes et défis** à débloquer en progressant
 
 Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases, trames de points. Un **mode sombre** est disponible. L'app est pensée d'abord pour le **téléphone**.
@@ -39,7 +39,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre |
 | ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                              |
 | 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                    |
-| 🧬  | Stats Nen : type d'aura (hexagone), Ten, Zetsu, Ren, Hatsu, lissées sur 4 semaines, avec une aide    |
+| 🧬  | Stats d'aura : type d'aura (hexagone), Ten, Zetsu, Ren, Hatsu, lissées sur 4 semaines, avec une aide |
 | 🏅  | Rang de Hunter (E à S) et emblème animé qui s'enrichit à chaque rang                                 |
 | 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés            |
 | 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                          |
@@ -56,7 +56,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
    Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
 6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées.
-7. Les **stats Nen** et ton **rang** se mettent à jour tout seuls. Sur téléphone, le lien **Stats** du menu les ouvre dans une fenêtre. Le bouton **Comment le Nen est-il calculé ?** explique chaque calcul.
+7. Les **stats d'aura** et ton **rang** se mettent à jour tout seuls. Sur téléphone, le lien **Stats** du menu les ouvre dans une fenêtre. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
 8. Le bouton **🏆 Titres, emblèmes et défis**, sur ta licence, affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
 9. En haut de la page, **EN / FR** change la langue et l'interrupteur ☀ / ☾ passe en mode sombre. Au premier lancement, l'app prend la langue de ton téléphone, puis garde ton choix.
 
@@ -97,9 +97,9 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 
 > ⚠️ Les semaines présentes dans le tableur **remplacent** les mêmes semaines du dashboard (une confirmation est demandée lors d'un import manuel). Les autres semaines ne sont pas modifiées, et la semaine et le jour affichés ne changent pas. Les cases cochées, la case « Fait » et les valeurs réelles déjà notées sont gardées si l'exercice n'a pas changé. L'import est **en lecture seule** : le dashboard ne modifie jamais le tableur.
 
-### 📐 Calcul des stats (système Nen)
+### 📐 Calcul des stats (système d'aura)
 
-Les stats s'inspirent du **Nen** de _Hunter × Hunter_ (voir la page [Nen du Wiki Hunter x Hunter](https://hunterxhunter.fandom.com/fr/wiki/Nen)). Elles sont calculées sur la **semaine affichée**, à partir des **séries cochées**. Une charge ou un RPE réel laissé vide compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché **Fait**.
+Les stats forment un **système d'aura** façon manga. Elles sont calculées sur la **semaine affichée**, à partir des **séries cochées**. Une charge ou un RPE réel laissé vide compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché **Fait**.
 
 **Type d'aura (hexagone).** Chaque type correspond à une qualité de ton entraînement. Ton type est ton meilleur score.
 
@@ -112,11 +112,11 @@ Les stats s'inspirent du **Nen** de _Hunter × Hunter_ (voir la page [Nen du Wik
 | Manipulation    | Part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8)                                  |
 | Spécialisation  | Le plus bas des 5 autres scores ; devient ton type seulement s'ils sont tous à 80 % ou plus                |
 
-Comme sur l'hexagone du Nen, ton **efficacité** est de 100 % dans ton type, 80 % dans les deux types voisins, 60 % dans les deux suivants et 40 % dans le type opposé. La Spécialisation reste à 0 % si ce n'est pas ton type.
+Comme sur l'hexagone de l'aura, ton **efficacité** est de 100 % dans ton type, 80 % dans les deux types voisins, 60 % dans les deux suivants et 40 % dans le type opposé. La Spécialisation reste à 0 % si ce n'est pas ton type.
 
 **Les quatre principes.**
 
-| Principe | Rôle dans le Nen                        | Calcul                                                                                   |
+| Principe | Rôle dans l'aura                        | Calcul                                                                                   |
 | -------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Ten      | garder son aura, régularité             | Séances « Fait » ÷ objectif de séances par semaine (5 par défaut)                        |
 | Zetsu    | retenir son aura, gestion de la fatigue | Part des séries « maîtrisées » : RPE réel ≤ RPE prévu + 0,5 (RPE prévu vide = 8)         |
@@ -142,7 +142,7 @@ Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensu
 | Titre               | Condition                                                   |
 | ------------------- | ----------------------------------------------------------- |
 | Floor Master        | Rang A ou S et Hatsu ≥ 90                                   |
-| Maître du Nen       | Niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70                  |
+| Maître de l'Aura    | Niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70                  |
 | Hunter Licencié     | Ten ≥ 50 et Zetsu ≥ 50                                      |
 | Hunter Provisoire   | Au moins 2 semaines complètes (toutes les séances « Fait ») |
 | Candidat à l'Examen | Au départ                                                   |
@@ -177,7 +177,7 @@ Les animations s'arrêtent si ton téléphone est réglé pour réduire les anim
 | Entraînement Greed Island    | Une séance « Fait » d'au moins 20 séries cochées                            |
 | Serment et Condition         | Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus                   |
 | Nouveau Record Personnel     | Battre un ancien PR dans **Modifier le profil**                             |
-| Polyvalence du Nen           | Au moins 3 mouvements principaux à 75 % de leur objectif                    |
+| Polyvalence de l'Aura        | Au moins 3 mouvements principaux à 75 % de leur objectif                    |
 | Éveil du Hatsu               | Un mouvement principal à 100 % de son objectif                              |
 | Force des Fourmis Chimères   | 10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait »     |
 
@@ -203,37 +203,37 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 
 ### ✨ What is it?
 
-Nen Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
+Aura Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
 
 - 🪪 a **Hunter license**: your profile card (photo, discipline emblem, rank, title, info, records)
 - 📅 an editable **training plan**, week by week and day by day
-- 📊 **Nen-inspired stats** from _Hunter × Hunter_ (aura type, Ten, Zetsu, Ren, Hatsu), built on your personal records (PRs) and the sets you tick
+- 📊 manga-style **aura stats** (aura type, Ten, Zetsu, Ren, Hatsu), built on your personal records (PRs) and the sets you tick
 - 🏆 **titles, emblems and challenges** to unlock as you progress
 
 The look is inspired by manga pages: black ink on paper, panel frames, screentone dots. A **dark mode** is available. The app is designed **phone first**.
 
 ### 🎯 Features
 
-|     | Feature                                                                                  |
-| --- | ---------------------------------------------------------------------------------------- |
-| 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                        |
-| 🪪  | Hunter license: photo, discipline emblem, rank, title, stars, info, PRs                  |
-| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                     |
-| 🏷️  | Records and goals per discipline                                                         |
-| 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment        |
-| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time |
-| 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                |
-| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own        |
-| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again        |
-| ✅  | "Done" checkbox: a finished session is shown as a summary                                |
-| 🔄  | Import a training program from Google Sheets (small button above the plan)               |
-| 🧬  | Nen stats: aura type (hexagon), Ten, Zetsu, Ren, Hatsu, smoothed over 4 weeks, with help |
-| 🏅  | Hunter rank (E to S) and an animated emblem that grows richer with each rank             |
-| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show          |
-| 🌙  | Light (paper) or dark mode, remembered on the device                                     |
-| 🌍  | English or French interface                                                              |
-| 📱  | Works on phone, tablet and desktop (stats open in a window on phones)                    |
-| 📲  | Installable app, works offline                                                           |
+|     | Feature                                                                                   |
+| --- | ----------------------------------------------------------------------------------------- |
+| 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                         |
+| 🪪  | Hunter license: photo, discipline emblem, rank, title, stars, info, PRs                   |
+| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                      |
+| 🏷️  | Records and goals per discipline                                                          |
+| 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment         |
+| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time  |
+| 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                 |
+| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own         |
+| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again         |
+| ✅  | "Done" checkbox: a finished session is shown as a summary                                 |
+| 🔄  | Import a training program from Google Sheets (small button above the plan)                |
+| 🧬  | Aura stats: aura type (hexagon), Ten, Zetsu, Ren, Hatsu, smoothed over 4 weeks, with help |
+| 🏅  | Hunter rank (E to S) and an animated emblem that grows richer with each rank              |
+| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show           |
+| 🌙  | Light (paper) or dark mode, remembered on the device                                      |
+| 🌍  | English or French interface                                                               |
+| 📱  | Works on phone, tablet and desktop (stats open in a window on phones)                     |
+| 📲  | Installable app, works offline                                                            |
 
 ### 🕹️ How to use it
 
@@ -244,7 +244,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
    For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
 6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy previous week** copies it with the boxes unticked.
-7. **Nen stats** and your **rank** update on their own. On a phone, the **Stats** link in the menu opens them in a window. **How is the Nen calculated?** explains each stat.
+7. **Aura stats** and your **rank** update on their own. On a phone, the **Stats** link in the menu opens them in a window. **How is the aura calculated?** explains each stat.
 8. The **🏆 Titles, emblems & challenges** button on your license shows your titles, emblems and the 12 challenges. Pick the title and emblem shown on your license there (or **Automatic**).
 9. At the top of the page, **EN / FR** switches the language and the ☀ / ☾ switch turns on dark mode. On first launch, the app uses your phone language, then keeps your choice.
 
@@ -258,9 +258,9 @@ Two layouts are supported: one table with `Week` and `Day` columns, or one tab p
 
 Weeks found in the sheet replace the same weeks in the dashboard; other weeks are kept, and the displayed week and day don't change. Ticked boxes, "Done" and actual values are kept when the exercise hasn't changed. The import is read-only: the dashboard never writes to the sheet.
 
-### 📐 How the Nen stats work
+### 📐 How the aura stats work
 
-Stats follow the **Nen** system of _Hunter × Hunter_. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
+Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
 
 - **Aura type**: Enhancement (main-lift gauges, PR ÷ goal), Emission (running distance ÷ goal, or ticked reps ÷ reps goal without running), Transmutation (different exercises ticked over 2 weeks), Conjuration (exercises fully ticked at or above the planned load), Manipulation (sets at actual RPE 6–8), Specialization (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Specialization unless it is your type.
 - **Four principles**: Ten ("Done" sessions ÷ weekly goal), Zetsu (share of sets under control: actual RPE ≤ planned RPE + 0.5), Ren (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Hatsu (best main-lift gauge). Ten, Zetsu and Ren are smoothed: 40% this week + 60% the average of the 3 previous active weeks.
@@ -270,7 +270,7 @@ Stats follow the **Nen** system of _Hunter × Hunter_. They are computed on the 
 
 Everything you unlock **stays unlocked**, even if your stats drop. Find it all in the **Titles, emblems & challenges** window on your license.
 
-- **Titles**: Exam Candidate (start), Provisional Hunter (2 complete weeks), Licensed Hunter (Ten and Zetsu ≥ 50), Nen Master (aura ≥ 75, Ren and Hatsu ≥ 70), Floor Master (rank A or S and Hatsu ≥ 90). By default the license shows your best one; you can pick another.
+- **Titles**: Exam Candidate (start), Provisional Hunter (2 complete weeks), Licensed Hunter (Ten and Zetsu ≥ 50), Aura Master (aura ≥ 75, Ren and Hatsu ≥ 70), Floor Master (rank A or S and Hatsu ≥ 90). By default the license shows your best one; you can pick another.
 - **Stars** (★ to ★★★): main lifts at their goal, regularity, complete weeks and challenges.
 - **Specialty**: set by your discipline, with its own emblem on your photo.
 - **Rank emblems**: each rank unlocks its emblem (and the ones below). Higher ranks add ornaments and animations: silver sheen and floating (C), orbiting aura (B), laurel and twinkling gems (A), double orbit and aura sparks (S). Animations stop if your phone asks for reduced motion.

@@ -169,7 +169,7 @@ export default function StoryShareModal({
     );
   }
   const fileName =
-    "nen-training-" +
+    "aura-training-" +
     template +
     "-" +
     dayName
@@ -211,7 +211,7 @@ export default function StoryShareModal({
         setStatus("");
         await navigator.share({
           files: [file],
-          title: "Nen Training",
+          title: "Aura Training",
           text: t("story.shareText", { session: sessionTitle, result }),
         });
       } else {

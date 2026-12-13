@@ -231,7 +231,7 @@ export default function App() {
     // Tous les composants à l'intérieur peuvent lire la langue avec useTranslation()
     <LanguageContext.Provider value={translation}>
       <header className="site-header">
-        <h1>Nen Training</h1>
+        <h1>Aura Training</h1>
         <nav aria-label={t("nav.label")}>
           <ul>
             <li>

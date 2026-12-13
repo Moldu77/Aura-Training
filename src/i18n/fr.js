@@ -22,7 +22,7 @@ const fr = {
     storageFull:
       "Stockage plein : ton profil n'a pas pu être enregistré. Essaie une photo plus légère.",
     footer:
-      "Nen Training · V2 (React) · Données enregistrées sur cet appareil (localStorage)",
+      "Aura Training · V2 (React) · Données enregistrées sur cet appareil (localStorage)",
     reset: "Effacer toutes les données",
     confirmReset:
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
@@ -43,7 +43,7 @@ const fr = {
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
     title: "Bienvenue, futur Hunter !",
-    intro: "Voici comment fonctionne Nen Training, en 3 étapes.",
+    intro: "Voici comment fonctionne Aura Training, en 3 étapes.",
     stepCount: "Étape {n} sur {total}",
     stepsLabel: "Étapes du guide",
     goToStep: "Aller à l'étape {n}",
@@ -72,7 +72,7 @@ const fr = {
       hunter: {
         title: "3. Monte en rang : titres et défis",
         points: [
-          "Tes séances calculent tes stats Nen (Ten, Zetsu, Ren, Hatsu) et ton type d'aura, visibles dans « Stats ».",
+          "Tes séances calculent tes stats d'aura (Ten, Zetsu, Ren, Hatsu) et ton type, visibles dans « Stats ».",
           "Ton niveau d'aura donne ton rang, de E à S, affiché sur ta licence.",
           "Ta progression débloque des titres : un titre gagné reste à toi, même si tes stats baissent.",
           "Ouvre « Titres, emblèmes et défis » sur ta licence pour choisir ton titre et ton emblème, et suivre les 12 défis de l'Association.",
@@ -376,16 +376,16 @@ const fr = {
     renDetail: "charge {load}% du PR · RPE {rpe}%",
     mainLifts: "Mouvements principaux",
     prGoal: "(PR / objectif)",
-    help: "Comment le Nen est-il calculé ?",
+    help: "Comment l'aura est-elle calculée ?",
     gaugeValue: "{n}%, rang {rank}",
-    hexagon: "Hexagone du Nen",
+    hexagon: "Hexagone de l'aura",
     tooltip: "{name} ({alt}) : {score}% · efficacité {efficiency}%",
   },
 
   titles: {
     main: {
       floorMaster: "Floor Master",
-      nenMaster: "Maître du Nen",
+      nenMaster: "Maître de l'Aura",
       licensed: "Hunter Licencié",
       provisional: "Hunter Provisoire",
       candidate: "Candidat à l'Examen",
@@ -488,7 +488,7 @@ const fr = {
       text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil »).",
     },
     nen_versatility: {
-      name: "Polyvalence du Nen",
+      name: "Polyvalence de l'Aura",
       text: "Au moins 3 mouvements principaux à 75 % de leur objectif.",
     },
     hatsu_awakening: {
@@ -502,14 +502,14 @@ const fr = {
   },
 
   nenHelp: {
-    title: "Comment le Nen est-il calculé ?",
+    title: "Comment l'aura est-elle calculée ?",
     dataText:
       "Les calculs utilisent les séries cochées. Une charge ou un RPE « réel » laissé vide " +
       "compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché « Fait ».",
     typeTitle: "Type d'aura",
     typeText:
       "Chaque type d'aura correspond à une qualité de ton entraînement. Ton type est le plus " +
-      "élevé. Comme sur l'hexagone du Nen, tu es efficace à 100 % dans ton type, 80 % " +
+      "élevé. Comme sur l'hexagone de l'aura, tu es efficace à 100 % dans ton type, 80 % " +
       "dans les deux voisins, 60 % dans les deux suivants et 40 % dans l'opposé. La " +
       "Spécialisation reste à 0 % sauf si c'est ton type.",
     types: [
@@ -573,7 +573,7 @@ const fr = {
     titles: [
       { term: "Floor Master", text: " : rang A ou S et Hatsu ≥ 90." },
       {
-        term: "Maître du Nen",
+        term: "Maître de l'Aura",
         text: " : niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70.",
       },
       { term: "Hunter Licencié", text: " : Ten ≥ 50 et Zetsu ≥ 50." },
@@ -643,15 +643,15 @@ const fr = {
     rpe: "RPE {n}",
     bodyweight: "PDC",
     more: { one: "+ {n} autre exercice", other: "+ {n} autres exercices" },
-    auraLevel: "Aura Nen · Rang {rank}",
+    auraLevel: "Aura · Rang {rank}",
     summary: "{result} · {n} séries",
     distance: "Distance",
     pace: "Allure /km",
     hybrid: "Séance hybride",
     run: "Course",
     setsCount: { one: "{n} série", other: "{n} séries" },
-    watermark: "Nen Training · Hunter Licence",
-    watermarkShort: "Nen Training",
+    watermark: "Aura Training · Hunter Licence",
+    watermarkShort: "Aura Training",
     platforms: {
       instagram: "Instagram",
       tiktok: "TikTok",

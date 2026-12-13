@@ -19,10 +19,10 @@ export default defineConfig({
         "template-program.csv",
       ],
       manifest: {
-        name: "Nen Training",
-        short_name: "Nen Training",
+        name: "Aura Training",
+        short_name: "Aura Training",
         description:
-          "Training planner, character-sheet style, with Nen-inspired stats.",
+          "Training planner, character-sheet style, with aura stats.",
         lang: "en",
         theme_color: "#16130f",
         background_color: "#f1ebdd",

@@ -196,17 +196,10 @@ export function countDoneDays(week) {
   return week.days.filter((day) => day.done && day.exercises.length > 0).length;
 }
 
-// Jour à afficher en priorité sur téléphone : la prochaine séance pas encore faite,
-// en partant d'aujourd'hui. S'il n'y en a plus, on affiche aujourd'hui.
-export function getFocusDay(week) {
-  const today = (new Date().getDay() + 6) % 7; // getDay() : 0 = dimanche -> on veut 0 = lundi
-  const todo = week.days
-    .map((day, index) => (day.exercises.length > 0 && !day.done ? index : -1))
-    .filter((index) => index >= 0);
-  if (todo.length === 0) {
-    return today;
-  }
-  return todo.find((index) => index >= today) ?? todo[0];
+// Jour choisi dans les onglets : un numéro de 0 (lundi) à 6 (dimanche), ou "all"
+// pour toute la semaine. Une valeur abîmée revient à "all".
+export function repairChosenDay(value) {
+  return Number.isInteger(value) && value >= 0 && value <= 6 ? value : "all";
 }
 
 // Copie d'une semaine avec toutes les cases « terminé » et toutes les séries décochées
@@ -269,6 +262,6 @@ export function mergeWeeks(planning, sheetWeeks) {
       }),
     };
   });
-  // On affiche la première semaine importée
-  return { weeks, currentWeek: Math.min(...numbers) - 1 };
+  // On garde la semaine que l'utilisateur regardait : c'est lui qui change de semaine
+  return { ...planning, weeks, currentWeek: planning.currentWeek };
 }

@@ -52,7 +52,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 4. Ajoute des semaines avec **+ Add a week**, ou recopie la semaine précédente avec **Copy previous week**.
 5. Les **jauges**, les **stats Nen** et ton **rang** se mettent à jour tout seuls.
 6. Coche **Done** quand une séance est finie : le jour est caché de la semaine (le lien **Show them** le réaffiche, sous forme de résumé). La case reste cochée après un import Google Sheets, et **Copy previous week** repart de cases décochées.
-7. Les **onglets des jours** (`Week`, `Mon`, `Tue`…) affichent un seul jour ou toute la semaine. ✓ = terminé, • = séance à faire. Sur téléphone, l'app ouvre directement la prochaine séance à faire, et passe à la suivante dès que tu coches **Done**.
+7. Les **onglets des jours** (`Week`, `Mon`, `Tue`…) affichent un seul jour ou toute la semaine. ✓ = terminé, • = séance à faire. L'app retient la semaine et le jour que tu as choisis et les rouvre tels quels (même après un import Google Sheets) : c'est toi qui changes de semaine ou de jour.
 8. L'interrupteur **Dark mode**, en haut de la page, passe du mode clair au mode sombre. Ton choix est gardé pour les prochaines visites.
 9. En bas des stats, le bouton **How is the Nen calculated?** explique comment chaque stat est calculée.
 10. Les boutons **EN / FR**, en haut de la page, changent la langue de l'interface. Au premier lancement, l'app choisit la langue de ton téléphone ou de ton navigateur, puis garde ton choix. Les noms des boutons cités ici sont ceux de la version anglaise.
@@ -172,7 +172,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                        |
 | ☑️  | One checkbox per set, with a counter (e.g. 2/4)                                                  |
 | ✅  | "Done" checkbox: a finished day is hidden and summarized                                         |
-| 📆  | Day tabs: a single day or the whole week (phone opens on the next session)                       |
+| 📆  | Day tabs: a single day or the whole week (the chosen week and day are kept)                      |
 | 🔄  | Import a training program from Google Sheets                                                     |
 | 📊  | Main-lift gauges (PR ÷ goal)                                                                     |
 | 🧬  | Nen stats: aura type (hexagon), Ten, Zetsu, Ren, Hatsu, with a window explaining the calculation |

@@ -6,18 +6,17 @@ import { useTranslation } from "../hooks/useTranslation.js";
 const SECRET_TAPS = 7;
 const SECRET_DELAY = 1500; // ms maximum entre deux touches
 
-// Bloc de la licence : emblème du rang + titre doré, étoiles, spécialité et niveau d'aura.
-// title et specialty sont des textes déjà traduits.
+// Bloc de la licence : emblème du rang + titre doré, étoiles et niveau d'aura.
+// title est un texte déjà traduit.
 // rank = rang actuel (dit aux lecteurs d'écran) ; emblem = emblème affiché (celui choisi
 // dans « Titres et défis », ou celui du rang actuel).
-// isAdmin : statut secret « Président de l'Association ». onSecretGesture est appelé
+// isAdmin : statut secret « Grand Architecte » (avec sa ligne « Créateur & Fondateur »). onSecretGesture est appelé
 // après 7 touches rapides sur l'emblème (App demande alors le code secret).
 export default function HunterRankAndTitle({
   rank = "E",
   emblem = rank,
   title,
   stars = 0,
-  specialty,
   auraLevel,
   isAdmin = false,
   onSecretGesture,
@@ -39,7 +38,8 @@ export default function HunterRankAndTitle({
   }
 
   const shownTitle = isAdmin ? t("titles.admin.title") : title;
-  const shownSpecialty = isAdmin ? t("titles.admin.specialty") : specialty;
+  // Sous-titre : seulement pour le statut secret (plus de spécialité par discipline)
+  const shownSpecialty = isAdmin ? t("titles.admin.specialty") : null;
   // Le Président a toujours les 3 étoiles
   const shownStars = isAdmin ? 3 : stars;
 

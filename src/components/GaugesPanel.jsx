@@ -69,7 +69,7 @@ export default function GaugesPanel({ stats, inModal = false }) {
       </p>
       <ul className="gauge-list">
         <Gauge
-          label="Ten"
+          label={t("stats.principleNames.ten")}
           percent={principles.ten}
           detail={t("stats.tenDetail", {
             done: details.sessions,
@@ -77,7 +77,7 @@ export default function GaugesPanel({ stats, inModal = false }) {
           })}
         />
         <Gauge
-          label="Zetsu"
+          label={t("stats.principleNames.zetsu")}
           percent={principles.zetsu}
           detail={t("stats.zetsuDetail", {
             mastered: details.mastered,
@@ -85,7 +85,7 @@ export default function GaugesPanel({ stats, inModal = false }) {
           })}
         />
         <Gauge
-          label="Ren"
+          label={t("stats.principleNames.ren")}
           percent={principles.ren}
           detail={t("stats.renDetail", {
             load: details.loadPercent,
@@ -93,7 +93,7 @@ export default function GaugesPanel({ stats, inModal = false }) {
           })}
         />
         <Gauge
-          label="Hatsu"
+          label={t("stats.principleNames.hatsu")}
           percent={principles.hatsu}
           detail={
             best

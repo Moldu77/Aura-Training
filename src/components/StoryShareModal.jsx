@@ -75,7 +75,7 @@ export default function StoryShareModal({
     : t("titles.main." + titleId);
   const stars = isAdmin ? 3 : stats.title.stars;
   const fullName =
-    (profile.firstname + " " + profile.lastname).trim() || "Hunter";
+    (profile.firstname + " " + profile.lastname).trim() || t("story.anonymous");
   const kg = session.volume.toLocaleString(language);
   const km = session.distance.toLocaleString(language);
   // Résultat principal : « 7 890 kg », « 10 km » ou « 7 890 kg · 10 km »
@@ -404,7 +404,8 @@ export default function StoryShareModal({
                 <div className="stk-aura-principles">
                   {PRINCIPLES.map((id) => (
                     <span key={id}>
-                      {id.toUpperCase()} {stats.principles[id]}%
+                      {t("stats.principleNames." + id).toUpperCase()}{" "}
+                      {stats.principles[id]}%
                     </span>
                   ))}
                 </div>

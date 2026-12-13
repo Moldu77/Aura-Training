@@ -28,10 +28,10 @@ const fr = {
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
     guide: "Revoir le guide",
   },
-  // Code secret du statut « Président de l'Association »
+  // Code secret du statut « Grand Architecte »
   adminCode: {
     title: "Code secret",
-    label: "Code du Président",
+    label: "Code du Grand Architecte",
     submit: "Valider",
     errors: {
       wrong: "Code incorrect.",
@@ -42,7 +42,7 @@ const fr = {
   },
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
-    title: "Bienvenue, futur Hunter !",
+    title: "Bienvenue, futur Traqueur !",
     intro: "Voici comment fonctionne Aura Training, en 3 étapes.",
     stepCount: "Étape {n} sur {total}",
     stepsLabel: "Étapes du guide",
@@ -54,7 +54,7 @@ const fr = {
       profile: {
         title: "1. Crée ta carte de profil",
         points: [
-          "Appuie sur « Modifier le profil » sous ta licence de Hunter.",
+          "Appuie sur « Modifier le profil » sous ta licence de Traqueur.",
           "Renseigne ton nom, ton âge, ta taille, ton poids et ta discipline.",
           "Ajoute une photo depuis ta galerie ou l'appareil photo, puis fais-la glisser et zoome pour la cadrer.",
           "Note tes records (PR) et tes objectifs : ils servent au calcul de tes stats.",
@@ -72,10 +72,10 @@ const fr = {
       hunter: {
         title: "3. Monte en rang : titres et défis",
         points: [
-          "Tes séances calculent tes stats d'aura (Ten, Zetsu, Ren, Hatsu) et ton type, visibles dans « Stats ».",
+          "Tes séances calculent tes stats d'aura (Flux, Calme, Surge, Signature) et ton type, visibles dans « Stats ».",
           "Ton niveau d'aura donne ton rang, de E à S, affiché sur ta licence.",
           "Ta progression débloque des titres : un titre gagné reste à toi, même si tes stats baissent.",
-          "Ouvre « Titres, emblèmes et défis » sur ta licence pour choisir ton titre et ton emblème, et suivre les 12 défis de l'Association.",
+          "Ouvre « Titres, emblèmes et défis » sur ta licence pour choisir ton titre et ton emblème, et suivre les 12 défis de l'Ordre.",
         ],
       },
     },
@@ -112,43 +112,39 @@ const fr = {
 
   nenTypes: {
     enhancement: {
-      name: "Renforcement",
-      alt: "Enhancement",
-      divination:
-        "Le niveau de l'eau change : la force brute, tes charges mènent la danse.",
+      name: "Puissance",
+      alt: "Might",
+      divination: "La force brute : tes charges mènent la danse.",
     },
     transmutation: {
-      name: "Transformation",
-      alt: "Transmutation",
-      divination:
-        "Le goût de l'eau change : tu varies beaucoup ton entraînement.",
+      name: "Polyvalence",
+      alt: "Versatility",
+      divination: "Tu varies beaucoup ton entraînement.",
     },
     conjuration: {
-      name: "Matérialisation",
-      alt: "Conjuration",
-      divination:
-        "Des impuretés apparaissent : ton programme est précis et bien préparé.",
+      name: "Discipline",
+      alt: "Discipline",
+      divination: "Ton programme est précis et bien préparé.",
     },
     specialization: {
-      name: "Spécialisation",
-      alt: "Specialization",
-      divination: "Il se passe quelque chose d'unique : tu es fort partout.",
+      name: "Transcendance",
+      alt: "Transcendence",
+      divination: "Quelque chose d'unique : tu es fort partout.",
     },
     manipulation: {
-      name: "Manipulation",
-      alt: "Manipulation",
-      divination: "La feuille bouge : tu contrôles ton effort et ton rythme.",
+      name: "Contrôle",
+      alt: "Control",
+      divination: "Tu contrôles ton effort et ton rythme.",
     },
     emission: {
-      name: "Émission",
-      alt: "Emission",
-      divination:
-        "La couleur de l'eau change : ton aura va loin, comme tes footings.",
+      name: "Endurance",
+      alt: "Stamina",
+      divination: "Ton aura va loin, comme tes footings.",
     },
   },
 
   profileCard: {
-    title: "Profil du Hunter",
+    title: "Profil du Traqueur",
     lastName: "Nom",
     firstName: "Prénom",
     age: "Âge",
@@ -158,7 +154,7 @@ const fr = {
     photoOf: "Photo de profil de {name}",
     photo: "Photo de profil",
     badge: "Discipline : {name}",
-    rank: "Rang de Hunter",
+    rank: "Rang de Traqueur",
     auraLevel: "Niveau d'aura {n}",
     records: "Records personnels",
     edit: "Modifier le profil",
@@ -196,10 +192,10 @@ const fr = {
     goal: "Objectif",
     prAria: "PR en {movement}",
     goalAria: "Objectif en {movement}",
-    sessionsGoal: "Objectif de séances par semaine (Ten)",
+    sessionsGoal: "Objectif de séances par semaine (Flux)",
     distanceGoal:
-      "Objectif de course par semaine, km (Émission, 0 = pas de course)",
-    repsGoal: "Objectif de reps par semaine (Émission si pas de course)",
+      "Objectif de course par semaine, km (Endurance, 0 = pas de course)",
+    repsGoal: "Objectif de reps par semaine (Endurance si pas de course)",
     save: "Enregistrer",
     errors: {
       names: "Indique ton nom et ton prénom.",
@@ -361,15 +357,22 @@ const fr = {
   },
 
   stats: {
-    title: "Stats du Hunter",
+    title: "Stats du Traqueur",
     auraType: "Type d'aura",
     auraLevel: "Niveau d'aura {n} · rang {rank}",
     efficiency: "eff. {n}%",
-    principles: "Les quatre principes",
+    principles: "Les 4 Piliers de l'Aura",
+    // Noms des 4 piliers (jauges, sticker « Jauge d'Aura »)
+    principleNames: {
+      ten: "Flux",
+      zetsu: "Calme",
+      ren: "Surge",
+      hatsu: "Signature",
+    },
     smoothed: {
-      one: "Ten, Zetsu et Ren : semaine affichée seulement (pas encore d'historique).",
+      one: "Flux, Calme et Surge : semaine affichée seulement (pas encore d'historique).",
       other:
-        "Ten, Zetsu et Ren : lissés sur {n} semaines (40 % cette semaine, 60 % les précédentes).",
+        "Flux, Calme et Surge : lissés sur {n} semaines (40 % cette semaine, 60 % les précédentes).",
     },
     tenDetail: "{done} séance(s) faite(s) / {goal}",
     zetsuDetail: "{mastered}/{total} séries maîtrisées",
@@ -384,38 +387,33 @@ const fr = {
 
   titles: {
     main: {
-      floorMaster: "Floor Master",
+      floorMaster: "Seigneur de l'Arène",
       nenMaster: "Maître de l'Aura",
-      licensed: "Hunter Licencié",
-      provisional: "Hunter Provisoire",
-      candidate: "Candidat à l'Examen",
-    },
-    specialty: {
-      powerlifting: "Hunter de Bêtes",
-      streetlifting: "Blacklist Hunter",
-      bodybuilding: "Hunter Sculpteur",
+      licensed: "Traqueur Certifié",
+      provisional: "Initié d'Acier",
+      candidate: "Aspirant de la Guilde",
     },
     stars: { one: "{n} étoile", other: "{n} étoiles" },
     // Statut secret du créateur (licence)
     admin: {
-      title: "Président de l'Association",
+      title: "Grand Architecte",
       specialty: "Créateur & Fondateur",
-      rank: "Statut : Président de l'Association Hunter",
+      rank: "Statut : Grand Architecte de l'Ordre des Traqueurs",
     },
     // Condition pour débloquer chaque titre (modale « Titres, emblèmes et défis »)
     conditions: {
       candidate: "Au départ.",
       provisional:
         "Au moins 2 semaines complètes (toutes les séances « Fait »).",
-      licensed: "Ten ≥ 50 et Zetsu ≥ 50.",
-      nenMaster: "Niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70.",
-      floorMaster: "Rang A ou S et Hatsu ≥ 90.",
+      licensed: "Flux ≥ 50 et Calme ≥ 50.",
+      nenMaster: "Niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70.",
+      floorMaster: "Rang A ou S et Signature ≥ 90.",
     },
   },
 
   titlesModal: {
     title: "Titres, emblèmes et défis",
-    titlesLegend: "Ton titre de Hunter",
+    titlesLegend: "Ton titre de Traqueur",
     titlesHint:
       "Choisis le titre affiché sur ta licence. Un titre atteint une fois reste débloqué, même si tes stats baissent.",
     auto: "Automatique",
@@ -426,7 +424,7 @@ const fr = {
       "Choisis l'emblème affiché sur ta licence. Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours.",
     autoEmblemDesc: "Celui de ton rang actuel : {rank}.",
     adminEmblem:
-      "Affiché sur ta licence tant que le statut de Président est activé.",
+      "Affiché sur ta licence tant que le statut de Grand Architecte est activé.",
   },
   // Emblèmes de rang (modale « Titres, emblèmes et défis »)
   emblems: {
@@ -437,14 +435,14 @@ const fr = {
       B: "Platine azur",
       A: "Or et rubis",
       S: "Or royal",
-      admin: "Cœur du Président",
+      admin: "Cœur de l'Architecte",
     },
     start: "Au départ.",
     condition: "Atteindre le rang {rank}.",
   },
 
   challengesPanel: {
-    title: "Défis de l'Association",
+    title: "Défis de l'Ordre",
     count: "({n} / {total})",
     unlocked: "débloqué",
     locked: "verrouillé",
@@ -452,23 +450,23 @@ const fr = {
 
   challenges: {
     week_perfect: {
-      name: "Examen de l'Endurance",
+      name: "Épreuve d'Endurance",
       text: "Toutes les séances prévues d'une semaine cochées « Fait ».",
     },
     streak_4w: {
-      name: "Ascension de la Tour Céleste",
+      name: "Ascension de l'Arène",
       text: "4 semaines d'affilée avec au moins 3 séances « Fait ».",
     },
     zetsu_master: {
-      name: "Maître du Zetsu",
-      text: "Zetsu à 90 % ou plus sur une semaine d'au moins 3 séances « Fait ».",
+      name: "Maître du Calme",
+      text: "Calme à 90 % ou plus sur une semaine d'au moins 3 séances « Fait ».",
     },
     precision_100: {
       name: "Précision Chirurgicale",
       text: "Une séance « Fait » où chaque exercice a sa charge réelle égale à la charge prévue et un RPE réel au plus égal au RPE prévu.",
     },
     limit_breaker: {
-      name: "Briser ses Limites",
+      name: "Briseur de Limites",
       text: "Une série à RPE 9,5 ou plus dans une séance « Fait ».",
     },
     progressive_overload: {
@@ -476,15 +474,15 @@ const fr = {
       text: "Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente.",
     },
     greed_island: {
-      name: "Entraînement Greed Island",
+      name: "Camp d'Entraînement",
       text: "Une séance « Fait » d'au moins 20 séries cochées.",
     },
     vow_condition: {
-      name: "Serment et Condition",
+      name: "Serment de Force",
       text: "Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus.",
     },
     new_pr: {
-      name: "Nouveau Record Personnel",
+      name: "Nouveau Record (PR)",
       text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil »).",
     },
     nen_versatility: {
@@ -492,11 +490,11 @@ const fr = {
       text: "Au moins 3 mouvements principaux à 75 % de leur objectif.",
     },
     hatsu_awakening: {
-      name: "Éveil du Hatsu",
+      name: "Éveil de la Signature",
       text: "Un mouvement principal à 100 % de son objectif.",
     },
     chimera_force: {
-      name: "Force des Fourmis Chimères",
+      name: "Force des Titans",
       text: "10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait ».",
     },
   },
@@ -511,77 +509,78 @@ const fr = {
       "Chaque type d'aura correspond à une qualité de ton entraînement. Ton type est le plus " +
       "élevé. Comme sur l'hexagone de l'aura, tu es efficace à 100 % dans ton type, 80 % " +
       "dans les deux voisins, 60 % dans les deux suivants et 40 % dans l'opposé. La " +
-      "Spécialisation reste à 0 % sauf si c'est ton type.",
+      "Transcendance reste à 0 % sauf si c'est ton type.",
     types: [
       {
-        term: "Renforcement",
+        term: "Puissance",
         text: " : moyenne des jauges de tes mouvements principaux (PR ÷ objectif).",
       },
       {
-        term: "Émission",
+        term: "Endurance",
         text: " : distance courue dans la semaine ÷ ton objectif de course. Avec un objectif de course à 0 : reps cochées de la semaine ÷ ton objectif de reps (150 par défaut).",
       },
       {
-        term: "Transformation",
+        term: "Polyvalence",
         text: " : exercices différents cochés sur les 2 dernières semaines (20 = 100 %).",
       },
       {
-        term: "Matérialisation",
+        term: "Discipline",
         text: " : part des exercices de la semaine dont toutes les séries sont cochées, avec une charge réelle au moins égale à la charge prévue.",
       },
       {
-        term: "Manipulation",
+        term: "Contrôle",
         text: " : part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8).",
       },
       {
-        term: "Spécialisation",
+        term: "Transcendance",
         text: " : ton score le plus bas parmi les cinq autres. Elle devient ton type seulement si les cinq atteignent 80 %.",
       },
     ],
-    principlesTitle: "Les quatre principes",
+    principlesTitle: "Les 4 Piliers de l'Aura",
     smoothingText:
-      "Ten, Zetsu et Ren sont lissés pour ne pas retomber à 0 chaque lundi : 40 % pour la " +
+      "Flux, Calme et Surge sont lissés pour ne pas retomber à 0 chaque lundi : 40 % pour la " +
       "semaine affichée + 60 % pour la moyenne des 3 semaines actives d'avant (ou de " +
       "celles qui existent).",
     principles: [
       {
-        term: "Ten",
+        term: "Flux",
         text: " (garder l'aura, régularité) : séances « Fait » ÷ ton objectif de séances par semaine.",
       },
       {
-        term: "Zetsu",
+        term: "Calme",
         text: " (retenir l'aura, gestion de la fatigue) : part des séries cochées « maîtrisées », c'est-à-dire avec un RPE réel au plus égal au RPE prévu + 0,5 (RPE prévu vide = 8). Aucune série cochée = 0.",
       },
       {
-        term: "Ren",
+        term: "Surge",
         text: " (libérer l'aura, intensité) : le plus haut entre la charge réelle max ÷ PR (moyenne des mouvements principaux faits) et le RPE réel moyen ÷ 10.",
       },
       {
-        term: "Hatsu",
+        term: "Signature",
         text: " (capacité personnelle) : la jauge de ton meilleur mouvement (PR ÷ objectif), ta technique signature.",
       },
     ],
     rankTitle: "Niveau d'aura et rang",
     rankText:
-      "Le niveau d'aura est la moyenne des quatre principes. Il donne ton rang : S dès " +
+      "Le niveau d'aura est la moyenne des quatre piliers. Il donne ton rang : S dès " +
       "90, A dès 75, B dès 60, C dès 40, D dès 20, E en dessous.",
-    titlesTitle: "Titre de Hunter",
+    titlesTitle: "Titre de Traqueur",
     titlesText:
-      "Affiché sur ta licence : titre, étoiles et spécialité de ta discipline (Hunter de " +
-      "Bêtes en powerlifting, Blacklist Hunter en streetlifting, Hunter Sculpteur en " +
-      "bodybuilding). Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
+      "Affiché sur ta licence avec tes étoiles. Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
     titles: [
-      { term: "Floor Master", text: " : rang A ou S et Hatsu ≥ 90." },
+      {
+        term: "Seigneur de l'Arène",
+        text: " : rang A ou S et Signature ≥ 90.",
+      },
       {
         term: "Maître de l'Aura",
-        text: " : niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70.",
+        text: " : niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70.",
       },
-      { term: "Hunter Licencié", text: " : Ten ≥ 50 et Zetsu ≥ 50." },
+      { term: "Traqueur Certifié", text: " : Flux ≥ 50 et Calme ≥ 50." },
       {
-        term: "Hunter Provisoire",
+        term: "Initié d'Acier",
         text: " : au moins 2 semaines complètes (toutes les séances « Fait »).",
       },
-      { term: "Candidat à l'Examen", text: " : au départ." },
+      { term: "Aspirant de la Guilde", text: " : au départ." },
     ],
     starsTitle: "Étoiles",
     stars: [
@@ -591,7 +590,7 @@ const fr = {
       },
       {
         term: "★★",
-        text: " : ★, Ten ≥ 80, 8 semaines complètes et 3 défis débloqués.",
+        text: " : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués.",
       },
       {
         term: "★★★",
@@ -622,7 +621,7 @@ const fr = {
       },
     ],
     challengesText:
-      "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
+      "Les 12 défis de l'Ordre se débloquent tout seuls quand tu les réussis, et " +
       "restent débloqués. Retrouve-les dans « Titres, emblèmes et défis », sur ta licence.",
   },
   story: {
@@ -630,7 +629,7 @@ const fr = {
     templatesLabel: "Modèle de sticker",
     templates: {
       compact: "Compact",
-      license: "Licence Hunter",
+      license: "Licence de Traqueur",
       aura: "Jauge d'Aura",
     },
     previewLabel: "Aperçu du sticker « {template} » (fond transparent)",
@@ -650,8 +649,9 @@ const fr = {
     hybrid: "Séance hybride",
     run: "Course",
     setsCount: { one: "{n} série", other: "{n} séries" },
-    watermark: "Aura Training · Hunter Licence",
+    watermark: "Généré par Aura Training • 100% Ordre",
     watermarkShort: "Aura Training",
+    anonymous: "Traqueur", // nom affiché si le profil n'a ni nom ni prénom
     platforms: {
       instagram: "Instagram",
       tiktok: "TikTok",

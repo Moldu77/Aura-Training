@@ -314,7 +314,7 @@ export function calculateNenStats(
       completeWeeks,
       unlocked: unlockedChallenges,
     }),
-    // Spécialité selon la discipline (même discipline de secours que getDiscipline)
+    // Discipline (pour l'emblème de la photo), même discipline de secours que getDiscipline
     specialty:
       profile.discipline in DISCIPLINES ? profile.discipline : "streetlifting",
   };

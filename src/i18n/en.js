@@ -30,10 +30,10 @@ const en = {
       "Delete your profile and all your sessions from this browser?",
     guide: "Show the guide again",
   },
-  // Secret code of the "Chairman of the Association" status
+  // Secret code of the "Chairman of the Order" status
   adminCode: {
     title: "Secret code",
-    label: "Chairman code",
+    label: "Architect code",
     submit: "Confirm",
     errors: {
       wrong: "Wrong code.",
@@ -44,7 +44,7 @@ const en = {
   },
   // Welcome modal (first time the app is opened)
   welcome: {
-    title: "Welcome, future Hunter!",
+    title: "Welcome, future Tracker!",
     intro: "Here is how Aura Training works, in 3 steps.",
     stepCount: "Step {n} of {total}",
     stepsLabel: "Guide steps",
@@ -56,7 +56,7 @@ const en = {
       profile: {
         title: "1. Create your profile card",
         points: [
-          "Tap “Edit profile” under your Hunter license.",
+          "Tap “Edit profile” under your Tracker license.",
           "Fill in your name, age, height, weight and discipline.",
           "Add a picture from your gallery or camera, then drag and zoom to frame it.",
           "Enter your records (PR) and goals: they are used to compute your stats.",
@@ -74,10 +74,10 @@ const en = {
       hunter: {
         title: "3. Rank up: titles and challenges",
         points: [
-          "Your sessions compute your aura stats (Ten, Zetsu, Ren, Hatsu) and your type, shown in “Stats”.",
+          "Your sessions compute your aura stats (Flow, Stillness, Surge, Signature) and your type, shown in “Stats”.",
           "Your aura level gives your rank, from E to S, shown on your license.",
           "Your progress unlocks titles: a title you earned stays yours, even if your stats drop.",
-          "Open “Titles, emblems & challenges” on your license to pick your title and emblem, and follow the 12 Association challenges.",
+          "Open “Titles, emblems & challenges” on your license to pick your title and emblem, and follow the 12 Order challenges.",
         ],
       },
     },
@@ -116,43 +116,39 @@ const en = {
   // name = nom affiché, alt = l'autre nom (entre parenthèses ou après le point)
   nenTypes: {
     enhancement: {
-      name: "Enhancement",
-      alt: "Renforcement",
-      divination:
-        "The water level changes: raw power, your lifts lead the way.",
+      name: "Might",
+      alt: "Puissance",
+      divination: "Raw power: your loads lead the way.",
     },
     transmutation: {
-      name: "Transmutation",
-      alt: "Transformation",
-      divination:
-        "The taste of the water changes: you vary your training a lot.",
+      name: "Versatility",
+      alt: "Polyvalence",
+      divination: "You vary your training a lot.",
     },
     conjuration: {
-      name: "Conjuration",
-      alt: "Matérialisation",
-      divination:
-        "Impurities appear: your program is precise and well planned.",
+      name: "Discipline",
+      alt: "Discipline",
+      divination: "Your program is precise and well prepared.",
     },
     specialization: {
-      name: "Specialization",
-      alt: "Spécialisation",
-      divination: "Something unique happens: you are strong everywhere.",
+      name: "Transcendence",
+      alt: "Transcendance",
+      divination: "Something unique: you are strong everywhere.",
     },
     manipulation: {
-      name: "Manipulation",
-      alt: "Manipulation",
-      divination: "The leaf moves: you control your effort and your pace.",
+      name: "Control",
+      alt: "Contrôle",
+      divination: "You control your effort and your pace.",
     },
     emission: {
-      name: "Emission",
-      alt: "Émission",
-      divination:
-        "The color of the water changes: your aura goes far, like your runs.",
+      name: "Stamina",
+      alt: "Endurance",
+      divination: "Your aura reaches far, like your runs.",
     },
   },
 
   profileCard: {
-    title: "Hunter profile",
+    title: "Tracker profile",
     lastName: "Last name",
     firstName: "First name",
     age: "Age",
@@ -162,7 +158,7 @@ const en = {
     photoOf: "Profile photo of {name}",
     photo: "Profile photo",
     badge: "Discipline: {name}",
-    rank: "Hunter rank",
+    rank: "Tracker rank",
     auraLevel: "Aura level {n}",
     records: "Personal records",
     edit: "Edit profile",
@@ -199,9 +195,9 @@ const en = {
     goal: "Goal",
     prAria: "{movement} PR",
     goalAria: "{movement} goal",
-    sessionsGoal: "Sessions per week goal (Ten)",
-    distanceGoal: "Weekly running distance goal, km (Emission, 0 = no running)",
-    repsGoal: "Weekly reps goal (Emission when there is no running)",
+    sessionsGoal: "Sessions per week goal (Flow)",
+    distanceGoal: "Weekly running distance goal, km (Stamina, 0 = no running)",
+    repsGoal: "Weekly reps goal (Stamina when there is no running)",
     save: "Save",
     errors: {
       names: "Please enter your last name and first name.",
@@ -361,15 +357,22 @@ const en = {
   },
 
   stats: {
-    title: "Hunter stats",
+    title: "Tracker stats",
     auraType: "Aura type",
     auraLevel: "Aura level {n} · rank {rank}",
     efficiency: "eff. {n}%",
-    principles: "The four principles",
+    principles: "The 4 Pillars of Aura",
+    // Names of the 4 pillars (gauges, "Aura Gauge" sticker)
+    principleNames: {
+      ten: "Flow",
+      zetsu: "Stillness",
+      ren: "Surge",
+      hatsu: "Signature",
+    },
     smoothed: {
-      one: "Ten, Zetsu and Ren: shown week only (no history yet).",
+      one: "Flow, Stillness and Surge: shown week only (no history yet).",
       other:
-        "Ten, Zetsu and Ren: smoothed over {n} weeks (40% this week, 60% the previous ones).",
+        "Flow, Stillness and Surge: smoothed over {n} weeks (40% this week, 60% the previous ones).",
     },
     tenDetail: "{done} session(s) done / {goal}",
     zetsuDetail: "{mastered}/{total} sets under control",
@@ -384,37 +387,32 @@ const en = {
 
   titles: {
     main: {
-      floorMaster: "Floor Master",
+      floorMaster: "Arena Sovereign",
       nenMaster: "Aura Master",
-      licensed: "Licensed Hunter",
-      provisional: "Provisional Hunter",
-      candidate: "Exam Candidate",
-    },
-    specialty: {
-      powerlifting: "Beast Hunter",
-      streetlifting: "Blacklist Hunter",
-      bodybuilding: "Sculptor Hunter",
+      licensed: "Certified Tracker",
+      provisional: "Iron Initiate",
+      candidate: "Guild Aspirant",
     },
     stars: { one: "{n} star", other: "{n} stars" },
     // Creator's secret status (license)
     admin: {
-      title: "Chairman of the Association",
+      title: "Supreme Architect",
       specialty: "Creator & Founder",
-      rank: "Status: Chairman of the Hunter Association",
+      rank: "Status: Supreme Architect of the Order of Trackers",
     },
     // Condition to unlock each title ("Titles, emblems & challenges" modal)
     conditions: {
       candidate: "To start with.",
       provisional: 'At least 2 complete weeks (every session "Done").',
-      licensed: "Ten ≥ 50 and Zetsu ≥ 50.",
-      nenMaster: "Aura level ≥ 75, Ren ≥ 70 and Hatsu ≥ 70.",
-      floorMaster: "Rank A or S and Hatsu ≥ 90.",
+      licensed: "Flow ≥ 50 and Stillness ≥ 50.",
+      nenMaster: "Aura level ≥ 75, Surge ≥ 70 and Signature ≥ 70.",
+      floorMaster: "Rank A or S and Signature ≥ 90.",
     },
   },
 
   titlesModal: {
     title: "Titles, emblems & challenges",
-    titlesLegend: "Your Hunter title",
+    titlesLegend: "Your Tracker title",
     titlesHint:
       "Choose the title shown on your license. A title reached once stays unlocked, even if your stats drop.",
     auto: "Automatic",
@@ -424,7 +422,7 @@ const en = {
     emblemsHint:
       "Choose the emblem shown on your license. Each rank you reach unlocks its emblem (and the ones below), forever.",
     autoEmblemDesc: "The one of your current rank: {rank}.",
-    adminEmblem: "Shown on your license while the Chairman status is on.",
+    adminEmblem: "Shown on your license while the Architect status is on.",
   },
   // Rank emblems ("Titles, emblems & challenges" modal)
   emblems: {
@@ -435,14 +433,14 @@ const en = {
       B: "Azure platinum",
       A: "Gold & ruby",
       S: "Royal gold",
-      admin: "Chairman's heart",
+      admin: "Architect's heart",
     },
     start: "From the start.",
     condition: "Reach rank {rank}.",
   },
 
   challengesPanel: {
-    title: "Association challenges",
+    title: "Order challenges",
     count: "({n} / {total})",
     unlocked: "unlocked",
     locked: "locked",
@@ -450,16 +448,16 @@ const en = {
 
   challenges: {
     week_perfect: {
-      name: "Endurance Exam",
+      name: "Endurance Trial",
       text: 'Every planned session of a week ticked "Done".',
     },
     streak_4w: {
-      name: "Heavens Arena Climb",
+      name: "Arena Ascension",
       text: '4 weeks in a row with at least 3 "Done" sessions.',
     },
     zetsu_master: {
-      name: "Zetsu Master",
-      text: 'Zetsu at 90% or more over a week with at least 3 "Done" sessions.',
+      name: "Master of Stillness",
+      text: 'Stillness at 90% or more over a week with at least 3 "Done" sessions.',
     },
     precision_100: {
       name: "Surgical Precision",
@@ -474,11 +472,11 @@ const en = {
       text: "Actual load up on 3 exercises compared with the previous week.",
     },
     greed_island: {
-      name: "Greed Island Training",
+      name: "Training Grounds",
       text: 'A "Done" session with at least 20 ticked sets.',
     },
     vow_condition: {
-      name: "Vow and Limitation",
+      name: "Oath of Strength",
       text: 'A "Done" session with an average actual RPE of 8.5 or more.',
     },
     new_pr: {
@@ -490,11 +488,11 @@ const en = {
       text: "At least 3 main lifts at 75% of their goal.",
     },
     hatsu_awakening: {
-      name: "Hatsu Awakening",
+      name: "Signature Awakening",
       text: "One main lift at 100% of its goal.",
     },
     chimera_force: {
-      name: "Chimera Ant Strength",
+      name: "Titan Force",
       text: '10,000 kg lifted (reps × actual load) in a single "Done" session.',
     },
   },
@@ -509,84 +507,82 @@ const en = {
     typeText:
       "Each aura type matches a quality of your training. Your type is the highest one. " +
       "As on the aura hexagon, you are 100% efficient in your type, 80% in the two " +
-      "neighbours, 60% in the next two and 40% in the opposite one. Specialization " +
+      "neighbours, 60% in the next two and 40% in the opposite one. Transcendence " +
       "stays at 0% unless it is your type.",
     types: [
       {
-        term: "Enhancement",
+        term: "Might",
         text: ": average of your main lift gauges (PR ÷ goal).",
       },
       {
-        term: "Emission",
+        term: "Stamina",
         text: ": distance run this week ÷ your running goal. With a running goal of 0: ticked reps this week ÷ your reps goal (150 by default).",
       },
       {
-        term: "Transmutation",
+        term: "Versatility",
         text: ": different exercises ticked over the last 2 weeks (20 = 100%).",
       },
       {
-        term: "Conjuration",
+        term: "Discipline",
         text: ": share of this week's exercises with every set ticked and an actual load at least equal to the planned load.",
       },
       {
-        term: "Manipulation",
+        term: "Control",
         text: ": share of ticked sets with an actual RPE in the control zone (6 to 8).",
       },
       {
-        term: "Specialization",
+        term: "Transcendence",
         text: ": your lowest score among the other five. It only becomes your type if all five reach 80%.",
       },
     ],
-    principlesTitle: "The four principles",
+    principlesTitle: "The 4 Pillars of Aura",
     smoothingText:
-      "Ten, Zetsu and Ren are smoothed so they don't drop to 0 every Monday: 40% for the " +
+      "Flow, Stillness and Surge are smoothed so they don't drop to 0 every Monday: 40% for the " +
       "shown week + 60% for the average of the 3 previous active weeks (or those that exist).",
     principles: [
       {
-        term: "Ten",
+        term: "Flow",
         text: ' (keeping your aura, consistency): "Done" sessions ÷ your weekly sessions goal.',
       },
       {
-        term: "Zetsu",
+        term: "Stillness",
         text: ' (holding your aura, fatigue management): share of ticked sets "under control", i.e. with an actual RPE no higher than the planned RPE + 0.5 (empty planned RPE = 8). No ticked set = 0.',
       },
       {
-        term: "Ren",
+        term: "Surge",
         text: " (releasing your aura, intensity): the higher of max actual load ÷ PR (average of the main lifts done) and average actual RPE ÷ 10.",
       },
       {
-        term: "Hatsu",
+        term: "Signature",
         text: " (personal ability): the gauge of your best lift (PR ÷ goal), your signature technique.",
       },
     ],
     rankTitle: "Aura level and rank",
     rankText:
-      "The aura level is the average of the four principles. It gives your rank: S from " +
+      "The aura level is the average of the four pillars. It gives your rank: S from " +
       "90, A from 75, B from 60, C from 40, D from 20, E below.",
-    titlesTitle: "Hunter title",
+    titlesTitle: "Tracker title",
     titlesText:
-      "Shown on your license: title, stars and the specialty of your discipline (Beast " +
-      "Hunter in powerlifting, Blacklist Hunter in streetlifting, Sculptor Hunter in " +
-      'bodybuilding). By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles, emblems & challenges":',
+      'Shown on your license with your stars. By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles, emblems & challenges":',
     titles: [
-      { term: "Floor Master", text: ": rank A or S and Hatsu ≥ 90." },
+      { term: "Arena Sovereign", text: ": rank A or S and Signature ≥ 90." },
       {
         term: "Aura Master",
-        text: ": aura level ≥ 75, Ren ≥ 70 and Hatsu ≥ 70.",
+        text: ": aura level ≥ 75, Surge ≥ 70 and Signature ≥ 70.",
       },
-      { term: "Licensed Hunter", text: ": Ten ≥ 50 and Zetsu ≥ 50." },
+      { term: "Certified Tracker", text: ": Flow ≥ 50 and Stillness ≥ 50." },
       {
-        term: "Provisional Hunter",
+        term: "Iron Initiate",
         text: ': at least 2 complete weeks (every session "Done").',
       },
-      { term: "Exam Candidate", text: ": to start with." },
+      { term: "Guild Aspirant", text: ": to start with." },
     ],
     starsTitle: "Stars",
     stars: [
       { term: "★", text: ": one main lift at its goal and rank C or higher." },
       {
         term: "★★",
-        text: ": ★, Ten ≥ 80, 8 complete weeks and 3 unlocked challenges.",
+        text: ": ★, Flow ≥ 80, 8 complete weeks and 3 unlocked challenges.",
       },
       {
         term: "★★★",
@@ -617,7 +613,7 @@ const en = {
       },
     ],
     challengesText:
-      "The 12 Association challenges unlock by themselves when you complete them, and " +
+      "The 12 Order challenges unlock by themselves when you complete them, and " +
       'stay unlocked. Find them in "Titles, emblems & challenges", on your license.',
   },
   story: {
@@ -625,7 +621,7 @@ const en = {
     templatesLabel: "Sticker template",
     templates: {
       compact: "Compact",
-      license: "Hunter Licence",
+      license: "Tracker License",
       aura: "Aura Gauge",
     },
     previewLabel:
@@ -646,8 +642,9 @@ const en = {
     hybrid: "Hybrid session",
     run: "Run",
     setsCount: { one: "{n} set", other: "{n} sets" },
-    watermark: "Aura Training · Hunter Licence",
+    watermark: "Generated by Aura Training • 100% Order",
     watermarkShort: "Aura Training",
+    anonymous: "Tracker", // name shown when the profile has no name
     platforms: {
       instagram: "Instagram",
       tiktok: "TikTok",

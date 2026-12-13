@@ -17,35 +17,35 @@ _Your training planner, character-sheet style._
 
 Aura Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
 
-- 🪪 une **licence de Hunter** : ta carte de profil (photo, emblème de discipline, rang, titre, infos, records)
+- 🪪 une **licence de Traqueur** : ta carte de profil (photo, emblème de discipline, rang, titre, infos, records)
 - 📅 un **planning de séances** éditable, semaine par semaine et jour par jour
-- 📊 des **stats d'aura** façon manga (type d'aura, Ten, Zetsu, Ren, Hatsu), calculées à partir de tes records personnels (PR) et des séries que tu coches
+- 📊 des **stats d'aura** façon manga (type d'aura, Flux, Calme, Surge, Signature), calculées à partir de tes records personnels (PR) et des séries que tu coches
 - 🏆 des **titres, emblèmes et défis** à débloquer en progressant
 
 Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases, trames de points. Un **mode sombre** est disponible. L'app est pensée d'abord pour le **téléphone**.
 
 ### 🎯 Fonctionnalités
 
-|     | Fonctionnalité                                                                                       |
-| --- | ---------------------------------------------------------------------------------------------------- |
-| 👋  | Guide de bienvenue en 3 étapes à la première ouverture (« Compris, ne plus afficher »)               |
-| 🪪  | Licence de Hunter : photo, emblème de la discipline, rang, titre, étoiles, infos, records            |
-| 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant          |
-| 🏷️  | Records et objectifs selon la discipline                                                             |
-| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **charge et RPE réels**, commentaire  |
-| 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé        |
-| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression                                               |
-| 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul   |
-| ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre |
-| ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                              |
-| 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                    |
-| 🧬  | Stats d'aura : type d'aura (hexagone), Ten, Zetsu, Ren, Hatsu, lissées sur 4 semaines, avec une aide |
-| 🏅  | Rang de Hunter (E à S) et emblème animé qui s'enrichit à chaque rang                                 |
-| 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés            |
-| 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                          |
-| 🌍  | Interface en anglais ou en français                                                                  |
-| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur (stats dans une fenêtre sur téléphone)          |
-| 📲  | Installable comme une app, fonctionne hors ligne                                                     |
+|     | Fonctionnalité                                                                                              |
+| --- | ----------------------------------------------------------------------------------------------------------- |
+| 👋  | Guide de bienvenue en 3 étapes à la première ouverture (« Compris, ne plus afficher »)                      |
+| 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                 |
+| 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                 |
+| 🏷️  | Records et objectifs selon la discipline                                                                    |
+| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **charge et RPE réels**, commentaire         |
+| 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé               |
+| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression                                                      |
+| 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul          |
+| ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre        |
+| ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                                     |
+| 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                           |
+| 🧬  | Stats d'aura : type d'aura (hexagone), Flux, Calme, Surge, Signature, lissées sur 4 semaines, avec une aide |
+| 🏅  | Rang de Traqueur (E à S) et emblème animé qui s'enrichit à chaque rang                                      |
+| 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés                   |
+| 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                                 |
+| 🌍  | Interface en anglais ou en français                                                                         |
+| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur (stats dans une fenêtre sur téléphone)                 |
+| 📲  | Installable comme une app, fonctionne hors ligne                                                            |
 
 ### 🕹️ Utilisation
 
@@ -103,29 +103,29 @@ Les stats forment un **système d'aura** façon manga. Elles sont calculées sur
 
 **Type d'aura (hexagone).** Chaque type correspond à une qualité de ton entraînement. Ton type est ton meilleur score.
 
-| Type            | Calcul                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| Renforcement    | Moyenne des jauges des mouvements principaux (PR ÷ objectif)                                               |
-| Émission        | Distance courue dans la semaine ÷ objectif de course ; sans course : reps cochées ÷ objectif de reps (150) |
-| Transformation  | Exercices différents cochés sur les 2 dernières semaines (20 = 100 %)                                      |
-| Matérialisation | Part des exercices dont toutes les séries sont cochées, avec une charge réelle au moins égale à la prévue  |
-| Manipulation    | Part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8)                                  |
-| Spécialisation  | Le plus bas des 5 autres scores ; devient ton type seulement s'ils sont tous à 80 % ou plus                |
+| Type          | Calcul                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------- |
+| Puissance     | Moyenne des jauges des mouvements principaux (PR ÷ objectif)                                               |
+| Endurance     | Distance courue dans la semaine ÷ objectif de course ; sans course : reps cochées ÷ objectif de reps (150) |
+| Polyvalence   | Exercices différents cochés sur les 2 dernières semaines (20 = 100 %)                                      |
+| Discipline    | Part des exercices dont toutes les séries sont cochées, avec une charge réelle au moins égale à la prévue  |
+| Contrôle      | Part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8)                                  |
+| Transcendance | Le plus bas des 5 autres scores ; devient ton type seulement s'ils sont tous à 80 % ou plus                |
 
-Comme sur l'hexagone de l'aura, ton **efficacité** est de 100 % dans ton type, 80 % dans les deux types voisins, 60 % dans les deux suivants et 40 % dans le type opposé. La Spécialisation reste à 0 % si ce n'est pas ton type.
+Comme sur l'hexagone de l'aura, ton **efficacité** est de 100 % dans ton type, 80 % dans les deux types voisins, 60 % dans les deux suivants et 40 % dans le type opposé. La Transcendance reste à 0 % si ce n'est pas ton type.
 
 **Les quatre principes.**
 
-| Principe | Rôle dans l'aura                        | Calcul                                                                                   |
-| -------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Ten      | garder son aura, régularité             | Séances « Fait » ÷ objectif de séances par semaine (5 par défaut)                        |
-| Zetsu    | retenir son aura, gestion de la fatigue | Part des séries « maîtrisées » : RPE réel ≤ RPE prévu + 0,5 (RPE prévu vide = 8)         |
-| Ren      | libérer son aura, intensité             | Le plus haut entre charge réelle max ÷ PR (mouvements principaux) et RPE réel moyen ÷ 10 |
-| Hatsu    | capacité personnelle                    | Ta meilleure jauge de mouvement (ton mouvement signature)                                |
+| Pilier    | Rôle dans l'aura                        | Calcul                                                                                   |
+| --------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Flux      | garder son aura, régularité             | Séances « Fait » ÷ objectif de séances par semaine (5 par défaut)                        |
+| Calme     | retenir son aura, gestion de la fatigue | Part des séries « maîtrisées » : RPE réel ≤ RPE prévu + 0,5 (RPE prévu vide = 8)         |
+| Surge     | libérer son aura, intensité             | Le plus haut entre charge réelle max ÷ PR (mouvements principaux) et RPE réel moyen ÷ 10 |
+| Signature | capacité personnelle                    | Ta meilleure jauge de mouvement (ton mouvement signature)                                |
 
-Ten, Zetsu et Ren sont **lissés** pour ne pas retomber à 0 chaque lundi : 40 % pour la semaine affichée + 60 % pour la moyenne des 3 semaines actives d'avant.
+Flux, Calme et Surge sont **lissés** pour ne pas retomber à 0 chaque lundi : 40 % pour la semaine affichée + 60 % pour la moyenne des 3 semaines actives d'avant.
 
-**Niveau d'aura** = moyenne des quatre principes. Il donne ton **rang de Hunter** : **E** < 20 ≤ **D** < 40 ≤ **C** < 60 ≤ **B** < 75 ≤ **A** < 90 ≤ **S**. Les objectifs de séances, de course et de reps se règlent dans **Modifier le profil**.
+**Niveau d'aura** = moyenne des quatre piliers. Il donne ton **rang de Traqueur** : **E** < 20 ≤ **D** < 40 ≤ **C** < 60 ≤ **B** < 75 ≤ **A** < 90 ≤ **S**. Les objectifs de séances, de course et de reps se règlent dans **Modifier le profil**.
 
 | Discipline    | Mouvements principaux                           | Objectifs par défaut    |
 | ------------- | ----------------------------------------------- | ----------------------- |
@@ -139,17 +139,17 @@ Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensu
 
 **Titres.** Par défaut, la licence affiche le meilleur titre dont tu remplis les conditions. Tu peux en choisir un autre parmi ceux débloqués.
 
-| Titre               | Condition                                                   |
-| ------------------- | ----------------------------------------------------------- |
-| Floor Master        | Rang A ou S et Hatsu ≥ 90                                   |
-| Maître de l'Aura    | Niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70                  |
-| Hunter Licencié     | Ten ≥ 50 et Zetsu ≥ 50                                      |
-| Hunter Provisoire   | Au moins 2 semaines complètes (toutes les séances « Fait ») |
-| Candidat à l'Examen | Au départ                                                   |
+| Titre                 | Condition                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| Seigneur de l'Arène   | Rang A ou S et Signature ≥ 90                               |
+| Maître de l'Aura      | Niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70            |
+| Traqueur Certifié     | Flux ≥ 50 et Calme ≥ 50                                     |
+| Initié d'Acier        | Au moins 2 semaines complètes (toutes les séances « Fait ») |
+| Aspirant de la Guilde | Au départ                                                   |
 
-**Étoiles.** ★ : un mouvement principal à son objectif et rang C ou plus. ★★ : ★, Ten ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux à leur objectif et rang S.
+**Étoiles.** ★ : un mouvement principal à son objectif et rang C ou plus. ★★ : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux à leur objectif et rang S.
 
-**Spécialité.** Elle dépend de ta discipline, avec son propre emblème sur ta photo : _Blacklist Hunter_ (streetlifting), _Hunter de Bêtes_ (powerlifting), _Hunter Sculpteur_ (bodybuilding).
+**Emblème de discipline.** Ta discipline (streetlifting, powerlifting ou bodybuilding) a son propre emblème, affiché sur ta photo.
 
 **Emblèmes de rang.** Chaque rang atteint débloque son emblème (et ceux d'en dessous). Plus le rang est haut, plus l'emblème est orné et animé :
 
@@ -164,22 +164,22 @@ Tout ce que tu débloques **reste débloqué**, même si tes stats baissent ensu
 
 Les animations s'arrêtent si ton téléphone est réglé pour réduire les animations.
 
-**Les 12 défis de l'Association** se débloquent tout seuls :
+**Les 12 défis de l'Ordre** se débloquent tout seuls :
 
-| Défi                         | Condition                                                                   |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| Examen de l'Endurance        | Toutes les séances prévues d'une semaine cochées « Fait »                   |
-| Ascension de la Tour Céleste | 4 semaines d'affilée avec au moins 3 séances « Fait »                       |
-| Maître du Zetsu              | Zetsu ≥ 90 % sur une semaine d'au moins 3 séances « Fait »                  |
-| Précision Chirurgicale       | Une séance « Fait » où chaque exercice respecte sa charge et son RPE prévus |
-| Briser ses Limites           | Une série à RPE 9,5 ou plus                                                 |
-| Surcharge Progressive        | Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente |
-| Entraînement Greed Island    | Une séance « Fait » d'au moins 20 séries cochées                            |
-| Serment et Condition         | Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus                   |
-| Nouveau Record Personnel     | Battre un ancien PR dans **Modifier le profil**                             |
-| Polyvalence de l'Aura        | Au moins 3 mouvements principaux à 75 % de leur objectif                    |
-| Éveil du Hatsu               | Un mouvement principal à 100 % de son objectif                              |
-| Force des Fourmis Chimères   | 10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait »     |
+| Défi                   | Condition                                                                   |
+| ---------------------- | --------------------------------------------------------------------------- |
+| Épreuve d'Endurance    | Toutes les séances prévues d'une semaine cochées « Fait »                   |
+| Ascension de l'Arène   | 4 semaines d'affilée avec au moins 3 séances « Fait »                       |
+| Maître du Calme        | Calme ≥ 90 % sur une semaine d'au moins 3 séances « Fait »                  |
+| Précision Chirurgicale | Une séance « Fait » où chaque exercice respecte sa charge et son RPE prévus |
+| Briseur de Limites     | Une série à RPE 9,5 ou plus                                                 |
+| Surcharge Progressive  | Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente |
+| Camp d'Entraînement    | Une séance « Fait » d'au moins 20 séries cochées                            |
+| Serment de Force       | Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus                   |
+| Nouveau Record (PR)    | Battre un ancien PR dans **Modifier le profil**                             |
+| Polyvalence de l'Aura  | Au moins 3 mouvements principaux à 75 % de leur objectif                    |
+| Éveil de la Signature  | Un mouvement principal à 100 % de son objectif                              |
+| Force des Titans       | 10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait »     |
 
 ### 📲 Installer l'app sur son téléphone
 
@@ -205,35 +205,35 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 
 Aura Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
 
-- 🪪 a **Hunter license**: your profile card (photo, discipline emblem, rank, title, info, records)
+- 🪪 a **Tracker license**: your profile card (photo, discipline emblem, rank, title, info, records)
 - 📅 an editable **training plan**, week by week and day by day
-- 📊 manga-style **aura stats** (aura type, Ten, Zetsu, Ren, Hatsu), built on your personal records (PRs) and the sets you tick
+- 📊 manga-style **aura stats** (aura type, Flow, Stillness, Surge, Signature), built on your personal records (PRs) and the sets you tick
 - 🏆 **titles, emblems and challenges** to unlock as you progress
 
 The look is inspired by manga pages: black ink on paper, panel frames, screentone dots. A **dark mode** is available. The app is designed **phone first**.
 
 ### 🎯 Features
 
-|     | Feature                                                                                   |
-| --- | ----------------------------------------------------------------------------------------- |
-| 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                         |
-| 🪪  | Hunter license: photo, discipline emblem, rank, title, stars, info, PRs                   |
-| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                      |
-| 🏷️  | Records and goals per discipline                                                          |
-| 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment         |
-| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time  |
-| 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                 |
-| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own         |
-| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again         |
-| ✅  | "Done" checkbox: a finished session is shown as a summary                                 |
-| 🔄  | Import a training program from Google Sheets (small button above the plan)                |
-| 🧬  | Aura stats: aura type (hexagon), Ten, Zetsu, Ren, Hatsu, smoothed over 4 weeks, with help |
-| 🏅  | Hunter rank (E to S) and an animated emblem that grows richer with each rank              |
-| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show           |
-| 🌙  | Light (paper) or dark mode, remembered on the device                                      |
-| 🌍  | English or French interface                                                               |
-| 📱  | Works on phone, tablet and desktop (stats open in a window on phones)                     |
-| 📲  | Installable app, works offline                                                            |
+|     | Feature                                                                                              |
+| --- | ---------------------------------------------------------------------------------------------------- |
+| 👋  | 3-step welcome guide on first launch ("Got it, don't show again")                                    |
+| 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                             |
+| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                 |
+| 🏷️  | Records and goals per discipline                                                                     |
+| 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment                    |
+| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time             |
+| 🗓️  | Weeks 1 to X: navigate, add, copy, delete                                                            |
+| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                    |
+| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                    |
+| ✅  | "Done" checkbox: a finished session is shown as a summary                                            |
+| 🔄  | Import a training program from Google Sheets (small button above the plan)                           |
+| 🧬  | Aura stats: aura type (hexagon), Flow, Stillness, Surge, Signature, smoothed over 4 weeks, with help |
+| 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                        |
+| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                      |
+| 🌙  | Light (paper) or dark mode, remembered on the device                                                 |
+| 🌍  | English or French interface                                                                          |
+| 📱  | Works on phone, tablet and desktop (stats open in a window on phones)                                |
+| 📲  | Installable app, works offline                                                                       |
 
 ### 🕹️ How to use it
 
@@ -262,19 +262,19 @@ Weeks found in the sheet replace the same weeks in the dashboard; other weeks ar
 
 Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
 
-- **Aura type**: Enhancement (main-lift gauges, PR ÷ goal), Emission (running distance ÷ goal, or ticked reps ÷ reps goal without running), Transmutation (different exercises ticked over 2 weeks), Conjuration (exercises fully ticked at or above the planned load), Manipulation (sets at actual RPE 6–8), Specialization (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Specialization unless it is your type.
-- **Four principles**: Ten ("Done" sessions ÷ weekly goal), Zetsu (share of sets under control: actual RPE ≤ planned RPE + 0.5), Ren (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Hatsu (best main-lift gauge). Ten, Zetsu and Ren are smoothed: 40% this week + 60% the average of the 3 previous active weeks.
-- **Aura level**: average of the four principles. It gives your **Hunter rank**: E < 20 ≤ D < 40 ≤ C < 60 ≤ B < 75 ≤ A < 90 ≤ S.
+- **Aura type**: Might (main-lift gauges, PR ÷ goal), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (different exercises ticked over 2 weeks), Discipline (exercises fully ticked at or above the planned load), Control (sets at actual RPE 6–8), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
+- **Four pillars**: Flow ("Done" sessions ÷ weekly goal), Stillness (share of sets under control: actual RPE ≤ planned RPE + 0.5), Surge (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Signature (best main-lift gauge). Flow, Stillness and Surge are smoothed: 40% this week + 60% the average of the 3 previous active weeks.
+- **Aura level**: average of the four pillars. It gives your **Tracker rank**: E < 20 ≤ D < 40 ≤ C < 60 ≤ B < 75 ≤ A < 90 ≤ S.
 
 ### 🏆 Titles, emblems and challenges
 
 Everything you unlock **stays unlocked**, even if your stats drop. Find it all in the **Titles, emblems & challenges** window on your license.
 
-- **Titles**: Exam Candidate (start), Provisional Hunter (2 complete weeks), Licensed Hunter (Ten and Zetsu ≥ 50), Aura Master (aura ≥ 75, Ren and Hatsu ≥ 70), Floor Master (rank A or S and Hatsu ≥ 90). By default the license shows your best one; you can pick another.
+- **Titles**: Guild Aspirant (start), Iron Initiate (2 complete weeks), Certified Tracker (Flow and Stillness ≥ 50), Aura Master (aura ≥ 75, Surge and Signature ≥ 70), Arena Sovereign (rank A or S and Signature ≥ 90). By default the license shows your best one; you can pick another.
 - **Stars** (★ to ★★★): main lifts at their goal, regularity, complete weeks and challenges.
-- **Specialty**: set by your discipline, with its own emblem on your photo.
+- **Discipline emblem**: your discipline (streetlifting, powerlifting or bodybuilding) has its own emblem, shown on your photo.
 - **Rank emblems**: each rank unlocks its emblem (and the ones below). Higher ranks add ornaments and animations: silver sheen and floating (C), orbiting aura (B), laurel and twinkling gems (A), double orbit and aura sparks (S). Animations stop if your phone asks for reduced motion.
-- **12 Association challenges**, unlocked automatically: complete weeks, streaks, RPE control, precision, heavy sets, progressive overload, volume, new PRs, main-lift goals and a 10,000 kg session.
+- **12 Order challenges**, unlocked automatically: complete weeks, streaks, RPE control, precision, heavy sets, progressive overload, volume, new PRs, main-lift goals and a 10,000 kg session.
 
 ### 📲 Install on your phone
 

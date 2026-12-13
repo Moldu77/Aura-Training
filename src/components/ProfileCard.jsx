@@ -67,13 +67,12 @@ export default function ProfileCard({
           </span>
         </div>
 
-        {/* Rang de E à S (emblème) + titre de Hunter, étoiles et spécialité */}
+        {/* Rang de E à S (emblème) + titre, étoiles et niveau d'aura */}
         <HunterRankAndTitle
           rank={rank}
           emblem={emblemId}
           title={t("titles.main." + titleId)}
           stars={title.stars}
-          specialty={t("titles.specialty." + title.specialty)}
           auraLevel={stats.aura}
           isAdmin={isAdmin}
           onSecretGesture={onSecretGesture}

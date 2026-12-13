@@ -1,11 +1,11 @@
 import { useId } from "react";
 
 /* Emblème de la spécialité sportive, à côté du sous-titre de la licence :
-   - streetlifting (Blacklist Hunter) : acier et aura cyan, barres de traction en X,
+   - streetlifting (Voltigeur des Ombres) : acier et aura cyan, barres de traction en X,
      ailes d'agilité et anneau de chaîne de lest
-   - bodybuilding (Hunter Sculpteur) : or antique et rubis, couronne de laurier,
+   - bodybuilding (Forgeron du Corps) : or antique et rubis, couronne de laurier,
      buste en double biceps et croix X
-   - powerlifting (Hunter de Bêtes) : or massif et ambre, bouclier octogonal,
+   - powerlifting (Traqueur de Titans) : or massif et ambre, bouclier octogonal,
      barre olympique chargée et croix X blindée
    Décoratif (aria-hidden) : le nom de la spécialité est écrit juste à côté. */
 export default function SpecialtyEmblem({

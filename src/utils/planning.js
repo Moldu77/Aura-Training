@@ -36,10 +36,18 @@ export function createEmptyExercise() {
     sets: "",
     reps: "",
     load: "",
+    actualLoad: "", // charge vraiment soulevée
     rpe: "",
+    actualRpe: "", // RPE vraiment ressenti
     comment: "",
     setsDone: [],
   };
+}
+
+// Exercice terminé = il a des séries et elles sont toutes cochées
+export function isExerciseDone(exercise) {
+  const count = getSetCount(exercise);
+  return count > 0 && countSetsDone(exercise) === count;
 }
 
 /* ===== Séries cochées =====
@@ -203,6 +211,7 @@ export function repairChosenDay(value) {
 }
 
 // Copie d'une semaine avec toutes les cases « terminé » et toutes les séries décochées
+// (et sans les charges et RPE réels : ils seront à remplir de nouveau)
 export function resetDoneDays(week) {
   return {
     ...week,
@@ -211,6 +220,8 @@ export function resetDoneDays(week) {
       done: false,
       exercises: day.exercises.map((exercise) => ({
         ...exercise,
+        actualLoad: "",
+        actualRpe: "",
         setsDone: [],
       })),
     })),
@@ -243,8 +254,8 @@ export function mergeWeeks(planning, sheetWeeks) {
   }
   numbers.forEach((number) => {
     const oldWeek = planning.weeks[number - 1];
-    // Les jours déjà cochés « terminés » le restent après l'import, et les séries cochées
-    // aussi, si l'exercice à la même place a le même nom
+    // Les jours déjà cochés « terminés » le restent après l'import. Les séries cochées et
+    // les valeurs réelles aussi, si l'exercice à la même place a le même nom
     weeks[number - 1] = {
       ...sheetWeeks[number],
       days: sheetWeeks[number].days.map((day, index) => {
@@ -254,9 +265,16 @@ export function mergeWeeks(planning, sheetWeeks) {
           done: Boolean(oldDay?.done),
           exercises: day.exercises.map((exercise, row) => {
             const oldExercise = oldDay?.exercises[row];
-            return sameExercise(exercise, oldExercise) && oldExercise.setsDone
-              ? { ...exercise, setsDone: oldExercise.setsDone }
-              : exercise;
+            if (!sameExercise(exercise, oldExercise)) {
+              return exercise;
+            }
+            // Une valeur réelle écrite dans le tableur passe avant celle de l'app
+            return {
+              ...exercise,
+              setsDone: oldExercise.setsDone || [],
+              actualLoad: exercise.actualLoad || oldExercise.actualLoad || "",
+              actualRpe: exercise.actualRpe || oldExercise.actualRpe || "",
+            };
           }),
         };
       }),

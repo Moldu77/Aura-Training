@@ -194,7 +194,9 @@ const en = {
     sets: "Sets",
     reps: "Reps",
     load: "Load (kg)",
+    actualLoad: "Actual load",
     rpe: "RPE",
+    actualRpe: "Actual RPE",
     comment: "Comment",
   },
   placeholders: {
@@ -221,6 +223,16 @@ const en = {
     setOf: "Set {i} of {count}",
     enterSets: "Enter sets",
     recapSets: "{done}/{count} sets done",
+    actual: "actual {value}",
+    exercisesShown: {
+      one: "{n} completed exercise shown",
+      other: "{n} completed exercises shown",
+    },
+    exercisesHidden: {
+      one: "{n} completed exercise hidden",
+      other: "{n} completed exercises hidden",
+    },
+    allExercisesDone: "All exercises are done: tick Done to close the session.",
     deleteExercise: "Delete exercise {n} on {day}",
     addExercise: "+ Exercise",
     addExerciseAria: "Add an exercise on {day}",

@@ -183,18 +183,13 @@ function parseSheetValue(value) {
   return text;
 }
 
-// Commentaire = variante / commentaire + repos + charge réellement faite
+// Commentaire = variante / commentaire + repos + reps minimum
+// (la charge réelle a maintenant sa propre case : actualLoad)
 function buildComment(read) {
   const parts = [];
   if (read("comment")) parts.push(read("comment"));
   if (read("rest") && read("rest") !== "-") parts.push("Rest " + read("rest"));
-  if (read("actual")) {
-    parts.push(
-      "Done " +
-        read("actual") +
-        (read("minReps") ? " (min reps " + read("minReps") + ")" : ""),
-    );
-  }
+  if (read("minReps")) parts.push("Min reps " + read("minReps"));
   return parts.join(" · ");
 }
 
@@ -204,7 +199,9 @@ function createExerciseFromSheet(read) {
     sets: parseSheetNumber(read("sets")),
     reps: parseSheetValue(read("reps")),
     load: parseSheetNumber(read("load")),
+    actualLoad: parseSheetValue(read("actual")),
     rpe: parseSheetValue(read("rpe")),
+    actualRpe: parseSheetValue(read("actualRpe")),
     comment: buildComment(read),
   };
 }

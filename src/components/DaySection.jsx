@@ -1,5 +1,11 @@
+import { useState } from "react";
 import { EXERCISE_FIELDS } from "../config.js";
-import { countSetsDone, getSetCount, toggleSet } from "../utils/planning.js";
+import {
+  countSetsDone,
+  getSetCount,
+  isExerciseDone,
+  toggleSet,
+} from "../utils/planning.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Cases à cocher d'un exercice : une case numérotée par série, puis « 2/4 »
@@ -32,22 +38,41 @@ function SetChecks({ exercise, label, onToggle }) {
   );
 }
 
-// Résumé court d'un exercice pour un jour terminé : "4 × 5 · 35 kg · RPE 8 · 4/4 sets done"
+// "35" -> "35 kg" ; un texte (« élastique rouge ») reste tel quel
+function withKg(value) {
+  return /^[\d.,+-]+$/.test(String(value).trim()) ? value + " kg" : value;
+}
+
+// Valeur prévue + valeur réelle : "35 kg (actual 37.5 kg)"
+function plannedAndActual(planned, actual, format, t) {
+  const text = planned !== "" && planned != null ? format(planned) : "";
+  if (actual === "" || actual == null) {
+    return text;
+  }
+  const real = t("day.actual", { value: format(actual) });
+  return text ? text + " (" + real + ")" : real;
+}
+
+// Résumé court d'un exercice pour un jour terminé :
+// "4 × 5 · 35 kg (actual 37.5 kg) · RPE 8 (actual 8.5) · 4/4 sets done"
 // (t = fonction de traduction, passée en paramètre)
 function describeExercise(exercise, t) {
   const parts = [];
   if (exercise.sets || exercise.reps) {
     parts.push([exercise.sets, exercise.reps].filter(Boolean).join(" × "));
   }
-  if (exercise.load) {
-    parts.push(
-      /^[\d.,+-]+$/.test(String(exercise.load).trim())
-        ? exercise.load + " kg"
-        : exercise.load,
-    );
+  const load = plannedAndActual(exercise.load, exercise.actualLoad, withKg, t);
+  if (load) {
+    parts.push(load);
   }
-  if (exercise.rpe) {
-    parts.push("RPE " + exercise.rpe);
+  const rpe = plannedAndActual(
+    exercise.rpe,
+    exercise.actualRpe,
+    (value) => value,
+    t,
+  );
+  if (rpe) {
+    parts.push("RPE " + rpe);
   }
   if (countSetsDone(exercise) > 0) {
     parts.push(
@@ -75,9 +100,21 @@ export default function DaySection({
   onToggleDone,
 }) {
   const { t } = useTranslation();
+  // Les exercices terminés (toutes les séries cochées) sont cachés, sauf si on demande à les voir
+  const [showDoneExercises, setShowDoneExercises] = useState(false);
   const dayName = t("days")[dayIndex];
   const isRest = day.exercises.length === 0;
   const isDone = Boolean(day.done) && !isRest;
+
+  // On garde le numéro de ligne d'origine (rowIndex) : il sert à modifier le bon exercice
+  const rows = day.exercises.map((exercise, rowIndex) => ({
+    exercise,
+    rowIndex,
+  }));
+  const doneExercises = rows.filter(({ exercise }) => isExerciseDone(exercise));
+  const visibleRows = showDoneExercises
+    ? rows
+    : rows.filter(({ exercise }) => !isExerciseDone(exercise));
 
   // Case « terminé » : seulement pour les jours avec des exercices
   const doneCheckbox = !isRest && (
@@ -137,7 +174,31 @@ export default function DaySection({
         {doneCheckbox}
       </div>
 
-      {!isRest && (
+      {doneExercises.length > 0 && (
+        <p className="done-toggle exercises-toggle">
+          <span>
+            ✓{" "}
+            {t(
+              showDoneExercises ? "day.exercisesShown" : "day.exercisesHidden",
+              { n: doneExercises.length },
+            )}
+          </span>
+          <button
+            type="button"
+            className="btn-link"
+            aria-expanded={showDoneExercises}
+            onClick={() => setShowDoneExercises((current) => !current)}
+          >
+            {t(showDoneExercises ? "sessions.hideThem" : "sessions.showThem")}
+          </button>
+        </p>
+      )}
+
+      {!isRest && visibleRows.length === 0 && (
+        <p className="all-exercises-done">{t("day.allExercisesDone")}</p>
+      )}
+
+      {visibleRows.length > 0 && (
         <div className="table-wrapper">
           <table className="exercise-table">
             <caption className="visually-hidden">
@@ -149,7 +210,9 @@ export default function DaySection({
                   <th
                     key={field.key}
                     scope="col"
-                    className={"col-" + field.key}
+                    className={
+                      "col-" + field.key + (field.actualOf ? " is-actual" : "")
+                    }
                   >
                     {t("fields." + field.key)}
                   </th>
@@ -163,14 +226,21 @@ export default function DaySection({
               </tr>
             </thead>
             <tbody>
-              {day.exercises.map((exercise, rowIndex) => (
-                <tr key={rowIndex}>
+              {visibleRows.map(({ exercise, rowIndex }) => (
+                <tr
+                  key={rowIndex}
+                  className={isExerciseDone(exercise) ? "is-complete" : ""}
+                >
                   {EXERCISE_FIELDS.map((field) => {
                     const label = t("fields." + field.key);
                     return (
                       <td
                         key={field.key}
-                        className={"col-" + field.key}
+                        className={
+                          "col-" +
+                          field.key +
+                          (field.actualOf ? " is-actual" : "")
+                        }
                         data-label={label}
                       >
                         <input
@@ -181,8 +251,13 @@ export default function DaySection({
                             field.inputMode ??
                             (field.type === "number" ? "decimal" : undefined)
                           }
-                          // Exemple grisé seulement pour les colonnes qui en ont un
-                          placeholder={t("placeholders")[field.key]}
+                          // Grisé : la valeur prévue pour les cases « réel »,
+                          // sinon un exemple (seulement pour les colonnes qui en ont un)
+                          placeholder={
+                            field.actualOf
+                              ? String(exercise[field.actualOf] ?? "")
+                              : t("placeholders")[field.key]
+                          }
                           autoFocus={
                             field.key === "name" && rowIndex === focusRow
                           }

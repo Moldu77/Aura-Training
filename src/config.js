@@ -59,7 +59,10 @@ export const EXERCISE_FIELDS = [
   // Champ texte (et non "number") : un champ "number" refuse la virgule dans une page
   // en anglais, donc "37,5" était effacé. inputMode garde le clavier numérique sur téléphone.
   { key: "load", type: "text", inputMode: "decimal" },
+  // actualOf = valeur réellement faite, à côté de la valeur prévue (montrée en grisé)
+  { key: "actualLoad", type: "text", inputMode: "decimal", actualOf: "load" },
   { key: "rpe", type: "text" },
+  { key: "actualRpe", type: "text", inputMode: "decimal", actualOf: "rpe" },
   { key: "comment", type: "text" },
 ];
 
@@ -118,7 +121,15 @@ export const COLUMN_ALIASES = {
     "point faible variante",
   ],
   rest: ["rest", "repos", "recup", "recuperation"],
-  actual: ["actual", "reel", "charge reelle", "done"],
+  actual: [
+    "actual",
+    "actual load",
+    "reel",
+    "charge reelle",
+    "charge reelle (kg)",
+    "done",
+  ],
+  actualRpe: ["actual rpe", "rpe reel"],
   minReps: ["reps min", "min reps"],
 };
 

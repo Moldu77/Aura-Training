@@ -751,40 +751,50 @@ button:focus-visible,
 }
 
 /* ===== Import Google Sheets ===== */
+/* La colonne du tableau : le bouton d'import discret, puis le cadre des séances */
+.sessions-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0; /* empêche le tableau de déborder de la grille */
+}
+
+/* Petite ligne au-dessus du tableau, alignée à droite, sans cadre */
 .sheets-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin-top: 18px;
-  padding: 14px;
-  background: rgba(43, 122, 61, 0.07);
-  border: 2px dashed var(--accent);
-  border-radius: var(--radius);
+  justify-content: flex-end;
+  gap: 4px 12px;
 }
 
 .btn-sheets {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
   font: inherit;
-  font-weight: 800;
-  color: #fff;
-  background: var(--accent);
-  border: 2px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-small);
   cursor: pointer;
 }
 
 .btn-sheets:hover:not(:disabled) {
-  filter: brightness(1.12);
+  border-color: var(--accent);
+}
+
+.sheets-bar .btn-link {
+  font-size: 0.85rem;
 }
 
 .sheets-icon {
   display: inline-block;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
@@ -802,6 +812,8 @@ button:focus-visible,
 .sheets-bar .sync-status {
   flex-basis: 100%;
   margin: 0;
+  font-size: 0.8rem;
+  text-align: right;
 }
 
 .sync-status:empty {
@@ -1042,8 +1054,34 @@ button:focus-visible,
     width: 24%;
   }
 
+  .exercise-table .col-name {
+    min-width: 130px;
+  }
+
   .exercise-table .col-comment {
-    min-width: 140px;
+    min-width: 100px;
+  }
+
+  /* Largeurs minimales : les chiffres restent lisibles même avec les colonnes « réel » */
+  .exercise-table .col-sets,
+  .exercise-table .col-reps,
+  .exercise-table .col-rpe,
+  .exercise-table .col-actualRpe {
+    min-width: 50px;
+  }
+
+  .exercise-table .col-load,
+  .exercise-table .col-actualLoad {
+    min-width: 64px;
+  }
+
+  /* « CHARGE RÉELLE » peut passer sur deux lignes, en bas de l'en-tête */
+  .exercise-table th {
+    vertical-align: bottom;
+  }
+
+  .exercise-table th.is-actual {
+    white-space: normal;
   }
 
   /* Ordinateur : les cases des séries restent sur une seule ligne */
@@ -1058,8 +1096,28 @@ button:focus-visible,
   }
 }
 
-.col-load {
+.col-load,
+.col-actualLoad {
   width: 84px;
+}
+
+.col-actualRpe {
+  width: 64px;
+}
+
+/* Cases « réel » : titre et trait verts, pour les distinguer des valeurs prévues */
+.exercise-table th.is-actual {
+  color: var(--accent);
+}
+
+.exercise-table .is-actual input {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+/* Exercice terminé affiché quand on demande à voir les exercices masqués */
+.exercise-table tr.is-complete {
+  opacity: 0.6;
 }
 
 .col-action {
@@ -1627,6 +1685,12 @@ button:focus-visible,
     grid-column: 1 / -1;
   }
 
+  /* Séries et reps sur une ligne, puis « charge | charge réelle | RPE | RPE réel » */
+  .exercise-table .col-sets,
+  .exercise-table .col-reps {
+    grid-column: span 2;
+  }
+
   /* Cases plus grandes au doigt */
   .set-check span {
     width: 36px;
@@ -1872,7 +1936,14 @@ button:focus-visible,
   color: var(--text);
 }
 
-.week-complete {
+/* Ligne « 2 exercices terminés masqués · Les afficher » dans un jour */
+.exercises-toggle {
+  margin: 12px 0 0;
+}
+
+/* Semaine finie, ou tous les exercices du jour faits (on invite à cocher « Fait ») */
+.week-complete,
+.all-exercises-done {
   margin: 8px 0;
   padding: 12px;
   font-weight: 700;
@@ -2006,11 +2077,6 @@ button:focus-visible,
   .week-actions button {
     padding: 8px 4px;
     font-size: 0.75rem;
-  }
-
-  .btn-sheets {
-    flex: 1;
-    justify-content: center;
   }
 
   /* Les onglets des jours restent en haut de l'écran pendant le défilement */

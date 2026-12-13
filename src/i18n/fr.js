@@ -193,7 +193,9 @@ const fr = {
     sets: "Séries",
     reps: "Reps",
     load: "Charge (kg)",
+    actualLoad: "Charge réelle",
     rpe: "RPE",
+    actualRpe: "RPE réel",
     comment: "Commentaire",
   },
   placeholders: {
@@ -220,6 +222,17 @@ const fr = {
     setOf: "Série {i} sur {count}",
     enterSets: "Indique les séries",
     recapSets: "{done}/{count} séries faites",
+    actual: "réel {value}",
+    exercisesShown: {
+      one: "{n} exercice terminé affiché",
+      other: "{n} exercices terminés affichés",
+    },
+    exercisesHidden: {
+      one: "{n} exercice terminé masqué",
+      other: "{n} exercices terminés masqués",
+    },
+    allExercisesDone:
+      "Tous les exercices sont faits : coche Fait pour clôturer la séance.",
     deleteExercise: "Supprimer l'exercice {n} du {day}",
     addExercise: "+ Exercice",
     addExerciseAria: "Ajouter un exercice le {day}",

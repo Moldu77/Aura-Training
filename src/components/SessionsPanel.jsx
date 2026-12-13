@@ -107,165 +107,168 @@ export default function SessionsPanel({ planning, setPlanning }) {
   }
 
   return (
-    <section
-      id="sessions"
-      className="panel sessions"
-      aria-labelledby="sessions-title"
-    >
-      <div className="panel-header">
-        <h2 id="sessions-title">{t("sessions.title")}</h2>
-
-        <div className="week-nav">
-          <button
-            type="button"
-            className="btn-icon"
-            aria-label={t("sessions.previousWeek")}
-            disabled={currentWeek === 0}
-            onClick={() => goToWeek(currentWeek - 1)}
-          >
-            &#8249;
-          </button>
-          <label htmlFor="week-select" className="visually-hidden">
-            {t("sessions.chooseWeek")}
-          </label>
-          <select
-            id="week-select"
-            value={currentWeek}
-            onChange={(event) => goToWeek(Number(event.target.value))}
-          >
-            {weeks.map((item, index) => (
-              <option key={index} value={index}>
-                {t("sessions.weekOption", {
-                  n: index + 1,
-                  total: weeks.length,
-                })}
-              </option>
-            ))}
-          </select>
-          <button
-            type="button"
-            className="btn-icon"
-            aria-label={t("sessions.nextWeek")}
-            disabled={currentWeek === weeks.length - 1}
-            onClick={() => goToWeek(currentWeek + 1)}
-          >
-            &#8250;
-          </button>
-        </div>
-      </div>
-
-      <div className="week-actions">
-        <button type="button" className="btn-secondary" onClick={addWeek}>
-          {t("sessions.addWeek")}
-        </button>
-        <button
-          type="button"
-          className="btn-secondary"
-          disabled={currentWeek === 0}
-          onClick={copyPreviousWeek}
-        >
-          {t("sessions.copyWeek")}
-        </button>
-        <button
-          type="button"
-          className="btn-danger"
-          disabled={weeks.length === 1}
-          onClick={removeLastWeek}
-        >
-          {t("sessions.deleteWeek")}
-        </button>
-      </div>
-
+    // Colonne : petit bouton d'import discret au-dessus du cadre, puis le tableau
+    <div className="sessions-column">
       <SheetsBar planning={planning} setPlanning={setPlanning} />
 
-      <p className="week-summary" aria-live="polite">
-        {t("units.session", { n: totals.sessions })} ·{" "}
-        {t("units.set", { n: totals.sets })} ·{" "}
-        {t("units.rep", { n: totals.reps })} ·{" "}
-        {/* 12,345 en anglais, 12 345 en français */}
-        {t("sessions.lifted", {
-          kg: Math.round(totals.tonnage).toLocaleString(language),
-        })}
-        {totals.sessions > 0 && (
-          <>
-            {" "}
-            ·{" "}
-            <strong>
-              {t("sessions.doneCount", {
-                done: doneDays,
-                total: totals.sessions,
-              })}
-            </strong>
-          </>
-        )}
-      </p>
+      <section
+        id="sessions"
+        className="panel sessions"
+        aria-labelledby="sessions-title"
+      >
+        <div className="panel-header">
+          <h2 id="sessions-title">{t("sessions.title")}</h2>
 
-      <DayTabs week={week} shownDay={shownDay} onChoose={setShownDay} />
+          <div className="week-nav">
+            <button
+              type="button"
+              className="btn-icon"
+              aria-label={t("sessions.previousWeek")}
+              disabled={currentWeek === 0}
+              onClick={() => goToWeek(currentWeek - 1)}
+            >
+              &#8249;
+            </button>
+            <label htmlFor="week-select" className="visually-hidden">
+              {t("sessions.chooseWeek")}
+            </label>
+            <select
+              id="week-select"
+              value={currentWeek}
+              onChange={(event) => goToWeek(Number(event.target.value))}
+            >
+              {weeks.map((item, index) => (
+                <option key={index} value={index}>
+                  {t("sessions.weekOption", {
+                    n: index + 1,
+                    total: weeks.length,
+                  })}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="btn-icon"
+              aria-label={t("sessions.nextWeek")}
+              disabled={currentWeek === weeks.length - 1}
+              onClick={() => goToWeek(currentWeek + 1)}
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
 
-      {shownDay === "all" && doneDays > 0 && (
-        <p className="done-toggle">
-          <span>
-            ✓{" "}
-            {t(showDoneDays ? "sessions.doneShown" : "sessions.doneHidden", {
-              n: doneDays,
-            })}
-          </span>
+        <div className="week-actions">
+          <button type="button" className="btn-secondary" onClick={addWeek}>
+            {t("sessions.addWeek")}
+          </button>
           <button
             type="button"
-            className="btn-link"
-            aria-expanded={showDoneDays}
-            onClick={() => setShowDoneDays((current) => !current)}
+            className="btn-secondary"
+            disabled={currentWeek === 0}
+            onClick={copyPreviousWeek}
           >
-            {t(showDoneDays ? "sessions.hideThem" : "sessions.showThem")}
+            {t("sessions.copyWeek")}
           </button>
-        </p>
-      )}
+          <button
+            type="button"
+            className="btn-danger"
+            disabled={weeks.length === 1}
+            onClick={removeLastWeek}
+          >
+            {t("sessions.deleteWeek")}
+          </button>
+        </div>
 
-      {shownDay === "all" &&
-        totals.sessions > 0 &&
-        doneDays === totals.sessions && (
-          <p className="week-complete">{t("sessions.weekComplete")}</p>
+        <p className="week-summary" aria-live="polite">
+          {t("units.session", { n: totals.sessions })} ·{" "}
+          {t("units.set", { n: totals.sets })} ·{" "}
+          {t("units.rep", { n: totals.reps })} ·{" "}
+          {/* 12,345 en anglais, 12 345 en français */}
+          {t("sessions.lifted", {
+            kg: Math.round(totals.tonnage).toLocaleString(language),
+          })}
+          {totals.sessions > 0 && (
+            <>
+              {" "}
+              ·{" "}
+              <strong>
+                {t("sessions.doneCount", {
+                  done: doneDays,
+                  total: totals.sessions,
+                })}
+              </strong>
+            </>
+          )}
+        </p>
+
+        <DayTabs week={week} shownDay={shownDay} onChoose={setShownDay} />
+
+        {shownDay === "all" && doneDays > 0 && (
+          <p className="done-toggle">
+            <span>
+              ✓{" "}
+              {t(showDoneDays ? "sessions.doneShown" : "sessions.doneHidden", {
+                n: doneDays,
+              })}
+            </span>
+            <button
+              type="button"
+              className="btn-link"
+              aria-expanded={showDoneDays}
+              onClick={() => setShowDoneDays((current) => !current)}
+            >
+              {t(showDoneDays ? "sessions.hideThem" : "sessions.showThem")}
+            </button>
+          </p>
         )}
 
-      <div>
-        {visibleDays.map(({ day, dayIndex }) => (
-          <DaySection
-            // la clé change avec la semaine : React recrée les jours proprement
-            key={currentWeek + "-" + dayIndex}
-            day={day}
-            dayIndex={dayIndex}
-            focusRow={newExercise?.day === dayIndex ? newExercise.row : null}
-            onToggleDone={(done) => toggleDone(dayIndex, done)}
-            onChangeTitle={(title) =>
-              updateDay(dayIndex, (current) => ({ ...current, title }))
-            }
-            onChangeExercise={(row, field, value) =>
-              updateDay(dayIndex, (current) => ({
-                ...current,
-                exercises: current.exercises.map((exercise, index) =>
-                  index === row ? { ...exercise, [field]: value } : exercise,
-                ),
-              }))
-            }
-            onAddExercise={() => {
-              setNewExercise({ day: dayIndex, row: day.exercises.length });
-              updateDay(dayIndex, (current) => ({
-                ...current,
-                exercises: [...current.exercises, createEmptyExercise()],
-              }));
-            }}
-            onDeleteExercise={(row) => {
-              setNewExercise(null);
-              updateDay(dayIndex, (current) => ({
-                ...current,
-                exercises: current.exercises.filter(
-                  (exercise, index) => index !== row,
-                ),
-              }));
-            }}
-          />
-        ))}
-      </div>
-    </section>
+        {shownDay === "all" &&
+          totals.sessions > 0 &&
+          doneDays === totals.sessions && (
+            <p className="week-complete">{t("sessions.weekComplete")}</p>
+          )}
+
+        <div>
+          {visibleDays.map(({ day, dayIndex }) => (
+            <DaySection
+              // la clé change avec la semaine : React recrée les jours proprement
+              key={currentWeek + "-" + dayIndex}
+              day={day}
+              dayIndex={dayIndex}
+              focusRow={newExercise?.day === dayIndex ? newExercise.row : null}
+              onToggleDone={(done) => toggleDone(dayIndex, done)}
+              onChangeTitle={(title) =>
+                updateDay(dayIndex, (current) => ({ ...current, title }))
+              }
+              onChangeExercise={(row, field, value) =>
+                updateDay(dayIndex, (current) => ({
+                  ...current,
+                  exercises: current.exercises.map((exercise, index) =>
+                    index === row ? { ...exercise, [field]: value } : exercise,
+                  ),
+                }))
+              }
+              onAddExercise={() => {
+                setNewExercise({ day: dayIndex, row: day.exercises.length });
+                updateDay(dayIndex, (current) => ({
+                  ...current,
+                  exercises: [...current.exercises, createEmptyExercise()],
+                }));
+              }}
+              onDeleteExercise={(row) => {
+                setNewExercise(null);
+                updateDay(dayIndex, (current) => ({
+                  ...current,
+                  exercises: current.exercises.filter(
+                    (exercise, index) => index !== row,
+                  ),
+                }));
+              }}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

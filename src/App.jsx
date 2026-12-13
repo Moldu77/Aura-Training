@@ -9,6 +9,7 @@ import LanguageSwitch from "./components/LanguageSwitch.jsx";
 import Modal from "./components/Modal.jsx";
 import HunterTitlesModal from "./components/HunterTitlesModal.jsx";
 import WelcomeModal from "./components/WelcomeModal.jsx";
+import AdminCodeModal from "./components/AdminCodeModal.jsx";
 import { STORAGE_KEYS } from "./config.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
@@ -71,6 +72,23 @@ export default function App() {
     (saved) => saved === true,
   );
   const [welcomeOpen, setWelcomeOpen] = useState(() => !welcomeHidden);
+  // Statut secret du créateur (« Président de l'Association ») : purement visuel.
+  // 7 touches rapides sur l'emblème de la licence : demande le code secret pour
+  // l'activer, ou le désactive directement s'il est déjà actif.
+  const [isAdmin, setIsAdmin] = useLocalStorage(
+    STORAGE_KEYS.admin,
+    () => false,
+    (saved) => saved === true,
+  );
+  const [adminCodeOpen, setAdminCodeOpen] = useState(false);
+
+  function handleSecretGesture() {
+    if (isAdmin) {
+      setIsAdmin(false);
+    } else {
+      setAdminCodeOpen(true);
+    }
+  }
   // Thème clair (papier) ou sombre, mémorisé sur l'appareil
   const [theme, setTheme] = useLocalStorage(
     STORAGE_KEYS.theme,
@@ -222,7 +240,19 @@ export default function App() {
           titleId={displayedTitle}
           onEdit={() => setProfileModalOpen(true)}
           onOpenTitles={() => setTitlesOpen(true)}
+          isAdmin={isAdmin}
+          onSecretGesture={handleSecretGesture}
         />
+
+        {adminCodeOpen && (
+          <AdminCodeModal
+            onClose={() => setAdminCodeOpen(false)}
+            onSuccess={() => {
+              setIsAdmin(true);
+              setAdminCodeOpen(false);
+            }}
+          />
+        )}
         {profileSaveError && (
           <p className="form-error storage-error" role="alert">
             {t("app.storageFull")}

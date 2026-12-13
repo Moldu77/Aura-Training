@@ -10,6 +10,8 @@ export default function ProfileCard({
   titleId,
   onEdit,
   onOpenTitles,
+  isAdmin,
+  onSecretGesture,
 }) {
   const { t } = useTranslation();
   const discipline = getDiscipline(profile);
@@ -67,6 +69,8 @@ export default function ProfileCard({
           stars={title.stars}
           specialty={t("titles.specialty." + title.specialty)}
           auraLevel={stats.aura}
+          isAdmin={isAdmin}
+          onSecretGesture={onSecretGesture}
         />
       </div>
 

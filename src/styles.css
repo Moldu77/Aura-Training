@@ -302,11 +302,94 @@ body.modal-open {
     inset 0 0 12px rgba(255, 215, 0, 0.15);
 }
 
+/* Statut secret du créateur : Président de l'Association.
+   La licence est toujours sombre : on garde la version sombre du spec dans les deux thèmes. */
+.hunter-license-badge.rank-admin {
+  border: 2px solid #ffd700;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.18) 0%,
+    rgba(255, 42, 95, 0.12) 50%,
+    rgba(24, 24, 27, 0.9) 100%
+  );
+  box-shadow:
+    0 0 22px rgba(255, 215, 0, 0.4),
+    inset 0 0 14px rgba(255, 215, 0, 0.2);
+  animation: admin-aura-pulse 3s ease-in-out infinite alternate;
+}
+
+/* Aura qui « respire » : or, puis or et rouge impérial */
+@keyframes admin-aura-pulse {
+  from {
+    box-shadow:
+      0 0 14px rgba(255, 215, 0, 0.3),
+      inset 0 0 10px rgba(255, 215, 0, 0.15);
+  }
+  to {
+    box-shadow:
+      0 0 26px rgba(255, 215, 0, 0.55),
+      0 0 40px rgba(255, 42, 95, 0.25),
+      inset 0 0 16px rgba(255, 215, 0, 0.25);
+  }
+}
+
+/* Halo en pointillés de l'emblème : tourne lentement autour du centre */
+.hunter-admin-halo {
+  transform-origin: 50px 50px;
+  animation: admin-halo-spin 24s linear infinite;
+}
+
+@keyframes admin-halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reflet or qui passe sur le titre du Président */
+.hunter-gold-title.admin-shimmer {
+  background: linear-gradient(
+    100deg,
+    #c68b00 0%,
+    #fff3b0 20%,
+    #f8b500 40%,
+    #fff 50%,
+    #f8b500 60%,
+    #fff3b0 80%,
+    #c68b00 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: admin-shimmer 4s linear infinite;
+}
+
+@keyframes admin-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* Mouvements réduits demandés par le téléphone : pas d'animation */
+@media (prefers-reduced-motion: reduce) {
+  .hunter-license-badge.rank-admin,
+  .hunter-admin-halo,
+  .hunter-gold-title.admin-shimmer {
+    animation: none;
+  }
+}
+
 .hunter-rank-emblem {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  /* Pas de surlignage bleu ni de zoom quand on touche plusieurs fois l'emblème */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
 }
 
 .hunter-rank-emblem svg,
@@ -814,8 +897,36 @@ body.modal-open {
   border-radius: var(--radius);
 }
 
+/* Modale du code secret (Président de l'Association) */
+.admin-code-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-code-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.admin-code-form input {
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 16px; /* 16px : l'iPhone ne zoome pas sur le champ */
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.admin-code-form .form-error {
+  margin: 2px 0 6px;
+}
+
 #profile-form input:focus,
 #profile-form select:focus,
+.admin-code-form input:focus,
 .sync-form input[type="url"]:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 1px var(--ink);

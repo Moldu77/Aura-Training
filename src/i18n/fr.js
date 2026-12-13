@@ -28,6 +28,18 @@ const fr = {
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
     guide: "Revoir le guide",
   },
+  // Code secret du statut « Président de l'Association »
+  adminCode: {
+    title: "Code secret",
+    label: "Code du Président",
+    submit: "Valider",
+    errors: {
+      wrong: "Code incorrect.",
+      notSet: "Aucun code n'a été défini pour cette version de l'app.",
+      unavailable:
+        "Ce navigateur ne peut pas vérifier le code ici (il faut une adresse en https).",
+    },
+  },
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
     title: "Bienvenue, futur Hunter !",
@@ -361,6 +373,12 @@ const fr = {
       bodybuilding: "Hunter Sculpteur",
     },
     stars: { one: "{n} étoile", other: "{n} étoiles" },
+    // Statut secret du créateur (licence)
+    admin: {
+      title: "Président de l'Association",
+      specialty: "Créateur & Fondateur",
+      rank: "Statut : Président de l'Association Hunter",
+    },
     // Condition pour débloquer chaque titre (modale « Titres et défis »)
     conditions: {
       candidate: "Au départ.",

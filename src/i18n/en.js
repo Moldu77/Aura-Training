@@ -30,6 +30,18 @@ const en = {
       "Delete your profile and all your sessions from this browser?",
     guide: "Show the guide again",
   },
+  // Secret code of the "Chairman of the Association" status
+  adminCode: {
+    title: "Secret code",
+    label: "Chairman code",
+    submit: "Confirm",
+    errors: {
+      wrong: "Wrong code.",
+      notSet: "No code has been set for this version of the app.",
+      unavailable:
+        "This browser cannot check the code here (an https address is needed).",
+    },
+  },
   // Welcome modal (first time the app is opened)
   welcome: {
     title: "Welcome, future Hunter!",
@@ -361,6 +373,12 @@ const en = {
       bodybuilding: "Sculptor Hunter",
     },
     stars: { one: "{n} star", other: "{n} stars" },
+    // Creator's secret status (license)
+    admin: {
+      title: "Chairman of the Association",
+      specialty: "Creator & Founder",
+      rank: "Status: Chairman of the Hunter Association",
+    },
     // Condition to unlock each title ("Titles & challenges" modal)
     conditions: {
       candidate: "To start with.",

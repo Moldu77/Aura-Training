@@ -171,6 +171,11 @@ export const DAY_ALIASES = [
   ["sunday", "sun", "dimanche", "dim"],
 ];
 
+// Empreinte SHA-256 du code secret « Président de l'Association » (jamais le code lui-même).
+// Pour choisir ou changer le code : npm run admin-code (la commande remplit cette ligne).
+// Vide = aucun code défini, le statut ne peut pas être activé.
+export const ADMIN_CODE_HASH = "";
+
 export const STORAGE_KEYS = {
   profile: "dashboard-training-profile",
   planning: "dashboard-training-planning",
@@ -182,6 +187,8 @@ export const STORAGE_KEYS = {
   language: "dashboard-training-language", // "en" ou "fr"
   // true quand l'utilisateur a cliqué « Compris, ne plus afficher » sur le guide de bienvenue
   welcomeHidden: "dashboard-training-welcome-hidden",
+  // true = statut secret « Président de l'Association » activé sur cet appareil
+  admin: "dashboard-training-admin",
 };
 
 // Photo de profil : carré de 1080 px au maximum, en JPEG qualité 0,9.

@@ -5,6 +5,8 @@
    80 % pour les deux voisins, 60 % pour les deux suivants, 40 % pour l'opposé. */
 
 import {
+  ASSISTED_EXTRA_KEYWORDS,
+  ASSISTED_MOVEMENTS,
   MOVEMENT_EXCLUSIONS,
   MOVEMENT_KEYWORDS,
   NEN_TYPES,
@@ -35,6 +37,24 @@ export function readRpe(value) {
   }
   const sum = numbers.reduce((total, number) => total + parseFloat(number), 0);
   return sum / numbers.length;
+}
+
+// Vrai pour les dips, tractions (pronation ou supination / chin-up) et muscle-ups,
+// même « au poids du corps » :
+// leur charge peut descendre sous zéro avec un élastique
+export function isAssistable(exerciseName) {
+  const name = normalize(exerciseName ?? "");
+  return (
+    ASSISTED_MOVEMENTS.some((id) =>
+      MOVEMENT_KEYWORDS[id].some((word) => name.includes(word)),
+    ) || ASSISTED_EXTRA_KEYWORDS.some((word) => name.includes(word))
+  );
+}
+
+// Inverse le signe d'une charge saisie : "15" -> "-15", "-15" -> "15", "" -> "-"
+export function toggleLoadSign(value) {
+  const text = String(value ?? "").trim();
+  return text.startsWith("-") ? text.slice(1) : "-" + text.replace(/^\+/, "");
 }
 
 // Fourchette d'un RPE prévu : "8" -> 7,5 à 8,5 (tolérance d'un demi-point),

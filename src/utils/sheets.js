@@ -215,6 +215,7 @@ function createExerciseFromSheet(read) {
     name: read("name"),
     sets: parseSheetNumber(read("sets")),
     reps: parseSheetValue(read("reps")),
+    actualReps: parseSheetValue(read("actualReps")),
     load: parseSheetNumber(read("load")),
     actualLoad: parseSheetValue(read("actual")),
     rpe: parseSheetValue(read("rpe")),

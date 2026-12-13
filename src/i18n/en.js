@@ -167,7 +167,7 @@ const en = {
         title: "2. Follow your schedule (Training page)",
         points: [
           "Pick your week, then your day with the Mon… Sun tabs. Nothing changes on its own.",
-          "For each exercise: planned sets, reps, load and RPE, then your actual load and RPE.",
+          "For each exercise: planned sets, reps, load and RPE, then your actual reps, load and RPE.",
           "Tick each finished set, then “Done” when the session is over. You can share it as a story.",
           "You can also import your program from Google Sheets.",
         ],
@@ -384,6 +384,7 @@ const en = {
     sets: "Sets",
     reps: "Reps",
     load: "Load (kg)",
+    actualReps: "Actual reps",
     actualLoad: "Actual load",
     rpe: "RPE",
     actualRpe: "Actual RPE",
@@ -427,6 +428,19 @@ const en = {
     setOf: "Set {i} of {count}",
     enterSets: "Enter sets",
     recapSets: "{done}/{count} sets done",
+    loadSign: "{field}: switch to a negative (band) or positive load",
+    loadSignHint:
+      "Negative load = band assistance (e.g. -15 kg). Tap to switch the sign.",
+    // "i" bubble and example for dips, pull-ups and muscle-ups
+    loadAssist: {
+      placeholder: "e.g. -15",
+      button: "Why a negative load?",
+      title: "Negative load = band",
+      what: "On dips, pull-ups (overhand or chin-ups) and muscle-ups, a band can help you: write it as a negative load. -15 = the band takes about 15 kg of bodyweight off.",
+      how: 'The ± button switches the load sign (15 ↔ -15), handy if your keyboard has no "−".',
+      stats:
+        "Going from -15 to -10 means less help: it counts as progress. A negative load counts as 0 kg in the lifted volume.",
+    },
     actual: "actual {value}",
     openExercise: "{name}, done. Show the exercise",
     deleteExercise: "Delete exercise {n} on {day}",
@@ -674,7 +688,7 @@ const en = {
   nenHelp: {
     title: "How is the aura calculated?",
     dataText:
-      'Calculations use the ticked sets. An empty "actual" load or RPE counts as the ' +
+      'Calculations use the ticked sets. Empty "actual" reps, load or RPE count as the ' +
       'planned value. A session is "closed" when its day is ticked "Done".',
     typeTitle: "Aura type",
     typeText:

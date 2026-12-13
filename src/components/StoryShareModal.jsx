@@ -166,7 +166,8 @@ export default function StoryShareModal({
           {exercise.sets}× {exercise.name || "—"}
         </span>
         <span className="stk-lic-perf">
-          {exercise.load > 0
+          {/* Charge négative = élastique : « -15 kg » */}
+          {exercise.load !== 0
             ? exercise.load.toLocaleString(language) + " kg"
             : t("story.bodyweight")}
           {exercise.reps > 0 && " × " + exercise.reps}

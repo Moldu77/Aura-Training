@@ -64,7 +64,7 @@ export function summarizeSession(day, profile) {
       return;
     }
     done.forEach((set) => {
-      volume += set.reps * set.actualLoad;
+      volume += set.reps * Math.max(0, set.actualLoad); // élastique = 0
       sets += 1;
       if (set.actualRpe !== null) rpes.push(set.actualRpe);
     });

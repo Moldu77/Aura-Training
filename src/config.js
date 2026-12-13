@@ -53,6 +53,8 @@ export const EXERCISE_FIELDS = [
   { key: "name", type: "text" },
   { key: "sets", type: "number", min: 0, step: 1 },
   { key: "reps", type: "text" },
+  // Reps vraiment faites (vide = les reps prévues, montrées en grisé)
+  { key: "actualReps", type: "text", inputMode: "decimal", actualOf: "reps" },
   // Champ texte (et non "number") : un champ "number" refuse la virgule dans une page
   // en anglais, donc "37,5" était effacé. inputMode garde le clavier numérique sur téléphone.
   { key: "load", type: "text", inputMode: "decimal" },
@@ -143,6 +145,14 @@ export const MOVEMENT_KEYWORDS = {
   ohp: ["overhead press", "developpe militaire", "ohp"],
 };
 
+// Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
+// ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
+export const ASSISTED_MOVEMENTS = ["muscleUp", "pullUp", "dip"];
+// Autres noms acceptés pour l'élastique : tractions supination écrites « chin up »
+// (« Tractions supination » et « Chin-up » sont déjà reconnus par le mot-clé des tractions).
+// Pas « supination » seul : un curl supination ne se fait pas à l'élastique.
+export const ASSISTED_EXTRA_KEYWORDS = ["chin up", "chinup"];
+
 // Les mots qui montrent qu'un exercice n'est PAS le mouvement principal
 export const MOVEMENT_EXCLUSIONS = [
   "poids du corps",
@@ -182,6 +192,13 @@ export const COLUMN_ALIASES = {
     "done",
   ],
   actualRpe: ["actual rpe", "rpe reel"],
+  actualReps: [
+    "actual reps",
+    "reps reelles",
+    "reps reels",
+    "reps reel",
+    "repetitions reelles",
+  ],
   // Course à pied
   distance: ["distance", "distance (km)", "km"],
   actualDistance: ["actual distance", "distance reelle", "km reels"],

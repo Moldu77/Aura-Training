@@ -1,4 +1,5 @@
 import { useState } from "react";
+import InfoTip from "./InfoTip.jsx";
 import { EXERCISE_FIELDS, RUN_FIELDS } from "../config.js";
 import {
   countSetsDone,
@@ -6,6 +7,7 @@ import {
   isExerciseDone,
   toggleSet,
 } from "../utils/planning.js";
+import { isAssistable, toggleLoadSign } from "../utils/nen.js";
 import { estimateRunTime, formatDuration, isRun } from "../utils/run.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
@@ -103,8 +105,14 @@ function describeExercise(exercise, t) {
     const time = estimateRunTime(exercise);
     if (time) parts.push("≈ " + formatDuration(time));
   } else {
-    if (exercise.sets || exercise.reps) {
-      parts.push([exercise.sets, exercise.reps].filter(Boolean).join(" × "));
+    if (exercise.sets || exercise.reps || exercise.actualReps) {
+      const reps = plannedAndActual(
+        exercise.reps,
+        exercise.actualReps,
+        (value) => value,
+        t,
+      );
+      parts.push([exercise.sets, reps].filter(Boolean).join(" × "));
     }
     const load = plannedAndActual(
       exercise.load,
@@ -313,6 +321,46 @@ export default function DaySection({
       >
         {fields.map((field) => {
           const label = t("fields." + field.key);
+          // Dips, tractions, muscle-ups : bouton ± (devant la case, comme un signe)
+          // pour une charge négative (élastique).
+          // Utile surtout sur iPhone, dont le clavier numérique n'a pas de touche « − ».
+          const signable =
+            !run &&
+            (field.key === "load" || field.key === "actualLoad") &&
+            isAssistable(exercise.name);
+          const value = exercise[field.key] ?? "";
+          const isNegative = String(value).trim().startsWith("-");
+          const input = (
+            <input
+              type={field.type}
+              min={field.min}
+              step={field.step}
+              inputMode={
+                field.inputMode ??
+                (field.type === "number" ? "decimal" : undefined)
+              }
+              // Grisé : la valeur prévue pour les cases « réel »,
+              // sinon un exemple (seulement pour les colonnes qui en ont un)
+              // Dips, tractions, muscle-ups : l'exemple montre qu'une charge négative est possible
+              placeholder={
+                field.actualOf
+                  ? String(exercise[field.actualOf] ?? "")
+                  : signable
+                    ? t("day.loadAssist.placeholder")
+                    : t(run ? "runPlaceholders" : "placeholders")[field.key]
+              }
+              autoFocus={field.key === "name" && rowIndex === focusRow}
+              aria-label={t("day.fieldAria", {
+                field: label,
+                n: rowIndex + 1,
+                day: dayName,
+              })}
+              value={value}
+              onChange={(event) =>
+                onChangeExercise(rowIndex, field.key, event.target.value)
+              }
+            />
+          );
           return (
             <td
               key={field.key}
@@ -321,32 +369,46 @@ export default function DaySection({
               }
               data-label={label}
             >
-              <input
-                type={field.type}
-                min={field.min}
-                step={field.step}
-                inputMode={
-                  field.inputMode ??
-                  (field.type === "number" ? "decimal" : undefined)
-                }
-                // Grisé : la valeur prévue pour les cases « réel »,
-                // sinon un exemple (seulement pour les colonnes qui en ont un)
-                placeholder={
-                  field.actualOf
-                    ? String(exercise[field.actualOf] ?? "")
-                    : t(run ? "runPlaceholders" : "placeholders")[field.key]
-                }
-                autoFocus={field.key === "name" && rowIndex === focusRow}
-                aria-label={t("day.fieldAria", {
-                  field: label,
-                  n: rowIndex + 1,
-                  day: dayName,
-                })}
-                value={exercise[field.key] ?? ""}
-                onChange={(event) =>
-                  onChangeExercise(rowIndex, field.key, event.target.value)
-                }
-              />
+              {signable ? (
+                <span className="load-field">
+                  <button
+                    type="button"
+                    className="load-sign"
+                    aria-pressed={isNegative}
+                    aria-label={t("day.loadSign", { field: label })}
+                    title={t("day.loadSignHint")}
+                    onClick={() =>
+                      onChangeExercise(
+                        rowIndex,
+                        field.key,
+                        toggleLoadSign(value),
+                      )
+                    }
+                  >
+                    ±
+                  </button>
+                  {input}
+                  {/* Bulle ⓘ (charge prévue seulement) : pourquoi une charge négative */}
+                  {field.key === "load" && (
+                    <InfoTip floating label={t("day.loadAssist.button")}>
+                      <span className="info-tip-title">
+                        {t("day.loadAssist.title")}
+                      </span>
+                      <span className="info-tip-text">
+                        {t("day.loadAssist.what")}
+                      </span>
+                      <span className="info-tip-text">
+                        {t("day.loadAssist.how")}
+                      </span>
+                      <span className="info-tip-text">
+                        {t("day.loadAssist.stats")}
+                      </span>
+                    </InfoTip>
+                  )}
+                </span>
+              ) : (
+                input
+              )}
             </td>
           );
         })}

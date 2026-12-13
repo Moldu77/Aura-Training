@@ -3,7 +3,8 @@
 
    Adaptation de la spec au modèle de données de l'app :
    - une « série » = une case cochée d'un exercice (setsDone). Chaque série reprend les
-     valeurs de son exercice : reps, charge prévue (load) et réelle (actualLoad),
+     valeurs de son exercice : reps prévues (reps) et réelles (actualReps), charge prévue
+     (load) et réelle (actualLoad),
      RPE prévu (rpe) et réel (actualRpe). Une valeur réelle vide = la valeur prévue.
    - un exercice sans nombre de séries (ex. footing « 5 km ») compte pour 1 série cochée
      quand le jour est coché « Fait ».
@@ -80,7 +81,14 @@ function getCheckedSets(exercise, dayDone) {
     name: normalize(String(exercise.name ?? "").replace("★", "")),
     // Une course n'est jamais un mouvement principal (pas de charge ni de PR)
     movementId: run ? "" : findMovement(exercise.name ?? ""),
-    reps: run ? 0 : countReps(exercise.reps ?? ""),
+    // Reps réelles si elles sont écrites, sinon les reps prévues
+    reps: run
+      ? 0
+      : countReps(
+          isFilled(exercise.actualReps)
+            ? exercise.actualReps
+            : (exercise.reps ?? ""),
+        ),
     distance: run
       ? getRunDistance(exercise)
       : readDistance(exercise.reps ?? ""),
@@ -471,7 +479,11 @@ export function getDisplayedEmblem(
 
 // Tonnage d'une liste de séries : reps × charge réelle
 function tonnage(sets) {
-  return sets.reduce((total, set) => total + set.reps * set.actualLoad, 0);
+  // Charge négative (élastique) : compte comme 0
+  return sets.reduce(
+    (total, set) => total + set.reps * Math.max(0, set.actualLoad),
+    0,
+  );
 }
 
 // Séance « précise » : chaque exercice a toutes ses séries cochées, une charge réelle
@@ -498,8 +510,13 @@ function heaviestByName(week) {
   const result = {};
   week.days.filter(isClosedSession).forEach((day) => {
     getDaySets(day).forEach((set) => {
-      if (set.name && set.actualLoad > 0) {
-        result[set.name] = Math.max(result[set.name] ?? 0, set.actualLoad);
+      // Charge vide ou 0 ignorée ; une charge négative (élastique) compte :
+      // passer de -15 à -10 kg, c'est moins d'aide, donc une progression
+      if (set.name && set.actualLoad !== 0) {
+        result[set.name] = Math.max(
+          result[set.name] ?? -Infinity,
+          set.actualLoad,
+        );
       }
     });
   });
@@ -554,7 +571,7 @@ export function findCompletedChallenges(
     const before = heaviestByName(weeks[index - 1]);
     const now = heaviestByName(weeks[index]);
     const increased = Object.keys(now).filter(
-      (name) => before[name] > 0 && now[name] > before[name],
+      (name) => name in before && now[name] > before[name],
     );
     if (increased.length >= 3) {
       done.add("progressive_overload");

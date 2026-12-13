@@ -113,6 +113,17 @@ body {
   background-size: 7px 7px;
 }
 
+/* Au doigt : pas de zoom au double-toucher sur ce qui se touche (un 2e toucher rapide
+   ne doit pas zoomer ni activer autre chose), et pas de délai avant le clic */
+button,
+input,
+select,
+label,
+a,
+summary {
+  touch-action: manipulation;
+}
+
 main {
   max-width: 1280px;
   margin: 0 auto;
@@ -1616,6 +1627,7 @@ button:focus-visible,
   /* Largeurs minimales : les chiffres restent lisibles même avec les colonnes « réel » */
   .exercise-table .col-sets,
   .exercise-table .col-reps,
+  .exercise-table .col-actualReps,
   .exercise-table .col-rpe,
   .exercise-table .col-actualRpe {
     min-width: 50px;
@@ -1650,6 +1662,80 @@ button:focus-visible,
 .col-load,
 .col-actualLoad {
   width: 84px;
+}
+
+/* Ordinateur : place pour la case, le ± et le ⓘ quand il y a un dips, une traction… */
+@media (min-width: 720px) {
+  .exercise-table:has(.load-field) .col-load {
+    width: 150px;
+  }
+
+  .exercise-table:has(.load-field) .col-actualLoad {
+    width: 120px;
+  }
+}
+
+/* Dips, tractions, muscle-ups : champ de charge + bouton ± (charge négative = élastique) */
+.load-field {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.load-field input {
+  flex: 1;
+  min-width: 0;
+  /* Marges intérieures réduites : l'exemple « ex. -15 » tient en entier */
+  padding-right: 6px;
+  padding-left: 8px;
+}
+
+.load-sign {
+  flex-shrink: 0;
+  width: 26px;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Bulle ⓘ des charges négatives : sur téléphone, le bouton se place dans la cellule */
+.exercise-table .col-load {
+  position: relative;
+}
+
+.load-field .info-tip {
+  display: flex;
+  align-items: center;
+}
+
+.load-field .info-tip-button {
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
+}
+
+/* Bulle flottante (dans un tableau qui défile) : placée par rapport à l'écran */
+.info-tip-bubble.is-floating {
+  position: fixed;
+  z-index: 50;
+  right: auto;
+  width: min(280px, calc(100vw - 16px));
+}
+
+/* Charge négative en cours : bouton « allumé » */
+.load-sign[aria-pressed="true"] {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.load-sign:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .col-actualRpe {
@@ -2591,10 +2677,13 @@ button:focus-visible,
     display: block;
   }
 
+  /* Grille de 12 colonnes : 4 cases par ligne (3 colonnes chacune), ou 3 cases
+     (séries | reps | reps réelles, 4 colonnes chacune), ou 2 cases (6 colonnes).
+     minmax(0, 1fr) : les colonnes peuvent rétrécir, la carte ne déborde jamais. */
   .exercise-table tr {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 6px;
     margin-bottom: 10px;
     padding: 10px 44px 10px 10px;
@@ -2622,27 +2711,81 @@ button:focus-visible,
     color: var(--text-muted);
   }
 
+  /* Par défaut, une case = un quart de la ligne */
+  .exercise-table td {
+    grid-column: span 3;
+  }
+
   .exercise-table .col-name,
   .exercise-table .col-comment,
   .exercise-table .col-checks {
     grid-column: 1 / -1;
   }
 
-  /* Séries et reps sur une ligne, puis « charge | charge réelle | RPE | RPE réel » */
+  /* « Séries | reps | reps réelles », puis « charge | charge réelle | RPE | RPE réel » */
   .exercise-table .col-sets,
-  .exercise-table .col-reps {
-    grid-column: span 2;
+  .exercise-table .col-reps,
+  .exercise-table .col-actualReps {
+    grid-column: span 4;
   }
 
-  /* Cases plus grandes au doigt */
+  /* Dips, tractions, muscle-ups (bouton ±) : charges plus larges, 2 colonnes chacune,
+     puis RPE et RPE réel sur la ligne suivante */
+  .exercise-table tr:has(.load-field) .col-load,
+  .exercise-table tr:has(.load-field) .col-actualLoad,
+  .exercise-table tr:has(.load-field) .col-rpe,
+  .exercise-table tr:has(.load-field) .col-actualRpe {
+    grid-column: span 6;
+  }
+
+  /* Bouton ± assez grand pour le doigt (aussi haut que la case), sans trop prendre
+     de largeur à la case : l'exemple « ex. -15 » doit tenir */
+  .load-sign {
+    width: 32px;
+  }
+
+  /* Étiquettes à la hauteur du ⓘ (24px) sur toutes les cartes : les champs restent
+     alignés, le ⓘ ne touche pas la case en dessous, et les boutons × et 🏃 tombent
+     toujours pile à côté du nom */
+  .exercise-table td[data-label]::before {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  /* Très petits écrans (< 360px) : distance et allure d'une course sur deux lignes de
+     deux cases, sinon leurs étiquettes (« Distance réelle »…) se chevauchent */
+  @media (max-width: 359px) {
+    .exercise-table.run-table .col-distance,
+    .exercise-table.run-table .col-actualDistance,
+    .exercise-table.run-table .col-pace,
+    .exercise-table.run-table .col-actualPace {
+      grid-column: span 6;
+    }
+  }
+
+  /* Le ⓘ remonte à droite de l'étiquette « Charge », au-dessus de la case (le ± est à gauche) */
+  .load-field .info-tip {
+    display: contents; /* le bouton se place par rapport à la cellule */
+  }
+
+  .load-field .info-tip-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Cases des séries grandes et espacées au doigt */
   .set-check span {
-    width: 36px;
-    height: 36px;
-    font-size: 0.9rem;
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
   }
 
   .set-checks {
-    gap: 6px;
+    gap: 10px;
   }
 
   .exercise-table .col-action {
@@ -3102,14 +3245,18 @@ button:focus-visible,
     align-items: stretch;
   }
 
+  .week-nav {
+    gap: 10px;
+  }
+
   .week-nav select {
     flex: 1;
-    height: 40px;
+    height: 44px;
   }
 
   .week-nav .btn-icon {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   /* Actions de semaine : trois boutons compacts sur une ligne */
@@ -3136,7 +3283,7 @@ button:focus-visible,
   }
 
   .day-tabs {
-    gap: 4px;
+    gap: 6px;
   }
 
   /* Les 7 onglets des jours se partagent la largeur, même sur un petit écran */
@@ -3174,6 +3321,7 @@ button:focus-visible,
   }
 
   .day-done {
+    min-height: 44px;
     padding: 6px 12px 6px 8px;
     font-size: 0.85rem;
   }
@@ -3187,8 +3335,14 @@ button:focus-visible,
   .exercise-table tr {
     gap: 14px 8px;
     margin-bottom: 16px;
-    padding: 14px 52px 16px 14px;
+    padding: 14px 14px 16px;
     border-radius: 10px;
+  }
+
+  /* Les boutons × et 🏃 sont à droite du nom (2 × 40px + 12px d'écart) : le nom
+     leur laisse la place, 12px plus loin. Les autres lignes gardent toute la largeur. */
+  .exercise-table .col-name {
+    padding-right: 104px;
   }
 
   /* Étiquette sur deux lignes (« LOAD (KG) ») : le champ reste aligné avec ses voisins */
@@ -3210,14 +3364,17 @@ button:focus-visible,
     padding: 8px;
   }
 
+  /* À la hauteur de la case du nom : 14px (haut de la carte) + 24px (étiquette)
+     + 4px (marge) + 1px pour centrer les boutons (40px) sur la case (42px) */
   .exercise-table .col-action {
-    top: 10px;
-    right: 10px;
+    top: 43px;
+    right: 14px;
   }
 
+  /* Boutons d'action assez grands et bien séparés : pas de suppression par erreur */
   .btn-delete {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
   }
 
   .btn-add-exercise {
@@ -3697,7 +3854,7 @@ button:focus-visible,
 
   /* Distance | distance réelle | allure | allure réelle, puis RPE | RPE réel | temps */
   .exercise-table.run-table .col-time {
-    grid-column: span 2;
+    grid-column: span 6;
   }
 
   .run-time {
@@ -3705,16 +3862,26 @@ button:focus-visible,
     font-size: 1rem;
   }
 
-  /* Les deux boutons d'action l'un sous l'autre, en haut à droite de la carte */
+  /* « Course faite » : toute la ligne se touche, sur une bonne hauteur */
+  .run-check {
+    min-height: 44px;
+  }
+
+  .run-check input {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Les deux boutons d'action côte à côte, à droite du nom, bien séparés */
   .exercise-table .col-action {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-direction: row;
+    gap: 12px;
   }
 
   .btn-kind {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     margin-left: 0;
   }
 

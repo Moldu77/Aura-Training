@@ -167,7 +167,7 @@ const fr = {
         title: "2. Suis ton planning (page Training)",
         points: [
           "Choisis ta semaine, puis ton jour avec les onglets Lun… Dim. Rien ne change tout seul.",
-          "Pour chaque exercice : séries, répétitions, charge et RPE prévus, puis ta charge et ton RPE réels.",
+          "Pour chaque exercice : séries, répétitions, charge et RPE prévus, puis tes répétitions, ta charge et ton RPE réels.",
           "Coche chaque série terminée, puis « Fait » quand la séance est finie. Tu peux la partager en story.",
           "Tu peux aussi importer ton programme depuis Google Sheets.",
         ],
@@ -386,6 +386,7 @@ const fr = {
     sets: "Séries",
     reps: "Reps",
     load: "Charge (kg)",
+    actualReps: "Reps réelles",
     actualLoad: "Charge réelle",
     rpe: "RPE",
     actualRpe: "RPE réel",
@@ -429,6 +430,19 @@ const fr = {
     setOf: "Série {i} sur {count}",
     enterSets: "Indique les séries",
     recapSets: "{done}/{count} séries faites",
+    loadSign: "{field} : passer en charge négative (élastique) ou positive",
+    loadSignHint:
+      "Charge négative = aide d'un élastique (ex. -15 kg). Appuie pour changer le signe.",
+    // Bulle ⓘ et exemple des dips, tractions et muscle-ups
+    loadAssist: {
+      placeholder: "ex. -15",
+      button: "Pourquoi une charge négative ?",
+      title: "Charge négative = élastique",
+      what: "Sur les dips, tractions (pronation ou supination / chin-up) et muscle-ups, un élastique peut t'aider : note-le en charge négative. -15 = l'élastique t'enlève environ 15 kg de poids du corps.",
+      how: "Le bouton ± change le signe de la charge (15 ↔ -15), pratique si ton clavier n'a pas de « − ».",
+      stats:
+        "Passer de -15 à -10, c'est moins d'aide : ça compte comme une progression. Une charge négative compte comme 0 kg dans le volume soulevé.",
+    },
     actual: "réel {value}",
     openExercise: "{name}, terminé. Afficher l'exercice",
     deleteExercise: "Supprimer l'exercice {n} du {day}",
@@ -677,8 +691,8 @@ const fr = {
   nenHelp: {
     title: "Comment l'aura est-elle calculée ?",
     dataText:
-      "Les calculs utilisent les séries cochées. Une charge ou un RPE « réel » laissé vide " +
-      "compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché « Fait ».",
+      "Les calculs utilisent les séries cochées. Des reps, une charge ou un RPE « réels » laissés vides " +
+      "comptent comme la valeur prévue. Une séance est « clôturée » quand le jour est coché « Fait ».",
     typeTitle: "Type d'aura",
     typeText:
       "Chaque type d'aura correspond à une qualité de ton entraînement. Ton type est le plus " +

@@ -85,6 +85,7 @@ export function switchExerciseKind(exercise, kind) {
   return {
     sets: "",
     reps: "",
+    actualReps: "",
     load: "",
     actualLoad: "",
     ...strength,

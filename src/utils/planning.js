@@ -97,6 +97,7 @@ export function createEmptyExercise() {
     name: "",
     sets: "",
     reps: "",
+    actualReps: "", // reps vraiment faites
     load: "",
     actualLoad: "", // charge vraiment soulevée
     rpe: "",
@@ -280,7 +281,8 @@ export function getWeekTotals(week) {
       const exerciseReps = exerciseSets * countReps(exercise.reps);
       sets += exerciseSets;
       reps += exerciseReps;
-      tonnage += exerciseReps * toNumber(exercise.load);
+      // Charge négative (élastique) : compte comme 0, elle ne retire pas de volume
+      tonnage += exerciseReps * Math.max(0, toNumber(exercise.load));
     });
   });
 
@@ -299,7 +301,7 @@ export function repairChosenDay(value) {
 }
 
 // Copie d'une semaine avec toutes les cases « terminé » et toutes les séries décochées
-// (et sans les charges et RPE réels : ils seront à remplir de nouveau)
+// (et sans les reps, charges et RPE réels : ils seront à remplir de nouveau)
 export function resetDoneDays(week) {
   return {
     ...week,
@@ -310,7 +312,7 @@ export function resetDoneDays(week) {
         ...exercise,
         ...(isRun(exercise)
           ? { actualDistance: "", actualPace: "" }
-          : { actualLoad: "" }),
+          : { actualReps: "", actualLoad: "" }),
         actualRpe: "",
         setsDone: [],
       })),
@@ -368,7 +370,10 @@ export function mergeWeeks(planning, sheetWeeks) {
                     actualDistance: keep("actualDistance"),
                     actualPace: keep("actualPace"),
                   }
-                : { actualLoad: keep("actualLoad") }),
+                : {
+                    actualReps: keep("actualReps"),
+                    actualLoad: keep("actualLoad"),
+                  }),
               actualRpe: keep("actualRpe"),
             };
           }),

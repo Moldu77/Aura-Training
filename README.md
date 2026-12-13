@@ -33,7 +33,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                 |
 | 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                 |
 | 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                          |
-| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **charge et RPE réels**, commentaire         |
+| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **reps, charge et RPE réels**, commentaire   |
 | 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé               |
 | 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression de la semaine choisie                                |
 | 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul          |
@@ -54,8 +54,9 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 1. À la première ouverture, un **guide** présente l'app en 3 diapos. La 4e est ta **licence** : touche un champ pour le remplir (photo, nom, prénom, âge, taille, poids, sexe, discipline, PR). Le bouton **Terminé** s'active quand le nom, le prénom, le sexe et la discipline sont remplis : il enregistre ta carte et ouvre le **Dashboard**. Le lien **Revoir le guide**, en bas de la page, le rouvre.
 2. Le menu du haut passe d'une page à l'autre : **Dashboard** (ta licence et tes stats) et **Training** (ton planning). Sur le dashboard, **Modifier le profil** change tes infos et permet de recadrer ta photo (fais-la glisser ou pince pour zoomer).
 3. Sur la page **Training**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
-4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
-   Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
+4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note tes **reps réelles**, ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
+   - **Dips, tractions (pronation ou supination / chin-up) et muscle-ups** : la charge peut être **négative** quand un élastique t'aide (ex. `-15` = 15 kg de poids du corps en moins). Le bouton **±** à côté de la charge change le signe, pratique sur iPhone dont le clavier numérique n'a pas de « − ». Une charge négative compte comme 0 kg dans le volume soulevé, et passer de `-15` à `-10` compte bien comme une progression.
+     Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
 6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées. **Supprimer la semaine X** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
 7. Les **stats d'aura** et ton **rang**, sur le dashboard, se mettent à jour tout seuls. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
@@ -77,7 +78,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
    | 1    | Monday | Pull day | Weighted pull-up | 4    | 5    | 35   | 8   | Full ROM |
    - **Obligatoires** : `Week` (1 à 52), `Day` (`Monday`, `Lundi`, `Mon`, `Lun` ou 1 à 7), `Exercise`.
    - Les titres de colonnes français marchent aussi : `Semaine`, `Jour`, `Séance`, `Exercice`, `Séries`, `Répétitions`, `Charge`, `RPE`, `Commentaire`.
-   - Colonnes facultatives pour les valeurs réelles : `Actual load` / `Charge réelle` (ou `Réel`) et `Actual RPE` / `RPE réel`.
+   - Colonnes facultatives pour les valeurs réelles : `Actual reps` / `Reps réelles`, `Actual load` / `Charge réelle` (ou `Réel`) et `Actual RPE` / `RPE réel`.
    - Course à pied : colonnes facultatives `Distance` (km), `Allure` / `Pace` (min/km, ex. `5:30`), `Distance réelle` et `Allure réelle`. Une ligne avec une distance devient une course ; « 5 km » écrit dans `Reps` marche aussi.
    - Une ligne sans exercice sert seulement à nommer la séance du jour.
 
@@ -101,7 +102,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 
 ### 📐 Calcul des stats (système d'aura)
 
-Les stats forment un **système d'aura** façon manga. Elles sont calculées sur la **semaine affichée**, à partir des **séries cochées**. Une charge ou un RPE réel laissé vide compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché **Fait**.
+Les stats forment un **système d'aura** façon manga. Elles sont calculées sur la **semaine affichée**, à partir des **séries cochées**. Des reps, une charge ou un RPE réels laissés vides comptent comme la valeur prévue. Une séance est « clôturée » quand le jour est coché **Fait**.
 
 **Type d'aura (hexagone).** Chaque type correspond à une qualité de ton entraînement. Ton type est ton meilleur score.
 
@@ -243,7 +244,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                             |
 | 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                 |
 | 🏷️  | Records compared with world rankings (by sex and weight class)                                       |
-| 📅  | Editable plan: planned sets, reps, load and RPE, **actual load and RPE**, comment                    |
+| 📅  | Editable plan: planned sets, reps, load and RPE, **actual reps, load and RPE**, comment              |
 | 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time             |
 | 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                    |
 | 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                    |
@@ -264,8 +265,9 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 1. On first launch, a **guide** presents the app in 3 slides. The 4th one is your **license**: tap a field to fill it in (photo, names, age, height, weight, sex, discipline, PRs). **Done** turns on once your last name, first name, sex and discipline are filled in: it saves your card and opens the **Dashboard**. The **Show the guide again** link at the bottom of the page reopens it.
 2. The top menu switches pages: **Dashboard** (your license and stats) and **Training** (your schedule). On the dashboard, **Edit profile** changes your info and lets you reframe your photo (drag it or pinch to zoom).
 3. On the **Training** page, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
-4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
-   For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
+4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual reps**, **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
+   - **Dips, pull-ups (including chin-ups) and muscle-ups**: the load can be **negative** when a band helps you (e.g. `-15` = 15 kg of bodyweight off). The **±** button next to the load switches the sign, handy on iPhone whose number keyboard has no "−". A negative load counts as 0 kg in the lifted volume, and going from `-15` to `-10` does count as progress.
+     For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
 6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy previous week** copies it with the boxes unticked.
 7. **Aura stats** and your **rank**, on the dashboard, update on their own. **How is the aura calculated?** explains each stat.
@@ -274,7 +276,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 ### 🔄 Google Sheets import
 
-1. Create a Google Sheet from the template: in the dashboard's import window, **Copy template** and paste it in cell A1 of a new sheet (easiest on a phone), or **Download template** and use _File → Import_. Columns: `Week`, `Day`, `Session`, `Exercise`, `Sets`, `Reps`, `Load`, `RPE`, `Comment`, plus optional `Actual load` and `Actual RPE` (French headers work too). For running, add `Distance` (km), `Pace` (min/km, e.g. `5:30`), `Actual distance` and `Actual pace`: a row with a distance becomes a run ("5 km" in `Reps` works too).
+1. Create a Google Sheet from the template: in the dashboard's import window, **Copy template** and paste it in cell A1 of a new sheet (easiest on a phone), or **Download template** and use _File → Import_. Columns: `Week`, `Day`, `Session`, `Exercise`, `Sets`, `Reps`, `Load`, `RPE`, `Comment`, plus optional `Actual reps`, `Actual load` and `Actual RPE` (French headers work too). For running, add `Distance` (km), `Pace` (min/km, e.g. `5:30`), `Actual distance` and `Actual pace`: a row with a distance becomes a run ("5 km" in `Reps` works too).
 2. Share it with _Anyone with the link → Viewer_.
 3. In the dashboard, click **Import from Google Sheets** (above the plan), paste the link and click **Import**. Next time, one click on the button re-imports the program; **Change sheet** lets you pick another sheet.
 
@@ -284,7 +286,7 @@ Weeks found in the sheet replace the same weeks in the dashboard; other weeks ar
 
 ### 📐 How the aura stats work
 
-Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual load or RPE counts as the planned value.
+Stats form a manga-style **aura system**. They are computed on the displayed week from the **ticked sets**; an empty actual reps, load or RPE counts as the planned value.
 
 - **Aura type**: Might (main-lift gauges), Stamina (running distance ÷ goal, or ticked reps ÷ reps goal without running), Versatility (variety: different exercises done over the last 2 weeks, each counted once, 20 = 100%), Discipline (sticking to your program: exercises with every planned set ticked at the planned load or more ÷ exercises planned this week), Control (sticking to the planned RPE: up to 3 exercises off the planned RPE in the week = 100%, then the drop doubles with each miss: 95, 90, 80, 60, 20, then 0%), Transcendence (lowest of the five others, your type only if all reach 80%). Your type is your best score. Efficiency follows the hexagon: 100% / 80% / 60% / 40%, and 0% for Transcendence unless it is your type.
 - **Four pillars**: Flow ("Done" sessions ÷ weekly goal), Stillness (share of sets under control: actual RPE ≤ planned RPE + 0.5), Surge (the higher of max actual load ÷ PR and average actual RPE ÷ 10), Signature (best main-lift gauge). Flow, Stillness and Surge are smoothed: 40% this week + 60% the average of the 3 previous active weeks.

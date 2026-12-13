@@ -1,12 +1,13 @@
-import { formatRecord, getDiscipline, getRank } from "../utils/format.js";
+import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
+import { formatRecord, getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Carte de profil façon « licence de Hunter » : photo, badge, rang, infos et records
+// Carte de profil façon « licence de Hunter » : photo, badge, rang, titre, infos et records
 export default function ProfileCard({ profile, stats, onEdit }) {
   const { t } = useTranslation();
   const discipline = getDiscipline(profile);
-  // Rang calculé à partir du niveau d'aura (moyenne des 4 principes du Nen)
-  const rank = getRank(stats.aura);
+  // Rang (E à S) calculé à partir du niveau d'aura, et titre : « Maître du Nen ★★ »
+  const { rank, title } = stats;
   const fullName = (profile.firstname + " " + profile.lastname).trim();
 
   const infos = [
@@ -52,14 +53,14 @@ export default function ProfileCard({ profile, stats, onEdit }) {
           />
         </div>
 
-        {/* Rang de E à S, le même que celui du niveau d'aura dans les stats */}
-        <p className={"card-rank rank-" + rank}>
-          <span className="card-rank-label">{t("profileCard.rank")}</span>
-          <span className="card-rank-letter">{rank}</span>
-          <span className="card-rank-aura">
-            {t("profileCard.auraLevel", { n: stats.aura })}
-          </span>
-        </p>
+        {/* Rang de E à S (emblème) + titre de Hunter, étoiles et spécialité */}
+        <HunterRankAndTitle
+          rank={rank}
+          title={t("titles.main." + title.main)}
+          stars={title.stars}
+          specialty={t("titles.specialty." + title.specialty)}
+          auraLevel={stats.aura}
+        />
       </div>
 
       <dl className="card-infos">

@@ -88,6 +88,7 @@ function ProfileForm({ profile, onSave }) {
       draft.weight,
       draft.sessionsGoal,
       draft.distanceGoal,
+      draft.repsGoal,
     ];
     if (numbers.some((value) => value !== "" && Number(value) < 0)) {
       return "negative";
@@ -138,7 +139,12 @@ function ProfileForm({ profile, onSave }) {
       lastname: draft.lastname.trim(),
       firstname: draft.firstname.trim(),
       sessionsGoal: toNumber(draft.sessionsGoal) || 5,
-      distanceGoal: toNumber(draft.distanceGoal) || 30,
+      // 0 = pas de course : l'Émission se calcule alors avec l'objectif de reps
+      distanceGoal:
+        String(draft.distanceGoal ?? "").trim() === ""
+          ? 30
+          : toNumber(draft.distanceGoal),
+      repsGoal: toNumber(draft.repsGoal) || 150,
     });
   }
 
@@ -315,10 +321,20 @@ function ProfileForm({ profile, onSave }) {
       <input
         type="number"
         id="distance-goal"
-        min="1"
+        min="0"
         step="0.5"
         value={draft.distanceGoal}
         onChange={(event) => update("distanceGoal", event.target.value)}
+      />
+
+      <label htmlFor="reps-goal">{t("profileModal.repsGoal")}</label>
+      <input
+        type="number"
+        id="reps-goal"
+        min="1"
+        step="10"
+        value={draft.repsGoal ?? ""}
+        onChange={(event) => update("repsGoal", event.target.value)}
       />
 
       <p className="form-error" role="alert">

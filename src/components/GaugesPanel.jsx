@@ -1,9 +1,10 @@
 import { useState } from "react";
 import Gauge from "./Gauge.jsx";
+import { HunterEmblem } from "./HunterRankAndTitle.jsx";
 import NenHexagon from "./NenHexagon.jsx";
 import NenHelpModal from "./NenHelpModal.jsx";
-import { NEN_TYPES } from "../config.js";
-import { formatRecord, getRank } from "../utils/format.js";
+import { CHALLENGES, NEN_TYPES } from "../config.js";
+import { formatRecord } from "../utils/format.js";
 import { getAffinity } from "../utils/nen.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
@@ -35,7 +36,11 @@ export default function GaugesPanel({ stats, inModal = false }) {
           {t("nenTypes." + userType.id + ".divination")}
         </p>
         <p className="nen-aura">
-          {t("stats.auraLevel", { n: stats.aura, rank: getRank(stats.aura) })}
+          <HunterEmblem
+            rank={stats.rank}
+            className="hunter-rank-emblem-small"
+          />
+          {t("stats.auraLevel", { n: stats.aura, rank: stats.rank })}
         </p>
 
         <NenHexagon scores={stats.scores} typeIndex={stats.typeIndex} />
@@ -62,29 +67,33 @@ export default function GaugesPanel({ stats, inModal = false }) {
       </div>
 
       <h3>{t("stats.principles")}</h3>
+      <p className="gauge-note">
+        {t("stats.smoothed", { n: details.smoothedWeeks })}
+      </p>
       <ul className="gauge-list">
         <Gauge
           label="Ten"
           percent={principles.ten}
-          detail={
-            t("units.session", { n: details.sessions }) +
-            " / " +
-            details.sessionsGoal
-          }
+          detail={t("stats.tenDetail", {
+            done: details.sessions,
+            goal: details.sessionsGoal,
+          })}
         />
         <Gauge
           label="Zetsu"
           percent={principles.zetsu}
-          detail={
-            t("units.restDay", { n: details.restDays }) +
-            " + " +
-            t("units.light", { n: details.lightSessions })
-          }
+          detail={t("stats.zetsuDetail", {
+            mastered: details.mastered,
+            total: details.checkedSets,
+          })}
         />
         <Gauge
           label="Ren"
           percent={principles.ren}
-          detail={t("stats.renDetail", { n: principles.ren })}
+          detail={t("stats.renDetail", {
+            load: details.loadPercent,
+            rpe: details.rpePercent,
+          })}
         />
         <Gauge
           label="Hatsu"
@@ -114,6 +123,48 @@ export default function GaugesPanel({ stats, inModal = false }) {
             }
           />
         ))}
+      </ul>
+
+      {/* Défis de l'Association : débloqués (✓) ou encore verrouillés (🔒) */}
+      <h3>
+        {t("challengesPanel.title")}{" "}
+        <span className="gauge-hint">
+          {t("challengesPanel.count", {
+            n: stats.unlockedChallenges.length,
+            total: CHALLENGES.length,
+          })}
+        </span>
+      </h3>
+      <ul className="challenge-list">
+        {CHALLENGES.map((id) => {
+          const unlocked = stats.unlockedChallenges.includes(id);
+          return (
+            <li
+              key={id}
+              className={"challenge" + (unlocked ? " is-unlocked" : "")}
+            >
+              <span className="challenge-icon" aria-hidden="true">
+                {unlocked ? "✓" : "🔒"}
+              </span>
+              <span className="challenge-text">
+                <strong>{t("challenges." + id + ".name")}</strong>
+                <span className="visually-hidden">
+                  {" "}
+                  (
+                  {t(
+                    unlocked
+                      ? "challengesPanel.unlocked"
+                      : "challengesPanel.locked",
+                  )}
+                  )
+                </span>
+                <span className="challenge-desc">
+                  {t("challenges." + id + ".text")}
+                </span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
       {/* Le bouton est le seul moyen d'ouvrir la modale d'explication */}

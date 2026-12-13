@@ -33,8 +33,6 @@ const fr = {
     set: { one: "{n} série", other: "{n} séries" },
     rep: { one: "{n} répétition", other: "{n} répétitions" },
     exercise: { one: "{n} exercice", other: "{n} exercices" },
-    restDay: { one: "{n} jour de repos", other: "{n} jours de repos" },
-    light: { one: "{n} légère", other: "{n} légères" },
     years: { one: "{n} an", other: "{n} ans" },
   },
 
@@ -140,7 +138,9 @@ const fr = {
     prAria: "PR en {movement}",
     goalAria: "Objectif en {movement}",
     sessionsGoal: "Objectif de séances par semaine (Ten)",
-    distanceGoal: "Objectif de course par semaine, km (Émission)",
+    distanceGoal:
+      "Objectif de course par semaine, km (Émission, 0 = pas de course)",
+    repsGoal: "Objectif de reps par semaine (Émission si pas de course)",
     save: "Enregistrer",
     errors: {
       names: "Indique ton nom et ton prénom.",
@@ -284,7 +284,14 @@ const fr = {
     auraLevel: "Niveau d'aura {n} · rang {rank}",
     efficiency: "eff. {n}%",
     principles: "Les quatre principes",
-    renDetail: "{n}% de tes PR",
+    smoothed: {
+      one: "Ten, Zetsu et Ren : semaine affichée seulement (pas encore d'historique).",
+      other:
+        "Ten, Zetsu et Ren : lissés sur {n} semaines (40 % cette semaine, 60 % les précédentes).",
+    },
+    tenDetail: "{done} séance(s) faite(s) / {goal}",
+    zetsuDetail: "{mastered}/{total} séries maîtrisées",
+    renDetail: "charge {load}% du PR · RPE {rpe}%",
     mainLifts: "Mouvements principaux",
     prGoal: "(PR / objectif)",
     help: "Comment le Nen est-il calculé ?",
@@ -293,63 +300,180 @@ const fr = {
     tooltip: "{name} ({alt}) : {score}% · efficacité {efficiency}%",
   },
 
+  titles: {
+    main: {
+      floorMaster: "Floor Master",
+      nenMaster: "Maître du Nen",
+      licensed: "Hunter Licencié",
+      provisional: "Hunter Provisoire",
+      candidate: "Candidat à l'Examen",
+    },
+    specialty: {
+      powerlifting: "Hunter de Bêtes",
+      streetlifting: "Blacklist Hunter",
+      bodybuilding: "Hunter Sculpteur",
+    },
+    stars: { one: "{n} étoile", other: "{n} étoiles" },
+  },
+
+  challengesPanel: {
+    title: "Défis de l'Association",
+    count: "({n} / {total})",
+    unlocked: "débloqué",
+    locked: "verrouillé",
+  },
+
+  challenges: {
+    week_perfect: {
+      name: "Examen de l'Endurance",
+      text: "Toutes les séances prévues d'une semaine cochées « Fait ».",
+    },
+    streak_4w: {
+      name: "Ascension de la Tour Céleste",
+      text: "4 semaines d'affilée avec au moins 3 séances « Fait ».",
+    },
+    zetsu_master: {
+      name: "Maître du Zetsu",
+      text: "Zetsu à 90 % ou plus sur une semaine d'au moins 3 séances « Fait ».",
+    },
+    precision_100: {
+      name: "Précision Chirurgicale",
+      text: "Une séance « Fait » où chaque exercice a sa charge réelle égale à la charge prévue et un RPE réel au plus égal au RPE prévu.",
+    },
+    limit_breaker: {
+      name: "Briser ses Limites",
+      text: "Une série à RPE 9,5 ou plus dans une séance « Fait ».",
+    },
+    progressive_overload: {
+      name: "Surcharge Progressive",
+      text: "Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente.",
+    },
+    greed_island: {
+      name: "Entraînement Greed Island",
+      text: "Une séance « Fait » d'au moins 20 séries cochées.",
+    },
+    vow_condition: {
+      name: "Serment et Condition",
+      text: "Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus.",
+    },
+    new_pr: {
+      name: "Nouveau Record Personnel",
+      text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil »).",
+    },
+    nen_versatility: {
+      name: "Polyvalence du Nen",
+      text: "Au moins 3 mouvements principaux à 75 % de leur objectif.",
+    },
+    hatsu_awakening: {
+      name: "Éveil du Hatsu",
+      text: "Un mouvement principal à 100 % de son objectif.",
+    },
+    chimera_force: {
+      name: "Force des Fourmis Chimères",
+      text: "10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait ».",
+    },
+  },
+
   nenHelp: {
     title: "Comment le Nen est-il calculé ?",
+    dataText:
+      "Les calculs utilisent les séries cochées. Une charge ou un RPE « réel » laissé vide " +
+      "compte comme la valeur prévue. Une séance est « clôturée » quand le jour est coché « Fait ».",
     typeTitle: "Type d'aura",
     typeText:
       "Chaque type d'aura correspond à une qualité de ton entraînement. Ton type est le plus " +
-      "élevé. Comme sur l'hexagone du Nen, tu es efficace à 100 % dans ton type, 80 % " +
-      "dans les deux voisins, 60 % dans les deux suivants et 40 % dans l'opposé. La " +
-      "Spécialisation reste à 0 % sauf si c'est ton type.",
+      "élevé. Comme sur l'hexagone du Nen, tu es efficace à 100 % dans ton type, 80 % " +
+      "dans les deux voisins, 60 % dans les deux suivants et 40 % dans l'opposé. La " +
+      "Spécialisation reste à 0 % sauf si c'est ton type.",
     types: [
       {
         term: "Renforcement",
-        text: " : moyenne des jauges de tes mouvements principaux (PR ÷ objectif).",
+        text: " : moyenne des jauges de tes mouvements principaux (PR ÷ objectif).",
       },
       {
         term: "Émission",
-        text: " : distance de course de la semaine ÷ ton objectif de distance par semaine.",
+        text: " : distance courue dans la semaine ÷ ton objectif de course. Avec un objectif de course à 0 : reps cochées de la semaine ÷ ton objectif de reps (150 par défaut).",
       },
       {
         term: "Transformation",
-        text: " : nombre d'exercices différents dans la semaine (40 = 100 %).",
+        text: " : exercices différents cochés sur les 2 dernières semaines (20 = 100 %).",
       },
       {
         term: "Matérialisation",
-        text: " : part des exercices entièrement prévus (séries, reps, charge et RPE).",
+        text: " : part des exercices de la semaine dont toutes les séries sont cochées, avec une charge réelle au moins égale à la charge prévue.",
       },
       {
         term: "Manipulation",
-        text: " : part des séries faites dans la zone de contrôle (RPE 6 à 8).",
+        text: " : part des séries cochées avec un RPE réel dans la zone de contrôle (6 à 8).",
       },
       {
         term: "Spécialisation",
-        text: " : ton score le plus bas parmi les cinq autres. Elle devient ton type seulement si les cinq atteignent 80 %.",
+        text: " : ton score le plus bas parmi les cinq autres. Elle devient ton type seulement si les cinq atteignent 80 %.",
       },
     ],
     principlesTitle: "Les quatre principes",
+    smoothingText:
+      "Ten, Zetsu et Ren sont lissés pour ne pas retomber à 0 chaque lundi : 40 % pour la " +
+      "semaine affichée + 60 % pour la moyenne des 3 semaines actives d'avant (ou de " +
+      "celles qui existent).",
     principles: [
       {
         term: "Ten",
-        text: " (garder l'aura, régularité) : séances de la semaine ÷ ton objectif de séances par semaine.",
+        text: " (garder l'aura, régularité) : séances « Fait » ÷ ton objectif de séances par semaine.",
       },
       {
         term: "Zetsu",
-        text: " (couper l'aura, récupération) : jours de repos + séances légères (RPE moyen ≤ 6), 2 par semaine = 100 %.",
+        text: " (retenir l'aura, gestion de la fatigue) : part des séries cochées « maîtrisées », c'est-à-dire avec un RPE réel au plus égal au RPE prévu + 0,5 (RPE prévu vide = 8). Aucune série cochée = 0.",
       },
       {
         term: "Ren",
-        text: " (libérer l'aura, intensité) : charge la plus lourde de la semaine sur chaque mouvement principal ÷ ton PR.",
+        text: " (libérer l'aura, intensité) : le plus haut entre la charge réelle max ÷ PR (moyenne des mouvements principaux faits) et le RPE réel moyen ÷ 10.",
       },
       {
         term: "Hatsu",
-        text: " (capacité personnelle) : la jauge de ton meilleur mouvement, ta technique signature.",
+        text: " (capacité personnelle) : la jauge de ton meilleur mouvement (PR ÷ objectif), ta technique signature.",
       },
     ],
     rankTitle: "Niveau d'aura et rang",
     rankText:
       "Le niveau d'aura est la moyenne des quatre principes. Il donne ton rang : S dès " +
-      "90 %, A dès 75 %, B dès 60 %, C dès 40 %, D dès 20 %, E en dessous.",
+      "90, A dès 75, B dès 60, C dès 40, D dès 20, E en dessous.",
+    titlesTitle: "Titre de Hunter",
+    titlesText:
+      "Affiché sur ta licence : titre, étoiles et spécialité de ta discipline (Hunter de " +
+      "Bêtes en powerlifting, Blacklist Hunter en streetlifting, Hunter Sculpteur en " +
+      "bodybuilding). Le premier titre dont tu remplis les conditions est le tien :",
+    titles: [
+      { term: "Floor Master", text: " : rang A ou S et Hatsu ≥ 90." },
+      {
+        term: "Maître du Nen",
+        text: " : niveau d'aura ≥ 75, Ren ≥ 70 et Hatsu ≥ 70.",
+      },
+      { term: "Hunter Licencié", text: " : Ten ≥ 50 et Zetsu ≥ 50." },
+      {
+        term: "Hunter Provisoire",
+        text: " : au moins 2 semaines complètes (toutes les séances « Fait »).",
+      },
+      { term: "Candidat à l'Examen", text: " : au départ." },
+    ],
+    starsTitle: "Étoiles",
+    stars: [
+      {
+        term: "★",
+        text: " : un mouvement principal à son objectif et rang C ou plus.",
+      },
+      {
+        term: "★★",
+        text: " : ★, Ten ≥ 80, 8 semaines complètes et 3 défis débloqués.",
+      },
+      {
+        term: "★★★",
+        text: " : ★★, tous les mouvements principaux à leur objectif et rang S.",
+      },
+    ],
+    challengesText:
+      "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
+      "restent débloqués. La liste est en bas des stats.",
   },
 };
 

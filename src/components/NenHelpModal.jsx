@@ -16,7 +16,8 @@ function TermList({ items }) {
 }
 
 // Modale « How is the Nen calculated? » : explique le calcul du type d'aura,
-// des 4 principes et du niveau d'aura (ouverte depuis le bas des stats).
+// des 4 principes, du niveau d'aura, des titres, des étoiles et des défis
+// (ouverte depuis le bas des stats).
 // Les textes sont dans src/i18n (clé nenHelp).
 export default function NenHelpModal({ open, onClose }) {
   const { t } = useTranslation();
@@ -28,15 +29,28 @@ export default function NenHelpModal({ open, onClose }) {
       title={t("nenHelp.title")}
     >
       <div className="nen-help">
+        <p>{t("nenHelp.dataText")}</p>
+
         <h3>{t("nenHelp.typeTitle")}</h3>
         <p>{t("nenHelp.typeText")}</p>
         <TermList items={t("nenHelp.types")} />
 
         <h3>{t("nenHelp.principlesTitle")}</h3>
+        <p>{t("nenHelp.smoothingText")}</p>
         <TermList items={t("nenHelp.principles")} />
 
         <h3>{t("nenHelp.rankTitle")}</h3>
         <p>{t("nenHelp.rankText")}</p>
+
+        <h3>{t("nenHelp.titlesTitle")}</h3>
+        <p>{t("nenHelp.titlesText")}</p>
+        <TermList items={t("nenHelp.titles")} />
+
+        <h3>{t("nenHelp.starsTitle")}</h3>
+        <TermList items={t("nenHelp.stars")} />
+
+        <h3>{t("challengesPanel.title")}</h3>
+        <p>{t("nenHelp.challengesText")}</p>
       </div>
     </Modal>
   );

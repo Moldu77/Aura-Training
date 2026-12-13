@@ -36,8 +36,6 @@ const en = {
     set: { one: "{n} set", other: "{n} sets" },
     rep: { one: "{n} rep", other: "{n} reps" },
     exercise: { one: "{n} exercise", other: "{n} exercises" },
-    restDay: { one: "{n} rest day", other: "{n} rest days" },
-    light: { one: "{n} light", other: "{n} light" },
     years: { one: "{n} year", other: "{n} years" },
   },
 
@@ -143,7 +141,8 @@ const en = {
     prAria: "{movement} PR",
     goalAria: "{movement} goal",
     sessionsGoal: "Sessions per week goal (Ten)",
-    distanceGoal: "Weekly running distance goal, km (Emission)",
+    distanceGoal: "Weekly running distance goal, km (Emission, 0 = no running)",
+    repsGoal: "Weekly reps goal (Emission when there is no running)",
     save: "Save",
     errors: {
       names: "Please enter your last name and first name.",
@@ -285,7 +284,14 @@ const en = {
     auraLevel: "Aura level {n} · rank {rank}",
     efficiency: "eff. {n}%",
     principles: "The four principles",
-    renDetail: "{n}% of your PRs",
+    smoothed: {
+      one: "Ten, Zetsu and Ren: shown week only (no history yet).",
+      other:
+        "Ten, Zetsu and Ren: smoothed over {n} weeks (40% this week, 60% the previous ones).",
+    },
+    tenDetail: "{done} session(s) done / {goal}",
+    zetsuDetail: "{mastered}/{total} sets under control",
+    renDetail: "load {load}% of PR · RPE {rpe}%",
     mainLifts: "Main lifts",
     prGoal: "(PR / goal)",
     help: "How is the Nen calculated?",
@@ -294,64 +300,177 @@ const en = {
     tooltip: "{name} ({alt}): {score}% · efficiency {efficiency}%",
   },
 
+  titles: {
+    main: {
+      floorMaster: "Floor Master",
+      nenMaster: "Nen Master",
+      licensed: "Licensed Hunter",
+      provisional: "Provisional Hunter",
+      candidate: "Exam Candidate",
+    },
+    specialty: {
+      powerlifting: "Beast Hunter",
+      streetlifting: "Blacklist Hunter",
+      bodybuilding: "Sculptor Hunter",
+    },
+    stars: { one: "{n} star", other: "{n} stars" },
+  },
+
+  challengesPanel: {
+    title: "Association challenges",
+    count: "({n} / {total})",
+    unlocked: "unlocked",
+    locked: "locked",
+  },
+
+  challenges: {
+    week_perfect: {
+      name: "Endurance Exam",
+      text: 'Every planned session of a week ticked "Done".',
+    },
+    streak_4w: {
+      name: "Heavens Arena Climb",
+      text: '4 weeks in a row with at least 3 "Done" sessions.',
+    },
+    zetsu_master: {
+      name: "Zetsu Master",
+      text: 'Zetsu at 90% or more over a week with at least 3 "Done" sessions.',
+    },
+    precision_100: {
+      name: "Surgical Precision",
+      text: 'A "Done" session where every exercise has its actual load equal to the planned load and an actual RPE no higher than planned.',
+    },
+    limit_breaker: {
+      name: "Limit Breaker",
+      text: 'A set at RPE 9.5 or more in a "Done" session.',
+    },
+    progressive_overload: {
+      name: "Progressive Overload",
+      text: "Actual load up on 3 exercises compared with the previous week.",
+    },
+    greed_island: {
+      name: "Greed Island Training",
+      text: 'A "Done" session with at least 20 ticked sets.',
+    },
+    vow_condition: {
+      name: "Vow and Limitation",
+      text: 'A "Done" session with an average actual RPE of 8.5 or more.',
+    },
+    new_pr: {
+      name: "New Personal Record",
+      text: 'Beat a previous PR on a main lift (in "Edit profile").',
+    },
+    nen_versatility: {
+      name: "Nen Versatility",
+      text: "At least 3 main lifts at 75% of their goal.",
+    },
+    hatsu_awakening: {
+      name: "Hatsu Awakening",
+      text: "One main lift at 100% of its goal.",
+    },
+    chimera_force: {
+      name: "Chimera Ant Strength",
+      text: '10,000 kg lifted (reps × actual load) in a single "Done" session.',
+    },
+  },
+
   // Modale « How is the Nen calculated? » : term en gras, puis le texte
   nenHelp: {
     title: "How is the Nen calculated?",
+    dataText:
+      'Calculations use the ticked sets. An empty "actual" load or RPE counts as the ' +
+      'planned value. A session is "closed" when its day is ticked "Done".',
     typeTitle: "Aura type",
     typeText:
-      "Each aura type matches a quality of your training. Your type is the highest one. Like in " +
-      "the Nen hexagon, you are 100 % efficient in your type, 80 % in the two next to it, " +
-      "60 % in the two after and 40 % in the opposite one. Specialization stays at " +
-      "0 % unless it is your type.",
+      "Each aura type matches a quality of your training. Your type is the highest one. " +
+      "As on the Nen hexagon, you are 100% efficient in your type, 80% in the two " +
+      "neighbours, 60% in the next two and 40% in the opposite one. Specialization " +
+      "stays at 0% unless it is your type.",
     types: [
       {
         term: "Enhancement",
-        text: ": average of your main lift gauges (PR ÷ goal).",
+        text: ": average of your main lift gauges (PR ÷ goal).",
       },
       {
         term: "Emission",
-        text: ": running distance of the week ÷ your weekly distance goal.",
+        text: ": distance run this week ÷ your running goal. With a running goal of 0: ticked reps this week ÷ your reps goal (150 by default).",
       },
       {
         term: "Transmutation",
-        text: ": number of different exercises in the week (40 = 100 %).",
+        text: ": different exercises ticked over the last 2 weeks (20 = 100%).",
       },
       {
         term: "Conjuration",
-        text: ": share of exercises fully planned (sets, reps, load and RPE).",
+        text: ": share of this week's exercises with every set ticked and an actual load at least equal to the planned load.",
       },
       {
         term: "Manipulation",
-        text: ": share of sets done in the control zone (RPE 6 to 8).",
+        text: ": share of ticked sets with an actual RPE in the control zone (6 to 8).",
       },
       {
         term: "Specialization",
-        text: ": your lowest score among the five others. It becomes your type only if all five reach 80 %.",
+        text: ": your lowest score among the other five. It only becomes your type if all five reach 80%.",
       },
     ],
     principlesTitle: "The four principles",
+    smoothingText:
+      "Ten, Zetsu and Ren are smoothed so they don't drop to 0 every Monday: 40% for the " +
+      "shown week + 60% for the average of the 3 previous active weeks (or those that exist).",
     principles: [
       {
         term: "Ten",
-        text: " (keep the aura, regularity): sessions of the week ÷ your weekly sessions goal.",
+        text: ' (keeping your aura, consistency): "Done" sessions ÷ your weekly sessions goal.',
       },
       {
         term: "Zetsu",
-        text: " (cut the aura, recovery): rest days + light sessions (average RPE ≤ 6), 2 per week = 100 %.",
+        text: ' (holding your aura, fatigue management): share of ticked sets "under control", i.e. with an actual RPE no higher than the planned RPE + 0.5 (empty planned RPE = 8). No ticked set = 0.',
       },
       {
         term: "Ren",
-        text: " (release the aura, intensity): heaviest load of the week on each main lift ÷ your PR.",
+        text: " (releasing your aura, intensity): the higher of max actual load ÷ PR (average of the main lifts done) and average actual RPE ÷ 10.",
       },
       {
         term: "Hatsu",
-        text: " (personal ability): your best main lift gauge, your signature move.",
+        text: " (personal ability): the gauge of your best lift (PR ÷ goal), your signature technique.",
       },
     ],
     rankTitle: "Aura level and rank",
     rankText:
       "The aura level is the average of the four principles. It gives your rank: S from " +
-      "90 %, A from 75 %, B from 60 %, C from 40 %, D from 20 %, E below.",
+      "90, A from 75, B from 60, C from 40, D from 20, E below.",
+    titlesTitle: "Hunter title",
+    titlesText:
+      "Shown on your license: title, stars and the specialty of your discipline (Beast " +
+      "Hunter in powerlifting, Blacklist Hunter in streetlifting, Sculptor Hunter in " +
+      "bodybuilding). The first title whose conditions you meet is yours:",
+    titles: [
+      { term: "Floor Master", text: ": rank A or S and Hatsu ≥ 90." },
+      {
+        term: "Nen Master",
+        text: ": aura level ≥ 75, Ren ≥ 70 and Hatsu ≥ 70.",
+      },
+      { term: "Licensed Hunter", text: ": Ten ≥ 50 and Zetsu ≥ 50." },
+      {
+        term: "Provisional Hunter",
+        text: ': at least 2 complete weeks (every session "Done").',
+      },
+      { term: "Exam Candidate", text: ": to start with." },
+    ],
+    starsTitle: "Stars",
+    stars: [
+      { term: "★", text: ": one main lift at its goal and rank C or higher." },
+      {
+        term: "★★",
+        text: ": ★, Ten ≥ 80, 8 complete weeks and 3 unlocked challenges.",
+      },
+      {
+        term: "★★★",
+        text: ": ★★, every main lift at its goal and rank S.",
+      },
+    ],
+    challengesText:
+      "The 12 Association challenges unlock by themselves when you complete them, and " +
+      "stay unlocked. The list is at the bottom of the stats.",
   },
 };
 

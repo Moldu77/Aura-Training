@@ -29,6 +29,23 @@
   --font-title:
     Impact, Haettenschweiler, "Arial Narrow Bold", "Franklin Gothic Bold",
     "Arial Black", sans-serif;
+  /* Badge de rang et titre de Hunter (version claire) */
+  --hunter-card-bg: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.1) 0%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  --hunter-card-border: rgba(184, 134, 11, 0.45);
+  --hunter-medallion-bg: #ffffff;
+  --hunter-gold-grad: linear-gradient(
+    180deg,
+    #b8860b 0%,
+    #996515 55%,
+    #6e470b 100%
+  );
+  --hunter-star-color: #b8860b;
+  --hunter-star-glow: none;
+  --hunter-sub-color: #4b5563;
   color-scheme: light;
 }
 
@@ -54,6 +71,28 @@
     transparent 1.4px
   );
   color-scheme: dark; /* listes déroulantes et cases à cocher en version sombre */
+}
+
+/* Badge de rang et titre de Hunter, version sombre : dans le thème sombre,
+   et toujours sur la licence (elle reste noire et dorée dans les deux thèmes) */
+:root[data-theme="dark"],
+.card-presentation {
+  --hunter-card-bg: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.14) 0%,
+    rgba(24, 24, 27, 0.85) 100%
+  );
+  --hunter-card-border: rgba(255, 215, 0, 0.4);
+  --hunter-medallion-bg: #18181b;
+  --hunter-gold-grad: linear-gradient(
+    180deg,
+    #fff3b0 0%,
+    #f8b500 50%,
+    #c68b00 100%
+  );
+  --hunter-star-color: #ffd700;
+  --hunter-star-glow: 0 0 8px rgba(255, 215, 0, 0.6);
+  --hunter-sub-color: #a1a1aa;
 }
 
 /* ===== Base ===== */
@@ -234,32 +273,105 @@ body.modal-open {
   padding: 6px;
 }
 
-/* Rang du Hunter sous la photo (E à S), couleur reprise des jauges (.rank-X) */
-.card-rank {
+/* ===== Badge de rang (emblème E à S) et titre de Hunter ===== */
+.hunter-license-badge {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 14px;
   margin: 10px 0 0;
-  padding: 6px 12px;
-  border: 1px solid var(--gauge-color);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--hunter-card-bg);
+  border: 1.5px solid var(--hunter-card-border);
+  transition: all 0.25s ease;
 }
 
-.card-rank-label,
-.card-rank-aura {
+/* Lueurs des hauts rangs */
+.hunter-license-badge.rank-b {
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+}
+
+.hunter-license-badge.rank-a {
+  box-shadow: 0 0 15px rgba(248, 181, 0, 0.25);
+}
+
+.hunter-license-badge.rank-s {
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow:
+    0 0 18px rgba(147, 51, 234, 0.35),
+    inset 0 0 12px rgba(255, 215, 0, 0.15);
+}
+
+.hunter-rank-emblem {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.hunter-rank-emblem svg,
+.hunter-rank-emblem-small svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Petit emblème (32px) dans l'en-tête des stats */
+.hunter-rank-emblem-small {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.hunter-license-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hunter-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Titre en dégradé or métallique (le dégradé est découpé dans les lettres) */
+.hunter-gold-title {
+  font-size: 1.05rem;
+  font-weight: 850;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere; /* un mot très long passe à la ligne au lieu de déborder */
+  background: var(--hunter-gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hunter-gold-stars {
+  font-family: system-ui, sans-serif; /* étoile pleine et bien dessinée */
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--hunter-star-color);
+  text-shadow: var(--hunter-star-glow);
+}
+
+.hunter-specialty-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--hunter-sub-color);
+}
+
+.hunter-aura-level {
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.card-rank-letter {
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--gauge-color);
+  color: var(--hunter-sub-color);
 }
 
 /* Point d'interrogation affiché tant qu'il n'y a pas de photo */
@@ -1573,6 +1685,63 @@ button:focus-visible,
 }
 
 /* Bouton tout en bas des stats, qui ouvre la modale d'explication du Nen */
+/* « Ten, Zetsu et Ren : lissés sur 4 semaines » sous le titre des principes */
+.gauge-note {
+  margin: -4px 0 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ===== Défis de l'Association ===== */
+.challenge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenge {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  color: var(--text-muted);
+  border: 1px dashed var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.challenge-icon {
+  flex-shrink: 0;
+  width: 1.4em;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.challenge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.challenge-desc {
+  font-size: 0.8rem;
+}
+
+/* Défi débloqué : cadre doré plein, nom bien lisible */
+.challenge.is-unlocked {
+  color: var(--text);
+  background: rgba(201, 167, 74, 0.1);
+  border: 2px solid var(--gold);
+}
+
+.challenge.is-unlocked .challenge-icon {
+  font-weight: 800;
+  color: var(--gold);
+  opacity: 1;
+}
+
 .gauge-help {
   display: flex;
   justify-content: center;
@@ -1646,18 +1815,28 @@ button:focus-visible,
     margin: 0;
   }
 
-  /* Rang empilé : « Rang de Hunter », la lettre en grand, puis le niveau d'aura */
-  .card-rank {
+  /* À côté de la photo, le badge est empilé : emblème, puis titre, étoiles, spécialité */
+  .card-side .hunter-license-badge {
     flex: 1;
     flex-direction: column;
-    gap: 6px;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
     margin: 0;
-    padding: 8px;
+    padding: 10px 8px;
     text-align: center;
   }
 
-  .card-rank-letter {
-    font-size: 2.8rem;
+  .card-side .hunter-license-details {
+    align-items: center;
+  }
+
+  .card-side .hunter-title-line {
+    justify-content: center;
+  }
+
+  .card-side .hunter-gold-title {
+    font-size: 0.95rem;
   }
 
   .card-photo .card-badge {

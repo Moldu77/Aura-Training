@@ -80,6 +80,23 @@ export const NEN_TYPES = [
   { id: "emission" },
 ];
 
+// Les 12 défis de l'Association des Hunters, détectés automatiquement
+// (règles dans utils/nenCalculator.js, noms et descriptions : clés challenges.<id> dans src/i18n)
+export const CHALLENGES = [
+  "week_perfect",
+  "streak_4w",
+  "zetsu_master",
+  "precision_100",
+  "limit_breaker",
+  "progressive_overload",
+  "greed_island",
+  "vow_condition",
+  "new_pr",
+  "nen_versatility",
+  "hatsu_awakening",
+  "chimera_force",
+];
+
 // Mots-clés pour reconnaître les mouvements principaux dans les noms d'exercices
 export const MOVEMENT_KEYWORDS = {
   muscleUp: ["muscle-up", "muscle up", "muscleup"],
@@ -149,6 +166,7 @@ export const STORAGE_KEYS = {
   planning: "dashboard-training-planning",
   sync: "dashboard-training-sync",
   day: "dashboard-training-day", // jour choisi : 0 (lundi) à 6 (dimanche)
+  hunter: "dashboard-training-hunter", // progression : { unlockedChallenges: [...] }
   theme: "dashboard-training-theme", // "light" ou "dark"
   language: "dashboard-training-language", // "en" ou "fr"
 };

@@ -16,13 +16,23 @@ import {
   detectLanguage,
   DICTIONARIES,
 } from "./utils/i18n.js";
-import { computeNenStats } from "./utils/nen.js";
 import {
+  calculateNenStats,
+  checkUnlockedChallenges,
+} from "./utils/nenCalculator.js";
+import {
+  createDefaultHunterProgress,
   createDefaultPlanning,
   createDefaultProfile,
+  repairHunterProgress,
   repairPlanning,
   repairProfile,
 } from "./utils/planning.js";
+
+// Même liste ? (évite d'enregistrer une copie identique, et donc de boucler)
+function sameList(a, b) {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
+}
 
 export default function App() {
   // Les deux données principales, enregistrées automatiquement dans le localStorage
@@ -35,6 +45,12 @@ export default function App() {
     STORAGE_KEYS.planning,
     createDefaultPlanning,
     repairPlanning,
+  );
+  // Défis de l'Association débloqués (une fois débloqué, un défi le reste)
+  const [hunterProgress, setHunterProgress] = useLocalStorage(
+    STORAGE_KEYS.hunter,
+    createDefaultHunterProgress,
+    repairHunterProgress,
   );
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   // Sur téléphone, les stats ne sont pas dans la page : elles s'ouvrent dans une modale
@@ -71,14 +87,54 @@ export default function App() {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Les stats Nen ne sont recalculées que si le profil ou la semaine affichée change
-  const week = planning.weeks[planning.currentWeek];
-  const stats = useMemo(() => computeNenStats(week, profile), [week, profile]);
+  // Stats Nen de la semaine affichée, lissées sur les semaines d'avant.
+  // Recalculées seulement si le planning, le profil ou les défis changent.
+  const unlockedChallenges = hunterProgress.unlockedChallenges;
+  const stats = useMemo(
+    () =>
+      calculateNenStats(
+        planning.weeks,
+        profile,
+        unlockedChallenges,
+        planning.currentWeek,
+      ),
+    [planning, profile, unlockedChallenges],
+  );
+
+  // Défis : vérifiés à chaque changement du planning (case « Fait », séries…) ou du profil
+  useEffect(() => {
+    setHunterProgress((current) => {
+      const unlocked = checkUnlockedChallenges(
+        planning.weeks,
+        profile,
+        current.unlockedChallenges,
+      );
+      return sameList(unlocked, current.unlockedChallenges)
+        ? current
+        : { ...current, unlockedChallenges: unlocked };
+    });
+  }, [planning.weeks, profile, setHunterProgress]);
+
+  // Profil enregistré : on compare avec l'ancien pour détecter un nouveau PR
+  function saveProfile(newProfile) {
+    setHunterProgress((current) => ({
+      ...current,
+      unlockedChallenges: checkUnlockedChallenges(
+        planning.weeks,
+        newProfile,
+        current.unlockedChallenges,
+        profile,
+      ),
+    }));
+    setProfile(newProfile);
+    setProfileModalOpen(false);
+  }
 
   function resetAllData() {
     if (window.confirm(t("app.confirmReset"))) {
       setProfile(createDefaultProfile());
       setPlanning(createDefaultPlanning());
+      setHunterProgress(createDefaultHunterProgress());
     }
   }
 
@@ -149,10 +205,7 @@ export default function App() {
           open={profileModalOpen}
           profile={profile}
           onClose={() => setProfileModalOpen(false)}
-          onSave={(newProfile) => {
-            setProfile(newProfile);
-            setProfileModalOpen(false);
-          }}
+          onSave={saveProfile}
         />
       </main>
 

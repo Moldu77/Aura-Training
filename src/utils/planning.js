@@ -17,8 +17,21 @@ export function createDefaultProfile() {
     records: { muscleUp: 15, pullUp: 40, dip: 70, squat: 150 },
     goals: {}, // vide = on utilise les objectifs par défaut de DISCIPLINES
     sessionsGoal: 5, // objectif de séances par semaine (Ten)
-    distanceGoal: 30, // objectif de course par semaine en km (Émission)
+    distanceGoal: 30, // objectif de course par semaine en km (Émission), 0 = pas de course
+    repsGoal: 150, // objectif de reps par semaine (Émission quand distanceGoal = 0)
   };
+}
+
+// Progression du Hunter : défis débloqués (gardés pour toujours)
+export function createDefaultHunterProgress() {
+  return { unlockedChallenges: [] };
+}
+
+export function repairHunterProgress(progress) {
+  const list = Array.isArray(progress?.unlockedChallenges)
+    ? progress.unlockedChallenges.filter((id) => typeof id === "string")
+    : [];
+  return { ...progress, unlockedChallenges: list };
 }
 
 export function createEmptyWeek() {

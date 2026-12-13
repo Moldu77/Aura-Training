@@ -4,6 +4,7 @@ import Modal from "./Modal.jsx";
 import HunterEmblem from "./HunterEmblem.jsx";
 import { summarizeSession } from "../utils/story.js";
 import { formatDuration } from "../utils/run.js";
+import { getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
@@ -106,6 +107,67 @@ export default function StoryShareModal({
       <span>{item.label}</span>
     </div>
   ));
+  const rpeText =
+    session.avgRpe === null
+      ? "—"
+      : t("story.rpe", { n: session.avgRpe.toLocaleString(language) });
+
+  // Séance hybride : deux blocs côte à côte, musculation + course
+  const hybridBlock = session.isHybrid && (
+    <div className="stk-hybrid">
+      <div className="stk-hybrid-col">
+        <span className="stk-hybrid-label">
+          🏋️ {getDiscipline(profile).label}
+        </span>
+        <strong>{kg} kg</strong>
+        <span className="stk-hybrid-detail">
+          {t("story.setsCount", { n: session.sets })}
+        </span>
+      </div>
+      <span className="stk-hybrid-plus">+</span>
+      <div className="stk-hybrid-col is-run">
+        <span className="stk-hybrid-label">🏃 {t("story.run")}</span>
+        <strong>{km} km</strong>
+        <span className="stk-hybrid-detail">
+          {session.pace
+            ? formatDuration(session.pace) +
+              " /km" +
+              (session.runTime ? " · " + formatDuration(session.runTime) : "")
+            : "—"}
+        </span>
+      </div>
+    </div>
+  );
+
+  // Une ligne d'exercice du sticker « Licence »
+  function exerciseRow(exercise, index) {
+    if (exercise.kind === "run") {
+      // Course : 🏃 nom … 5 km · 5:30 /km
+      return (
+        <li key={"run-" + index} className="stk-lic-exrow is-run">
+          <span className="stk-lic-exname">🏃 {exercise.name || "—"}</span>
+          <span className="stk-lic-perf">
+            {exercise.distance.toLocaleString(language)} km
+            {exercise.pace && " · " + formatDuration(exercise.pace) + " /km"}
+          </span>
+        </li>
+      );
+    }
+    return (
+      <li key={"lift-" + index} className="stk-lic-exrow">
+        <span className="stk-lic-exname">
+          {exercise.sets}× {exercise.name || "—"}
+        </span>
+        <span className="stk-lic-perf">
+          {exercise.load > 0
+            ? exercise.load.toLocaleString(language) + " kg"
+            : t("story.bodyweight")}
+          {exercise.reps > 0 && " × " + exercise.reps}
+          {exercise.hasPr && <em className="stk-pr-mini">{t("story.pr")}</em>}
+        </span>
+      </li>
+    );
+  }
   const fileName =
     "nen-training-" +
     template +
@@ -240,13 +302,23 @@ export default function StoryShareModal({
                     <span className="stk-pr-pill">{t("story.pr")}</span>
                   )}
                 </div>
-                <div className="stk-stats">
-                  {highlightBlocks}
-                  <div>
-                    <strong>{stats.aura}%</strong>
-                    <span>{t("story.aura")}</span>
+                {session.isHybrid ? (
+                  <>
+                    <span className="stk-hybrid-tag">{t("story.hybrid")}</span>
+                    {hybridBlock}
+                    <p className="stk-hybrid-foot">
+                      {t("story.aura")} {stats.aura}% · {rpeText}
+                    </p>
+                  </>
+                ) : (
+                  <div className="stk-stats">
+                    {highlightBlocks}
+                    <div>
+                      <strong>{stats.aura}%</strong>
+                      <span>{t("story.aura")}</span>
+                    </div>
                   </div>
-                </div>
+                )}
                 <Watermark text={t("story.watermark")} />
               </div>
             )}
@@ -269,54 +341,46 @@ export default function StoryShareModal({
                     <span className="stk-pr-pill">{t("story.pr")}</span>
                   )}
                 </div>
-                <div className="stk-lic-session">{sessionTitle}</div>
-                <div className="stk-stats">
-                  {highlightBlocks}
-                  <div>
-                    <strong>
-                      {session.avgRpe === null
-                        ? "—"
-                        : t("story.rpe", {
-                            n: session.avgRpe.toLocaleString(language),
-                          })}
-                    </strong>
-                    <span>{t("story.intensity")}</span>
-                  </div>
+                <div className="stk-lic-session">
+                  {sessionTitle}
+                  {session.isHybrid && (
+                    <span className="stk-hybrid-tag is-inline">
+                      {t("story.hybrid")}
+                    </span>
+                  )}
                 </div>
-                <ul className="stk-lic-exlist">
-                  {session.exercises.map((exercise, index) => (
-                    <li key={index} className="stk-lic-exrow">
-                      {exercise.kind === "run" ? (
-                        // Course : 🏃 nom … 5 km · 5:30 /km
-                        <>
-                          <span className="stk-lic-exname">
-                            🏃 {exercise.name || "—"}
-                          </span>
-                          <span className="stk-lic-perf">
-                            {exercise.distance.toLocaleString(language)} km
-                            {exercise.pace &&
-                              " · " + formatDuration(exercise.pace) + " /km"}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <span className="stk-lic-exname">
-                            {exercise.sets}× {exercise.name || "—"}
-                          </span>
-                          <span className="stk-lic-perf">
-                            {exercise.load > 0
-                              ? exercise.load.toLocaleString(language) + " kg"
-                              : t("story.bodyweight")}
-                            {exercise.reps > 0 && " × " + exercise.reps}
-                            {exercise.hasPr && (
-                              <em className="stk-pr-mini">{t("story.pr")}</em>
-                            )}
-                          </span>
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                {session.isHybrid ? (
+                  hybridBlock
+                ) : (
+                  <div className="stk-stats">
+                    {highlightBlocks}
+                    <div>
+                      <strong>{rpeText}</strong>
+                      <span>{t("story.intensity")}</span>
+                    </div>
+                  </div>
+                )}
+                {session.isHybrid ? (
+                  // Hybride : la musculation, puis la course, chacune avec son titre
+                  <>
+                    <p className="stk-lic-section">
+                      🏋️ {getDiscipline(profile).label}
+                    </p>
+                    <ul className="stk-lic-exlist">
+                      {session.lifts.map(exerciseRow)}
+                    </ul>
+                    <p className="stk-lic-section is-run">
+                      🏃 {t("story.run")}
+                    </p>
+                    <ul className="stk-lic-exlist">
+                      {session.runs.map(exerciseRow)}
+                    </ul>
+                  </>
+                ) : (
+                  <ul className="stk-lic-exlist">
+                    {session.exercises.map(exerciseRow)}
+                  </ul>
+                )}
                 {session.moreExercises > 0 && (
                   <p className="stk-more">
                     {t("story.more", { n: session.moreExercises })}
@@ -344,11 +408,15 @@ export default function StoryShareModal({
                     </span>
                   ))}
                 </div>
-                <span className="stk-aura-summary">
-                  {session.sets > 0
-                    ? t("story.summary", { result, n: session.sets })
-                    : result}
-                </span>
+                {session.isHybrid ? (
+                  hybridBlock
+                ) : (
+                  <span className="stk-aura-summary">
+                    {session.sets > 0
+                      ? t("story.summary", { result, n: session.sets })
+                      : result}
+                  </span>
+                )}
                 <Watermark text={t("story.watermarkShort")} />
               </div>
             )}

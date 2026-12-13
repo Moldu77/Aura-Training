@@ -643,6 +643,9 @@ const en = {
     summary: "{result} · {n} sets",
     distance: "Distance",
     pace: "Pace /km",
+    hybrid: "Hybrid session",
+    run: "Run",
+    setsCount: { one: "{n} set", other: "{n} sets" },
     watermark: "Nen Training · Hunter Licence",
     watermarkShort: "Nen Training",
     platforms: {

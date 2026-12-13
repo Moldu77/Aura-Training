@@ -7,6 +7,7 @@ import { getDiscipline, toNumber } from "./format.js";
 import { isRun } from "./run.js";
 
 const MAX_EXERCISES = 5; // exercices listés sur le sticker « Licence »
+const MAX_RUNS = 2; // séance hybride : courses toujours visibles (au plus 2)
 
 // PR battu : mouvement principal de la discipline, charge réelle >= record du profil
 function beatsRecord(set, profile) {
@@ -21,11 +22,15 @@ function beatsRecord(set, profile) {
 }
 
 // Résumé d'une journée :
-// { volume, sets, distance, pace, avgRpe, hasPr, exercises: [...] }
+// { volume, sets, distance, pace, runTime, avgRpe, hasPr, isHybrid,
+//   lifts, runs, exercises, moreExercises }
 // - sets = séries de musculation cochées ; distance = km de course faits
 // - pace = allure moyenne des courses (secondes par km), null si aucune
-// - exercises : { name, sets, load, reps, hasPr } ou, pour une course,
-//   { kind: "run", name, distance, pace }
+// - runTime = temps de course estimé (secondes), null si aucune allure
+// - isHybrid = musculation ET course dans la même séance
+// - lifts : [{ name, sets, load, reps, hasPr }] ; runs : [{ kind: "run", name, distance, pace }]
+//   (listes raccourcies pour le sticker « Licence » : les courses y restent toujours)
+// - exercises = lifts puis runs ; moreExercises = exercices qui n'y tiennent pas
 // avgRpe = null si aucun RPE n'est écrit
 export function summarizeSession(day, profile) {
   let volume = 0;
@@ -34,7 +39,8 @@ export function summarizeSession(day, profile) {
   let runSeconds = 0; // temps de course (distance × allure), pour l'allure moyenne
   let pacedDistance = 0; // km de course dont l'allure est connue
   const rpes = [];
-  const exercises = [];
+  const lifts = [];
+  const runs = [];
 
   day.exercises.forEach((exercise) => {
     const done = getDaySets({ ...day, exercises: [exercise] });
@@ -49,7 +55,7 @@ export function summarizeSession(day, profile) {
         pacedDistance += run.distance;
       }
       if (run.actualRpe !== null) rpes.push(run.actualRpe);
-      exercises.push({
+      runs.push({
         kind: "run",
         name: String(exercise.name ?? "").trim(),
         distance: run.distance,
@@ -64,7 +70,7 @@ export function summarizeSession(day, profile) {
     });
     // Toutes les séries d'un exercice ont les mêmes valeurs : la première suffit
     const best = done[0];
-    exercises.push({
+    lifts.push({
       name: String(exercise.name ?? "").trim(),
       sets: done.length,
       load: best.actualLoad,
@@ -78,14 +84,27 @@ export function summarizeSession(day, profile) {
       10
     : null;
 
+  // Place sur le sticker : les courses d'abord réservées, la musculation remplit le reste
+  const shownRuns = runs.slice(0, MAX_RUNS);
+  const shownLifts = lifts.slice(0, MAX_EXERCISES - shownRuns.length);
+  const moreRuns = runs.slice(MAX_RUNS);
+  // Plus de 2 courses mais peu d'exercices : les courses en trop prennent la place libre
+  const freeSlots = MAX_EXERCISES - shownRuns.length - shownLifts.length;
+  shownRuns.push(...moreRuns.slice(0, freeSlots));
+  const shown = shownLifts.length + shownRuns.length;
+
   return {
     volume: Math.round(volume),
     sets,
     distance: Math.round(distance * 100) / 100,
     pace: pacedDistance > 0 ? runSeconds / pacedDistance : null,
+    runTime: runSeconds > 0 ? runSeconds : null,
     avgRpe,
-    hasPr: exercises.some((exercise) => exercise.hasPr),
-    exercises: exercises.slice(0, MAX_EXERCISES),
-    moreExercises: Math.max(0, exercises.length - MAX_EXERCISES),
+    hasPr: lifts.some((exercise) => exercise.hasPr),
+    isHybrid: sets > 0 && distance > 0,
+    lifts: shownLifts,
+    runs: shownRuns,
+    exercises: [...shownLifts, ...shownRuns],
+    moreExercises: lifts.length + runs.length - shown,
   };
 }

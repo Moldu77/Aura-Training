@@ -75,7 +75,7 @@ const fr = {
           "Tes séances calculent tes stats Nen (Ten, Zetsu, Ren, Hatsu) et ton type d'aura, visibles dans « Stats ».",
           "Ton niveau d'aura donne ton rang, de E à S, affiché sur ta licence.",
           "Ta progression débloque des titres : un titre gagné reste à toi, même si tes stats baissent.",
-          "Ouvre « Titres et défis » sur ta licence pour choisir ton titre et suivre les 12 défis de l'Association.",
+          "Ouvre « Titres, emblèmes et défis » sur ta licence pour choisir ton titre et ton emblème, et suivre les 12 défis de l'Association.",
         ],
       },
     },
@@ -162,7 +162,7 @@ const fr = {
     auraLevel: "Niveau d'aura {n}",
     records: "Records personnels",
     edit: "Modifier le profil",
-    titles: "Titres et défis",
+    titles: "Titres, emblèmes et défis",
   },
 
   profileModal: {
@@ -379,7 +379,7 @@ const fr = {
       specialty: "Créateur & Fondateur",
       rank: "Statut : Président de l'Association Hunter",
     },
-    // Condition pour débloquer chaque titre (modale « Titres et défis »)
+    // Condition pour débloquer chaque titre (modale « Titres, emblèmes et défis »)
     conditions: {
       candidate: "Au départ.",
       provisional:
@@ -391,13 +391,33 @@ const fr = {
   },
 
   titlesModal: {
-    title: "Titres et défis",
+    title: "Titres, emblèmes et défis",
     titlesLegend: "Ton titre de Hunter",
     titlesHint:
       "Choisis le titre affiché sur ta licence. Un titre atteint une fois reste débloqué, même si tes stats baissent.",
     auto: "Automatique",
     autoDesc: "Ton meilleur titre du moment : {title}.",
     current: "actuel",
+    emblemsLegend: "Ton emblème",
+    emblemsHint:
+      "Choisis l'emblème affiché sur ta licence. Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours.",
+    autoEmblemDesc: "Celui de ton rang actuel : {rank}.",
+    adminEmblem:
+      "Affiché sur ta licence tant que le statut de Président est activé.",
+  },
+  // Emblèmes de rang (modale « Titres, emblèmes et défis »)
+  emblems: {
+    names: {
+      E: "Acier brut",
+      D: "Bronze",
+      C: "Argent",
+      B: "Platine azur",
+      A: "Or et rubis",
+      S: "Or royal",
+      admin: "Cœur du Président",
+    },
+    start: "Au départ.",
+    condition: "Atteindre le rang {rank}.",
   },
 
   challengesPanel: {
@@ -526,7 +546,7 @@ const fr = {
     titlesText:
       "Affiché sur ta licence : titre, étoiles et spécialité de ta discipline (Hunter de " +
       "Bêtes en powerlifting, Blacklist Hunter en streetlifting, Hunter Sculpteur en " +
-      "bodybuilding). Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres et défis » :",
+      "bodybuilding). Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
     titles: [
       { term: "Floor Master", text: " : rang A ou S et Hatsu ≥ 90." },
       {
@@ -557,7 +577,7 @@ const fr = {
     ],
     challengesText:
       "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
-      "restent débloqués. Retrouve-les dans « Titres et défis », sur ta licence.",
+      "restent débloqués. Retrouve-les dans « Titres, emblèmes et défis », sur ta licence.",
   },
 };
 

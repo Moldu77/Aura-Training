@@ -16,7 +16,6 @@ export default defineConfig({
         "favicon.ico",
         "apple-touch-icon-180x180.png",
         "icon.png",
-        "icons/*.svg",
         "template-program.csv",
       ],
       manifest: {

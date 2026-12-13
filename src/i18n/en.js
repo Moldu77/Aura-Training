@@ -77,7 +77,7 @@ const en = {
           "Your sessions compute your Nen stats (Ten, Zetsu, Ren, Hatsu) and your aura type, shown in “Stats”.",
           "Your aura level gives your rank, from E to S, shown on your license.",
           "Your progress unlocks titles: a title you earned stays yours, even if your stats drop.",
-          "Open “Titles & challenges” on your license to pick your title and follow the 12 Association challenges.",
+          "Open “Titles, emblems & challenges” on your license to pick your title and emblem, and follow the 12 Association challenges.",
         ],
       },
     },
@@ -166,7 +166,7 @@ const en = {
     auraLevel: "Aura level {n}",
     records: "Personal records",
     edit: "Edit profile",
-    titles: "Titles & challenges",
+    titles: "Titles, emblems & challenges",
   },
 
   profileModal: {
@@ -379,7 +379,7 @@ const en = {
       specialty: "Creator & Founder",
       rank: "Status: Chairman of the Hunter Association",
     },
-    // Condition to unlock each title ("Titles & challenges" modal)
+    // Condition to unlock each title ("Titles, emblems & challenges" modal)
     conditions: {
       candidate: "To start with.",
       provisional: 'At least 2 complete weeks (every session "Done").',
@@ -390,13 +390,32 @@ const en = {
   },
 
   titlesModal: {
-    title: "Titles & challenges",
+    title: "Titles, emblems & challenges",
     titlesLegend: "Your Hunter title",
     titlesHint:
       "Choose the title shown on your license. A title reached once stays unlocked, even if your stats drop.",
     auto: "Automatic",
     autoDesc: "Your best title right now: {title}.",
     current: "current",
+    emblemsLegend: "Your emblem",
+    emblemsHint:
+      "Choose the emblem shown on your license. Each rank you reach unlocks its emblem (and the ones below), forever.",
+    autoEmblemDesc: "The one of your current rank: {rank}.",
+    adminEmblem: "Shown on your license while the Chairman status is on.",
+  },
+  // Rank emblems ("Titles, emblems & challenges" modal)
+  emblems: {
+    names: {
+      E: "Raw steel",
+      D: "Bronze",
+      C: "Silver",
+      B: "Azure platinum",
+      A: "Gold & ruby",
+      S: "Royal gold",
+      admin: "Chairman's heart",
+    },
+    start: "From the start.",
+    condition: "Reach rank {rank}.",
   },
 
   challengesPanel: {
@@ -525,7 +544,7 @@ const en = {
     titlesText:
       "Shown on your license: title, stars and the specialty of your discipline (Beast " +
       "Hunter in powerlifting, Blacklist Hunter in streetlifting, Sculptor Hunter in " +
-      'bodybuilding). By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles & challenges":',
+      'bodybuilding). By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles, emblems & challenges":',
     titles: [
       { term: "Floor Master", text: ": rank A or S and Hatsu ≥ 90." },
       {
@@ -553,7 +572,7 @@ const en = {
     ],
     challengesText:
       "The 12 Association challenges unlock by themselves when you complete them, and " +
-      'stay unlocked. Find them in "Titles & challenges", on your license.',
+      'stay unlocked. Find them in "Titles, emblems & challenges", on your license.',
   },
 };
 

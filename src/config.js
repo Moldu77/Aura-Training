@@ -11,14 +11,13 @@ export const LANGUAGES = [
   { id: "fr", short: "FR", name: "Français" },
 ];
 
-// Chaque discipline a un libellé, un badge et ses mouvements principaux.
+// Chaque discipline a un libellé et ses mouvements principaux (son emblème : SpecialtyEmblem.jsx).
 // Le nom des mouvements est traduit (clé movements.<id> dans src/i18n).
 // "weighted: true" = mouvement au poids du corps : le PR est la charge AJOUTÉE (+10 kg).
 // "goal" = objectif par défaut (palier maximum de la jauge), modifiable dans le profil.
 export const DISCIPLINES = {
   streetlifting: {
     label: "Streetlifting",
-    badge: BASE + "icons/streetlifting.svg",
     movements: [
       { id: "muscleUp", weighted: true, goal: 40 },
       { id: "pullUp", weighted: true, goal: 100 },
@@ -28,7 +27,6 @@ export const DISCIPLINES = {
   },
   powerlifting: {
     label: "Powerlifting",
-    badge: BASE + "icons/powerlifting.svg",
     movements: [
       { id: "squat", weighted: false, goal: 250 },
       { id: "bench", weighted: false, goal: 180 },
@@ -37,7 +35,6 @@ export const DISCIPLINES = {
   },
   bodybuilding: {
     label: "Bodybuilding",
-    badge: BASE + "icons/bodybuilding.svg",
     movements: [
       { id: "bench", weighted: false, goal: 140 },
       { id: "squat", weighted: false, goal: 180 },
@@ -89,6 +86,10 @@ export const HUNTER_TITLES = [
   "nenMaster",
   "floorMaster",
 ];
+
+// Les emblèmes de rang, du plus bas au plus haut (dessins : components/HunterEmblem.jsx).
+// Atteindre un rang débloque son emblème et ceux d'en dessous, pour toujours.
+export const HUNTER_EMBLEMS = ["E", "D", "C", "B", "A", "S"];
 
 // Les 12 défis de l'Association des Hunters, détectés automatiquement
 // (règles dans utils/nenCalculator.js, noms et descriptions : clés challenges.<id> dans src/i18n)
@@ -174,7 +175,8 @@ export const DAY_ALIASES = [
 // Empreinte SHA-256 du code secret « Président de l'Association » (jamais le code lui-même).
 // Pour choisir ou changer le code : npm run admin-code (la commande remplit cette ligne).
 // Vide = aucun code défini, le statut ne peut pas être activé.
-export const ADMIN_CODE_HASH = "b9b9027f73184abbf22c278595afd17d65c4d167daea1722d7c585e1b3551285";
+export const ADMIN_CODE_HASH =
+  "b9b9027f73184abbf22c278595afd17d65c4d167daea1722d7c585e1b3551285";
 
 export const STORAGE_KEYS = {
   profile: "dashboard-training-profile",

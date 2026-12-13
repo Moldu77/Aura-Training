@@ -1,10 +1,13 @@
 import Modal from "./Modal.jsx";
-import { CHALLENGES, HUNTER_TITLES } from "../config.js";
+import HunterEmblem from "./HunterEmblem.jsx";
+import { CHALLENGES, HUNTER_EMBLEMS, HUNTER_TITLES } from "../config.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Modale « Titres et défis » (ouverte depuis la licence) :
 // - les titres de Hunter : débloqués ou non, avec leur condition. L'utilisateur choisit
 //   celui affiché sur sa licence, ou « Automatique » (son meilleur titre du moment).
+// - les emblèmes de rang (E à S) : même principe (« Automatique » = rang actuel).
+//   Celui du Président n'apparaît que si le statut secret est activé.
 // - les 12 défis de l'Association : débloqués (✓) ou verrouillés (🔒)
 export default function HunterTitlesModal({
   open,
@@ -13,10 +16,16 @@ export default function HunterTitlesModal({
   unlockedTitles,
   selectedTitle,
   onSelectTitle,
+  currentRank,
+  unlockedEmblems,
+  selectedEmblem,
+  onSelectEmblem,
+  isAdmin,
   unlockedChallenges,
 }) {
   const { t } = useTranslation();
   const choice = selectedTitle ?? "auto";
+  const emblemChoice = selectedEmblem ?? "auto";
 
   return (
     <Modal
@@ -88,6 +97,78 @@ export default function HunterTitlesModal({
               </label>
             );
           })}
+        </fieldset>
+
+        {/* ----- Emblèmes ----- */}
+        <fieldset className="emblem-choice">
+          <legend>{t("titlesModal.emblemsLegend")}</legend>
+          <p className="title-choice-hint">{t("titlesModal.emblemsHint")}</p>
+
+          {/* Président actif : son emblème remplace les autres sur la licence */}
+          {isAdmin && (
+            <div className="emblem-admin-note">
+              <HunterEmblem id="admin" className="emblem-preview" />
+              <span className="title-option-text">
+                <strong>{t("emblems.names.admin")}</strong>
+                <span className="title-option-desc">
+                  {t("titlesModal.adminEmblem")}
+                </span>
+              </span>
+            </div>
+          )}
+
+          <div className="emblem-grid">
+            <label className="emblem-option">
+              <input
+                type="radio"
+                name="hunter-emblem"
+                value="auto"
+                checked={emblemChoice === "auto"}
+                onChange={() => onSelectEmblem(null)}
+              />
+              <HunterEmblem id={currentRank} className="emblem-preview" />
+              <strong>{t("titlesModal.auto")}</strong>
+              <span className="title-option-desc">
+                {t("titlesModal.autoEmblemDesc", { rank: currentRank })}
+              </span>
+            </label>
+
+            {/* Du plus haut au plus bas : le plus prestigieux en premier */}
+            {[...HUNTER_EMBLEMS].reverse().map((id) => {
+              const unlocked = unlockedEmblems.includes(id);
+              return (
+                <label
+                  key={id}
+                  className={"emblem-option" + (unlocked ? "" : " is-locked")}
+                >
+                  <input
+                    type="radio"
+                    name="hunter-emblem"
+                    value={id}
+                    checked={emblemChoice === id}
+                    disabled={!unlocked}
+                    onChange={() => onSelectEmblem(id)}
+                  />
+                  <HunterEmblem id={id} className="emblem-preview" />
+                  <strong>
+                    {!unlocked && <span aria-hidden="true">🔒 </span>}
+                    {t("emblems.names." + id)}
+                    {!unlocked && (
+                      <span className="visually-hidden">
+                        {" "}
+                        ({t("challengesPanel.locked")})
+                      </span>
+                    )}
+                  </strong>
+                  <span className="title-option-desc">
+                    {id === "E"
+                      ? t("emblems.start")
+                      : t("emblems.condition", { rank: id })}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
         </fieldset>
 
         {/* ----- Défis de l'Association ----- */}

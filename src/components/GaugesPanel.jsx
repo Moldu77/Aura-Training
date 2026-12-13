@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Gauge from "./Gauge.jsx";
-import { HunterEmblem } from "./HunterRankAndTitle.jsx";
+import HunterEmblem from "./HunterEmblem.jsx";
 import NenHexagon from "./NenHexagon.jsx";
 import NenHelpModal from "./NenHelpModal.jsx";
 import { NEN_TYPES } from "../config.js";
@@ -36,10 +36,7 @@ export default function GaugesPanel({ stats, inModal = false }) {
           {t("nenTypes." + userType.id + ".divination")}
         </p>
         <p className="nen-aura">
-          <HunterEmblem
-            rank={stats.rank}
-            className="hunter-rank-emblem-small"
-          />
+          <HunterEmblem id={stats.rank} className="hunter-rank-emblem-small" />
           {t("stats.auraLevel", { n: stats.aura, rank: stats.rank })}
         </p>
 

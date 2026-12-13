@@ -1,4 +1,5 @@
 import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
+import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
 import { formatRecord, getDiscipline } from "../utils/format.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
@@ -8,6 +9,7 @@ export default function ProfileCard({
   profile,
   stats,
   titleId,
+  emblemId,
   onEdit,
   onOpenTitles,
   isAdmin,
@@ -55,16 +57,20 @@ export default function ProfileCard({
           <span className="card-photo-placeholder" aria-hidden="true">
             ?
           </span>
-          <img
+          {/* Emblème de la spécialité sportive, en bas à droite de la photo */}
+          <span
             className="card-badge"
-            src={discipline.badge}
-            alt={t("profileCard.badge", { name: discipline.label })}
-          />
+            role="img"
+            aria-label={t("profileCard.badge", { name: discipline.label })}
+          >
+            <SpecialtyEmblem discipline={title.specialty} size="100%" />
+          </span>
         </div>
 
         {/* Rang de E à S (emblème) + titre de Hunter, étoiles et spécialité */}
         <HunterRankAndTitle
           rank={rank}
+          emblem={emblemId}
           title={t("titles.main." + titleId)}
           stars={title.stars}
           specialty={t("titles.specialty." + title.specialty)}

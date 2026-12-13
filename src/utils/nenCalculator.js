@@ -15,6 +15,7 @@
 import {
   CHALLENGES,
   DISCIPLINES,
+  HUNTER_EMBLEMS,
   HUNTER_TITLES,
   NEN_TYPES,
 } from "../config.js";
@@ -346,6 +347,29 @@ export function getDisplayedTitle(currentTitle, unlockedTitles, selectedTitle) {
   return selectedTitle && unlockedTitles.includes(selectedTitle)
     ? selectedTitle
     : currentTitle;
+}
+
+/* ===== Emblèmes débloqués et emblème choisi ===== */
+
+// Emblèmes débloqués : ceux déjà débloqués + celui du rang actuel et tous ceux
+// d'en dessous. Renvoie une NOUVELLE liste, dans l'ordre de HUNTER_EMBLEMS.
+export function checkUnlockedEmblems(currentRank, unlockedEmblems = []) {
+  const reached = HUNTER_EMBLEMS.indexOf(currentRank);
+  return HUNTER_EMBLEMS.filter(
+    (id, index) => index <= reached || unlockedEmblems.includes(id),
+  );
+}
+
+// Emblème affiché sur la licence : celui choisi s'il est débloqué,
+// sinon (choix « automatique ») celui du rang actuel
+export function getDisplayedEmblem(
+  currentRank,
+  unlockedEmblems,
+  selectedEmblem,
+) {
+  return selectedEmblem && unlockedEmblems.includes(selectedEmblem)
+    ? selectedEmblem
+    : currentRank;
 }
 
 /* ===== Défis ===== */

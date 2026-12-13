@@ -22,7 +22,9 @@ import {
 import {
   calculateNenStats,
   checkUnlockedChallenges,
+  checkUnlockedEmblems,
   checkUnlockedTitles,
+  getDisplayedEmblem,
   getDisplayedTitle,
 } from "./utils/nenCalculator.js";
 import {
@@ -173,6 +175,32 @@ export default function App() {
     setHunterProgress((current) => ({ ...current, selectedTitle: titleId }));
   }
 
+  // Emblèmes : celui du rang actuel (et ceux d'en dessous) débloqués pour toujours
+  const currentRank = stats.rank;
+  useEffect(() => {
+    setHunterProgress((current) => {
+      const unlocked = checkUnlockedEmblems(
+        currentRank,
+        current.unlockedEmblems,
+      );
+      return sameList(unlocked, current.unlockedEmblems)
+        ? current
+        : { ...current, unlockedEmblems: unlocked };
+    });
+  }, [currentRank, setHunterProgress]);
+
+  // Emblème affiché sur la licence : celui choisi, sinon celui du rang actuel
+  const displayedEmblem = getDisplayedEmblem(
+    currentRank,
+    hunterProgress.unlockedEmblems,
+    hunterProgress.selectedEmblem,
+  );
+
+  // Choix de l'emblème dans « Titres et défis » (null = automatique)
+  function selectEmblem(emblemId) {
+    setHunterProgress((current) => ({ ...current, selectedEmblem: emblemId }));
+  }
+
   // Profil enregistré : on compare avec l'ancien pour détecter un nouveau PR
   function saveProfile(newProfile) {
     setHunterProgress((current) => ({
@@ -238,6 +266,7 @@ export default function App() {
           profile={profile}
           stats={stats}
           titleId={displayedTitle}
+          emblemId={displayedEmblem}
           onEdit={() => setProfileModalOpen(true)}
           onOpenTitles={() => setTitlesOpen(true)}
           isAdmin={isAdmin}
@@ -280,6 +309,11 @@ export default function App() {
           unlockedTitles={hunterProgress.unlockedTitles}
           selectedTitle={hunterProgress.selectedTitle}
           onSelectTitle={selectTitle}
+          currentRank={currentRank}
+          unlockedEmblems={hunterProgress.unlockedEmblems}
+          selectedEmblem={hunterProgress.selectedEmblem}
+          onSelectEmblem={selectEmblem}
+          isAdmin={isAdmin}
           unlockedChallenges={hunterProgress.unlockedChallenges}
         />
 

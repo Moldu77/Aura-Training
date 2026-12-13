@@ -1,6 +1,11 @@
 /* Données du profil et du planning : valeurs par défaut et calculs */
 
-import { DAYS_IN_WEEK, HUNTER_TITLES, MAX_SET_BOXES } from "../config.js";
+import {
+  DAYS_IN_WEEK,
+  HUNTER_EMBLEMS,
+  HUNTER_TITLES,
+  MAX_SET_BOXES,
+} from "../config.js";
 import { toNumber } from "./format.js";
 
 // Profil de démonstration (fictif), utilisé au tout premier chargement.
@@ -22,13 +27,15 @@ export function createDefaultProfile() {
   };
 }
 
-// Progression du Hunter : défis et titres débloqués (gardés pour toujours),
-// et titre choisi par l'utilisateur (null = automatique : le meilleur titre actuel)
+// Progression du Hunter : défis, titres et emblèmes débloqués (gardés pour toujours),
+// titre et emblème choisis par l'utilisateur (null = automatique : ceux du moment)
 export function createDefaultHunterProgress() {
   return {
     unlockedChallenges: [],
     unlockedTitles: [HUNTER_TITLES[0]],
     selectedTitle: null,
+    unlockedEmblems: [HUNTER_EMBLEMS[0]],
+    selectedEmblem: null,
   };
 }
 
@@ -37,6 +44,8 @@ export function repairHunterProgress(progress) {
     Array.isArray(list) ? list.filter((id) => typeof id === "string") : [];
   // Le premier titre (Candidat) est toujours débloqué
   const titles = strings(progress?.unlockedTitles);
+  // Pareil pour l'emblème de rang E
+  const emblems = strings(progress?.unlockedEmblems);
   return {
     ...progress,
     unlockedChallenges: strings(progress?.unlockedChallenges),
@@ -45,6 +54,12 @@ export function repairHunterProgress(progress) {
     ),
     selectedTitle: HUNTER_TITLES.includes(progress?.selectedTitle)
       ? progress.selectedTitle
+      : null,
+    unlockedEmblems: HUNTER_EMBLEMS.filter(
+      (id, index) => index === 0 || emblems.includes(id),
+    ),
+    selectedEmblem: HUNTER_EMBLEMS.includes(progress?.selectedEmblem)
+      ? progress.selectedEmblem
       : null,
   };
 }

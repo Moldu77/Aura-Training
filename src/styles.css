@@ -260,17 +260,21 @@ body.modal-open {
   object-fit: cover;
 }
 
+/* Emblème de la spécialité sportive (SVG), dans un cadre doré en bas à droite de la photo */
 .card-photo .card-badge {
   position: absolute;
   bottom: 1px;
   right: 1px;
   width: 56px;
   height: 56px;
+  padding: 5px;
   background: var(--card-bg);
   border: 2px solid var(--gold);
   border-radius: 20px;
-  object-fit: contain;
-  padding: 6px;
+}
+
+.card-photo .card-badge svg {
+  display: block;
 }
 
 /* ===== Badge de rang (emblème E à S) et titre de Hunter ===== */
@@ -333,15 +337,101 @@ body.modal-open {
   }
 }
 
-/* Halo en pointillés de l'emblème : tourne lentement autour du centre */
-.hunter-admin-halo {
-  transform-origin: 50px 50px;
-  animation: admin-halo-spin 24s linear infinite;
+/* ===== Animations des emblèmes de rang (HunterEmblem.jsx) =====
+   Seulement transform, opacity et filter : fluide sur téléphone, peu de batterie. */
+
+/* Trait d'aura qui gravite (rang B et plus) : 4 s, puis 2,6 s dès le rang A */
+.emblem-orbit {
+  transform-origin: 60px 60px;
+  animation: emblem-orbit-spin 4s linear infinite;
 }
 
-@keyframes admin-halo-spin {
+.emblem-fast .emblem-orbit {
+  animation-duration: 2.6s;
+}
+
+/* Seconde orbite en sens inverse (rang S et Président) */
+.emblem-orbit-reverse {
+  transform-origin: 60px 60px;
+  animation: emblem-orbit-spin 3.5s linear infinite reverse;
+}
+
+/* Les 4 gemmes scintillent l'une après l'autre (rang A et plus) */
+.emblem-gems-twinkle .emblem-gem {
+  animation: emblem-gem-twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.emblem-gems-twinkle .emblem-gem:nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.emblem-gems-twinkle .emblem-gem:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+.emblem-gems-twinkle .emblem-gem:nth-child(4) {
+  animation-delay: 1.35s;
+}
+
+/* Étincelles d'aura (rang S et Président) */
+.emblem-sparkles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emblem-sparkle 1.5s ease-in-out infinite alternate;
+}
+
+.emblem-sparkles circle:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.emblem-sparkles circle:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.emblem-sparkles circle:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+/* Lévitation douce de tout l'emblème (rang C et plus) */
+.emblem-floats svg {
+  animation: emblem-float 3.5s ease-in-out infinite;
+}
+
+@keyframes emblem-orbit-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes emblem-gem-twinkle {
+  from {
+    opacity: 0.7;
+    filter: brightness(0.9);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.45);
+  }
+}
+
+@keyframes emblem-sparkle {
+  from {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes emblem-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
   }
 }
 
@@ -375,8 +465,12 @@ body.modal-open {
 /* Mouvements réduits demandés par le téléphone : pas d'animation */
 @media (prefers-reduced-motion: reduce) {
   .hunter-license-badge.rank-admin,
-  .hunter-admin-halo,
-  .hunter-gold-title.admin-shimmer {
+  .hunter-gold-title.admin-shimmer,
+  .emblem-orbit,
+  .emblem-orbit-reverse,
+  .emblem-gems-twinkle .emblem-gem,
+  .emblem-sparkles circle,
+  .emblem-floats svg {
     animation: none;
   }
 }
@@ -385,7 +479,9 @@ body.modal-open {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  /* Lueur de la couleur de l'emblème (--emblem-glow, posée par HunterEmblem) + ombre */
+  filter: drop-shadow(0 0 5px var(--emblem-glow, transparent))
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
   /* Pas de surlignage bleu ni de zoom quand on touche plusieurs fois l'emblème */
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -448,6 +544,11 @@ body.modal-open {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--hunter-sub-color);
+}
+
+.specialty-emblem {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 
 .hunter-aura-level {
@@ -576,11 +677,6 @@ body.modal-open {
 .card-photo .personal-picture[src=""],
 .card-photo .personal-picture:not([src]) {
   visibility: hidden;
-}
-
-.card-photo .card-badge[src=""] {
-  visibility: hidden;
-  color: transparent;
 }
 
 /* Infos et PR : paires étiquette / valeur */
@@ -2087,6 +2183,141 @@ button:focus-visible,
   border-radius: var(--radius);
 }
 
+/* ----- Emblèmes : grille de cartes sur 2 colonnes ----- */
+.emblem-choice {
+  margin: 24px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.emblem-choice legend {
+  padding: 0;
+  font-weight: 800;
+}
+
+.emblem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Une carte : fond sombre façon licence, l'emblème au centre, la case ronde en haut à gauche */
+.emblem-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px 10px;
+  text-align: center;
+  color: #f6f1e4;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, #3a342a 0%, #1a1814 70%);
+  border: 2px solid #3d382f;
+  border-radius: var(--radius);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.emblem-option input {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #e3c46b;
+}
+
+.emblem-option strong {
+  font-size: 0.85rem;
+}
+
+.emblem-option .title-option-desc {
+  color: #b3ab9a;
+}
+
+/* Emblème choisi : cadre doré et lueur */
+.emblem-option:has(input:checked) {
+  border-color: #e3c46b;
+  box-shadow:
+    0 0 0 1px #e3c46b,
+    0 0 14px rgba(227, 196, 107, 0.35);
+}
+
+.emblem-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Verrouillé : emblème en noir et blanc, estompé */
+.emblem-option.is-locked {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.emblem-option.is-locked .emblem-preview {
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.55;
+}
+
+.emblem-option.is-locked strong {
+  color: #b3ab9a;
+}
+
+/* Aperçu de l'emblème : toujours sur fond sombre, avec sa lueur */
+.emblem-preview {
+  --hunter-medallion-bg: #18181b;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 6px var(--emblem-glow, transparent))
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.emblem-preview svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Président actif : bandeau doré au-dessus de la grille */
+.emblem-admin-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  color: #f6f1e4;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 215, 0, 0.22) 0%,
+      rgba(255, 42, 95, 0.14) 50%,
+      transparent 100%
+    ),
+    #1a1814; /* fond sombre sous le dégradé : texte clair lisible dans les deux thèmes */
+  border: 2px solid #ffd700;
+  border-radius: var(--radius);
+}
+
+.emblem-admin-note .emblem-preview {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+
+.emblem-admin-note .title-option-desc {
+  color: #d8cfb9;
+}
+
+/* « Automatique » sur toute la largeur, puis les 6 emblèmes en 3 rangées de 2 */
+.emblem-option:first-child {
+  grid-column: 1 / -1;
+}
+
 /* ===== Défis de l'Association ===== */
 .challenge-list {
   display: flex;
@@ -2237,7 +2468,7 @@ button:focus-visible,
   .card-photo .card-badge {
     width: 40px;
     height: 40px;
-    padding: 4px;
+    padding: 2px;
     border-radius: 12px;
   }
 

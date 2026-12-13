@@ -5,6 +5,7 @@
 
 import { COLUMN_ALIASES, DAY_ALIASES } from "../config.js";
 import { createEmptyWeek } from "./planning.js";
+import { convertLegacyRun, createEmptyRun } from "./run.js";
 import { normalize } from "./format.js";
 
 // Lit le lien collé. Renvoie :
@@ -193,8 +194,24 @@ function buildComment(read) {
   return parts.join(" · ");
 }
 
+// Ligne du tableur -> exercice. Une ligne avec une distance (colonne Distance, ou
+// « 5 km » dans Reps) devient une course.
 function createExerciseFromSheet(read) {
-  return {
+  const distance = parseSheetNumber(read("distance"));
+  if (distance !== "" && distance > 0) {
+    return {
+      ...createEmptyRun(),
+      name: read("name"),
+      distance,
+      actualDistance: parseSheetNumber(read("actualDistance")),
+      pace: read("pace"),
+      actualPace: read("actualPace"),
+      rpe: parseSheetValue(read("rpe")),
+      actualRpe: parseSheetValue(read("actualRpe")),
+      comment: buildComment(read),
+    };
+  }
+  return convertLegacyRun({
     name: read("name"),
     sets: parseSheetNumber(read("sets")),
     reps: parseSheetValue(read("reps")),
@@ -203,7 +220,7 @@ function createExerciseFromSheet(read) {
     rpe: parseSheetValue(read("rpe")),
     actualRpe: parseSheetValue(read("actualRpe")),
     comment: buildComment(read),
-  };
+  });
 }
 
 // Petit outil : lit la case d'un champ dans une ligne

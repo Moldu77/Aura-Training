@@ -224,6 +224,7 @@ const en = {
     confirmCopy: "Replace week {week} with a copy of week {previous}?",
     confirmDelete: "Delete week {week} and all its sessions?",
     lifted: "{kg} kg lifted",
+    km: "{km} km run",
     doneCount: "{done} / {total} done",
     weekComplete: "🎉 Every session of this week is done.",
   },
@@ -245,6 +246,19 @@ const en = {
     rpe: "RPE",
     actualRpe: "Actual RPE",
     comment: "Comment",
+    distance: "Distance (km)",
+    actualDistance: "Actual distance",
+    pace: "Pace (min/km)",
+    actualPace: "Actual pace",
+    time: "Estimated time",
+  },
+  // Greyed-out examples for a run
+  runPlaceholders: {
+    name: "Easy run",
+    distance: "5",
+    pace: "5:30",
+    rpe: "6",
+    comment: "Notes…",
   },
   placeholders: {
     name: "Pull-up",
@@ -276,6 +290,14 @@ const en = {
     deleteExercise: "Delete exercise {n} on {day}",
     addExercise: "+ Exercise",
     addExerciseAria: "Add an exercise on {day}",
+    addRun: "+ Run",
+    addRunAria: "Add a run on {day}",
+    runCaption: "{day} run",
+    runStatus: "Run",
+    runDone: "Done",
+    runDoneAria: "Run done, {name}, {day}",
+    toRun: "Change {name} into a run",
+    toStrength: "Change {name} into a strength exercise",
   },
 
   sheets: {
@@ -618,7 +640,9 @@ const en = {
     bodyweight: "BW",
     more: { one: "+ {n} more exercise", other: "+ {n} more exercises" },
     auraLevel: "Nen Aura · Rank {rank}",
-    summary: "{kg} kg · {n} sets",
+    summary: "{result} · {n} sets",
+    distance: "Distance",
+    pace: "Pace /km",
     watermark: "Nen Training · Hunter Licence",
     watermarkShort: "Nen Training",
     platforms: {
@@ -641,7 +665,7 @@ const en = {
         'Image saved ✓ Facebook opens in a new tab: choose "Photo story" then the image.',
     },
     failed: "Couldn't create the image. Try again.",
-    shareText: "{session} done: {kg} kg lifted 💪",
+    shareText: "{session} done: {result} 💪",
   },
 };
 

@@ -3596,3 +3596,170 @@ button:focus-visible,
     transition: none;
   }
 }
+
+/* ===== Course à pied : cartes et tableau adaptés ===== */
+.exercise-table.run-table {
+  --run-color: #2f6fb5; /* bleu « piste », pour distinguer les courses */
+}
+
+[data-theme="dark"] .exercise-table.run-table {
+  --run-color: #6aa7ec;
+}
+
+/* Titre du tableau des courses (visible, contrairement à celui de la muscu) */
+.run-caption {
+  padding: 14px 0 6px;
+  font-weight: 800;
+  text-align: left;
+  color: var(--run-color);
+}
+
+.run-table th:not(.is-actual) {
+  color: var(--run-color);
+}
+
+.col-distance,
+.col-actualDistance,
+.col-pace,
+.col-actualPace {
+  width: 76px;
+}
+
+.col-time {
+  width: 84px;
+}
+
+.run-time {
+  display: block;
+  padding: 7px 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--run-color);
+}
+
+/* Case unique « Course faite » */
+.run-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.run-check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Actions d'une ligne : supprimer, puis changer de type (muscu <-> course) */
+.exercise-table .col-action {
+  white-space: nowrap;
+}
+
+.btn-kind {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  font-size: 0.9rem;
+}
+
+/* Deux boutons d'ajout : exercice et course */
+.add-exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-add-run {
+  color: var(--run-color, #2f6fb5);
+  border-color: currentColor;
+}
+
+[data-theme="dark"] .btn-add-run {
+  --run-color: #6aa7ec;
+}
+
+@media (max-width: 719px) {
+  /* Carte de course : trait bleu à gauche */
+  .exercise-table.run-table tr:not(.exercise-collapsed) {
+    border-left: 6px solid var(--run-color);
+  }
+
+  /* Distance | distance réelle | allure | allure réelle, puis RPE | RPE réel | temps */
+  .exercise-table.run-table .col-time {
+    grid-column: span 2;
+  }
+
+  .run-time {
+    padding: 8px 0;
+    font-size: 1rem;
+  }
+
+  /* Les deux boutons d'action l'un sous l'autre, en haut à droite de la carte */
+  .exercise-table .col-action {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-kind {
+    width: 34px;
+    height: 34px;
+    margin-left: 0;
+  }
+
+  .add-exercise-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .run-caption {
+    padding-top: 8px;
+  }
+}
+
+/* Ordinateur : le tableau des courses tient dans la largeur (titres sur 2 lignes) */
+@media (min-width: 720px) {
+  .run-table th {
+    white-space: normal;
+  }
+
+  .run-table .col-distance,
+  .run-table .col-actualDistance,
+  .run-table .col-pace,
+  .run-table .col-actualPace {
+    width: 64px;
+    min-width: 56px;
+  }
+
+  .run-table .col-time {
+    width: 70px;
+  }
+}
+
+/* Téléphone : le titre « Course à pied du lundi » prend toute la largeur */
+@media (max-width: 719px) {
+  .run-table caption {
+    display: block;
+  }
+}
+
+@media (min-width: 720px) {
+  /* Plus de colonnes dans une course : nom et commentaire un peu plus étroits */
+  .run-table .col-name {
+    min-width: 100px;
+  }
+
+  .run-table .col-comment {
+    min-width: 70px;
+  }
+
+  .run-table td {
+    padding: 5px 3px;
+  }
+}

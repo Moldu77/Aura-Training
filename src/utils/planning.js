@@ -7,6 +7,7 @@ import {
   MAX_SET_BOXES,
 } from "../config.js";
 import { toNumber } from "./format.js";
+import { convertLegacyRun, getRunDistance, isRun } from "./run.js";
 
 // Profil de démonstration (fictif), utilisé au tout premier chargement.
 // Toute personne qui ouvre le lien le voit : aucune vraie donnée personnelle ici.
@@ -98,8 +99,12 @@ export function isExerciseDone(exercise) {
    = séries 1 et 2 faites sur 4. Elle peut être plus courte ou plus longue que le nombre
    de séries (si on le change) : on ne regarde que les premières cases. */
 
-// Nombre de cases à afficher : le nombre de séries (entier, entre 0 et MAX_SET_BOXES)
+// Nombre de cases à afficher : le nombre de séries (entier, entre 0 et MAX_SET_BOXES).
+// Une course n'a qu'une case : faite ou pas.
 export function getSetCount(exercise) {
+  if (isRun(exercise)) {
+    return 1;
+  }
   return Math.min(
     MAX_SET_BOXES,
     Math.max(0, Math.floor(toNumber(exercise.sets))),
@@ -206,7 +211,22 @@ export function repairPlanning(planning) {
     planning.currentWeek >= 0 && planning.currentWeek < planning.weeks.length
       ? planning.currentWeek
       : 0;
-  return { ...planning, currentWeek };
+  return { ...convertLegacyRuns(planning), currentWeek };
+}
+
+// Les courses écrites « 5 km » dans la case Reps (ancien format) deviennent
+// des exercices de course. Renvoie un NOUVEAU planning.
+function convertLegacyRuns(planning) {
+  return {
+    ...planning,
+    weeks: planning.weeks.map((week) => ({
+      ...week,
+      days: week.days.map((day) => ({
+        ...day,
+        exercises: (day.exercises || []).map(convertLegacyRun),
+      })),
+    })),
+  };
 }
 
 // Nombre de répétitions d'une case « Reps » :
@@ -225,12 +245,17 @@ export function getWeekTotals(week) {
   let sets = 0;
   let reps = 0;
   let tonnage = 0;
+  let distance = 0; // km de course prévus (ou faits, si la distance réelle est écrite)
 
   week.days.forEach((day) => {
     if (day.exercises.length > 0) {
       sessions++;
     }
     day.exercises.forEach((exercise) => {
+      if (isRun(exercise)) {
+        distance += getRunDistance(exercise);
+        return;
+      }
       const exerciseSets = toNumber(exercise.sets);
       const exerciseReps = exerciseSets * countReps(exercise.reps);
       sets += exerciseSets;
@@ -239,7 +264,7 @@ export function getWeekTotals(week) {
     });
   });
 
-  return { sessions, sets, reps, tonnage };
+  return { sessions, sets, reps, tonnage, distance };
 }
 
 // Jours d'entraînement (avec au moins un exercice) déjà cochés « terminés »
@@ -263,7 +288,9 @@ export function resetDoneDays(week) {
       done: false,
       exercises: day.exercises.map((exercise) => ({
         ...exercise,
-        actualLoad: "",
+        ...(isRun(exercise)
+          ? { actualDistance: "", actualPace: "" }
+          : { actualLoad: "" }),
         actualRpe: "",
         setsDone: [],
       })),
@@ -312,11 +339,17 @@ export function mergeWeeks(planning, sheetWeeks) {
               return exercise;
             }
             // Une valeur réelle écrite dans le tableur passe avant celle de l'app
+            const keep = (field) => exercise[field] || oldExercise[field] || "";
             return {
               ...exercise,
               setsDone: oldExercise.setsDone || [],
-              actualLoad: exercise.actualLoad || oldExercise.actualLoad || "",
-              actualRpe: exercise.actualRpe || oldExercise.actualRpe || "",
+              ...(isRun(exercise)
+                ? {
+                    actualDistance: keep("actualDistance"),
+                    actualPace: keep("actualPace"),
+                  }
+                : { actualLoad: keep("actualLoad") }),
+              actualRpe: keep("actualRpe"),
             };
           }),
         };

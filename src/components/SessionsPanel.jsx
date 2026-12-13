@@ -14,6 +14,7 @@ import {
   resetDoneDays,
   weekHasData,
 } from "../utils/planning.js";
+import { createEmptyRun, switchExerciseKind } from "../utils/run.js";
 
 // Tableau des séances : navigation entre les semaines, import Google Sheets, 7 jours
 // onShare(jour, numéroDuJour) : partage en Story d'un jour terminé
@@ -180,6 +181,17 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
           {t("sessions.lifted", {
             kg: Math.round(totals.tonnage).toLocaleString(language),
           })}
+          {totals.distance > 0 && (
+            <>
+              {" "}
+              ·{" "}
+              {t("sessions.km", {
+                km: (Math.round(totals.distance * 10) / 10).toLocaleString(
+                  language,
+                ),
+              })}
+            </>
+          )}
           {totals.sessions > 0 && (
             <>
               {" "}
@@ -220,11 +232,23 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
               ),
             }))
           }
-          onAddExercise={() => {
+          onAddExercise={(kind) => {
             setNewExercise({ day: shownDay, row: day.exercises.length });
             updateDay(shownDay, (current) => ({
               ...current,
-              exercises: [...current.exercises, createEmptyExercise()],
+              exercises: [
+                ...current.exercises,
+                kind === "run" ? createEmptyRun() : createEmptyExercise(),
+              ],
+            }));
+          }}
+          onSwitchKind={(row, kind) => {
+            setNewExercise(null);
+            updateDay(shownDay, (current) => ({
+              ...current,
+              exercises: current.exercises.map((exercise, index) =>
+                index === row ? switchExerciseKind(exercise, kind) : exercise,
+              ),
             }));
           }}
           onDeleteExercise={(row) => {

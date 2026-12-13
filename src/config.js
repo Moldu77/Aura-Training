@@ -63,6 +63,25 @@ export const EXERCISE_FIELDS = [
   { key: "comment", type: "text" },
 ];
 
+// Colonnes d'une course à pied (kind: "run") : distance et allure à la place
+// des séries, reps et charges. Titres : clés fields.<key>.
+export const RUN_FIELDS = [
+  { key: "name", type: "text" },
+  { key: "distance", type: "text", inputMode: "decimal" },
+  {
+    key: "actualDistance",
+    type: "text",
+    inputMode: "decimal",
+    actualOf: "distance",
+  },
+  // Allure en min/km : « 5:30 »
+  { key: "pace", type: "text" },
+  { key: "actualPace", type: "text", actualOf: "pace" },
+  { key: "rpe", type: "text" },
+  { key: "actualRpe", type: "text", inputMode: "decimal", actualOf: "rpe" },
+  { key: "comment", type: "text" },
+];
+
 // Cases « série faite » : au plus 20 cases par exercice (au-delà, la ligne devient illisible)
 export const MAX_SET_BOXES = 20;
 
@@ -158,6 +177,11 @@ export const COLUMN_ALIASES = {
     "done",
   ],
   actualRpe: ["actual rpe", "rpe reel"],
+  // Course à pied
+  distance: ["distance", "distance (km)", "km"],
+  actualDistance: ["actual distance", "distance reelle", "km reels"],
+  pace: ["pace", "allure", "allure (min/km)", "pace (min/km)"],
+  actualPace: ["actual pace", "allure reelle"],
   minReps: ["reps min", "min reps"],
 };
 

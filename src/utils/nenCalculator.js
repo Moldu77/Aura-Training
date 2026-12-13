@@ -29,6 +29,7 @@ import {
 } from "./format.js";
 import { findMovement, readDistance, readRpe } from "./nen.js";
 import { countReps, countSetsDone, getSetCount } from "./planning.js";
+import { getRunDistance, getRunPace, isRun } from "./run.js";
 
 const SPECIALIZATION = NEN_TYPES.findIndex(
   (type) => type.id === "specialization",
@@ -56,16 +57,27 @@ function isClosedSession(day) {
 
 // Les séries cochées d'un exercice, avec leurs valeurs prévues et réelles
 function getCheckedSets(exercise, dayDone) {
-  const count =
-    getSetCount(exercise) > 0 ? countSetsDone(exercise) : dayDone ? 1 : 0;
+  // Une course compte aussi quand le jour est coché « Fait » sans cocher sa case
+  const count = isRun(exercise)
+    ? Math.max(countSetsDone(exercise), dayDone ? 1 : 0)
+    : getSetCount(exercise) > 0
+      ? countSetsDone(exercise)
+      : dayDone
+        ? 1
+        : 0;
   const plannedLoad = toNumber(exercise.load);
   const plannedRpe = readRpe(exercise.rpe ?? "");
   const actualRpe = readRpe(exercise.actualRpe ?? "");
+  const run = isRun(exercise);
   const set = {
     name: normalize(String(exercise.name ?? "").replace("★", "")),
-    movementId: findMovement(exercise.name ?? ""),
-    reps: countReps(exercise.reps ?? ""),
-    distance: readDistance(exercise.reps ?? ""),
+    // Une course n'est jamais un mouvement principal (pas de charge ni de PR)
+    movementId: run ? "" : findMovement(exercise.name ?? ""),
+    reps: run ? 0 : countReps(exercise.reps ?? ""),
+    distance: run
+      ? getRunDistance(exercise)
+      : readDistance(exercise.reps ?? ""),
+    pace: run ? getRunPace(exercise) : null, // secondes par km
     plannedLoad,
     actualLoad: isFilled(exercise.actualLoad)
       ? toNumber(exercise.actualLoad)

@@ -225,6 +225,7 @@ const fr = {
       "Remplacer la semaine {week} par une copie de la semaine {previous} ?",
     confirmDelete: "Supprimer la semaine {week} et toutes ses séances ?",
     lifted: "{kg} kg soulevés",
+    km: "{km} km de course",
     doneCount: "{done} / {total} faites",
     weekComplete: "🎉 Toutes les séances de la semaine sont faites.",
   },
@@ -245,6 +246,19 @@ const fr = {
     rpe: "RPE",
     actualRpe: "RPE réel",
     comment: "Commentaire",
+    distance: "Distance (km)",
+    actualDistance: "Distance réelle",
+    pace: "Allure (min/km)",
+    actualPace: "Allure réelle",
+    time: "Temps estimé",
+  },
+  // Exemples grisés des cases d'une course
+  runPlaceholders: {
+    name: "Footing",
+    distance: "5",
+    pace: "5:30",
+    rpe: "6",
+    comment: "Notes…",
   },
   placeholders: {
     name: "Traction",
@@ -276,6 +290,14 @@ const fr = {
     deleteExercise: "Supprimer l'exercice {n} du {day}",
     addExercise: "+ Exercice",
     addExerciseAria: "Ajouter un exercice le {day}",
+    addRun: "+ Course",
+    addRunAria: "Ajouter une course à pied le {day}",
+    runCaption: "Course à pied du {day}",
+    runStatus: "Course",
+    runDone: "Faite",
+    runDoneAria: "Course faite, {name}, {day}",
+    toRun: "Changer {name} en course à pied",
+    toStrength: "Changer {name} en exercice de musculation",
   },
 
   sheets: {
@@ -622,7 +644,9 @@ const fr = {
     bodyweight: "PDC",
     more: { one: "+ {n} autre exercice", other: "+ {n} autres exercices" },
     auraLevel: "Aura Nen · Rang {rank}",
-    summary: "{kg} kg · {n} séries",
+    summary: "{result} · {n} séries",
+    distance: "Distance",
+    pace: "Allure /km",
     watermark: "Nen Training · Hunter Licence",
     watermarkShort: "Nen Training",
     platforms: {
@@ -645,7 +669,7 @@ const fr = {
         "Image enregistrée ✓ Facebook s'ouvre dans un nouvel onglet : choisis « Story photo » puis l'image.",
     },
     failed: "Impossible de créer l'image. Réessaie.",
-    shareText: "{session} terminée : {kg} kg soulevés 💪",
+    shareText: "{session} terminée : {result} 💪",
   },
 };
 

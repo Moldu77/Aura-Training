@@ -3,6 +3,7 @@ import { toBlob } from "html-to-image";
 import Modal from "./Modal.jsx";
 import HunterEmblem from "./HunterEmblem.jsx";
 import { summarizeSession } from "../utils/story.js";
+import { formatDuration } from "../utils/run.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
@@ -75,6 +76,36 @@ export default function StoryShareModal({
   const fullName =
     (profile.firstname + " " + profile.lastname).trim() || "Hunter";
   const kg = session.volume.toLocaleString(language);
+  const km = session.distance.toLocaleString(language);
+  // Résultat principal : « 7 890 kg », « 10 km » ou « 7 890 kg · 10 km »
+  const result = [
+    session.volume > 0 && kg + " kg",
+    session.distance > 0 && km + " km",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  // Chiffres clés du sticker : volume, distance, séries ou allure (les 2 premiers)
+  const highlights = [
+    session.volume > 0 && { value: kg + " kg", label: t("story.volume") },
+    session.distance > 0 && { value: km + " km", label: t("story.distance") },
+    session.sets > 0 && { value: session.sets, label: t("story.sets") },
+    session.pace && {
+      value: formatDuration(session.pace),
+      label: t("story.pace"),
+    },
+  ]
+    .filter(Boolean)
+    .slice(0, 2);
+  // Séance vide de chiffres (aucune série cochée) : on affiche quand même 0 kg
+  if (highlights.length === 0) {
+    highlights.push({ value: "0 kg", label: t("story.volume") });
+  }
+  const highlightBlocks = highlights.map((item) => (
+    <div key={item.label}>
+      <strong>{item.value}</strong>
+      <span>{item.label}</span>
+    </div>
+  ));
   const fileName =
     "nen-training-" +
     template +
@@ -119,7 +150,7 @@ export default function StoryShareModal({
         await navigator.share({
           files: [file],
           title: "Nen Training",
-          text: t("story.shareText", { session: sessionTitle, kg }),
+          text: t("story.shareText", { session: sessionTitle, result }),
         });
       } else {
         download(blob);
@@ -210,14 +241,7 @@ export default function StoryShareModal({
                   )}
                 </div>
                 <div className="stk-stats">
-                  <div>
-                    <strong>{kg} kg</strong>
-                    <span>{t("story.volume")}</span>
-                  </div>
-                  <div>
-                    <strong>{session.sets}</strong>
-                    <span>{t("story.sets")}</span>
-                  </div>
+                  {highlightBlocks}
                   <div>
                     <strong>{stats.aura}%</strong>
                     <span>{t("story.aura")}</span>
@@ -247,14 +271,7 @@ export default function StoryShareModal({
                 </div>
                 <div className="stk-lic-session">{sessionTitle}</div>
                 <div className="stk-stats">
-                  <div>
-                    <strong>{kg} kg</strong>
-                    <span>{t("story.volume")}</span>
-                  </div>
-                  <div>
-                    <strong>{session.sets}</strong>
-                    <span>{t("story.sets")}</span>
-                  </div>
+                  {highlightBlocks}
                   <div>
                     <strong>
                       {session.avgRpe === null
@@ -269,18 +286,34 @@ export default function StoryShareModal({
                 <ul className="stk-lic-exlist">
                   {session.exercises.map((exercise, index) => (
                     <li key={index} className="stk-lic-exrow">
-                      <span className="stk-lic-exname">
-                        {exercise.sets}× {exercise.name || "—"}
-                      </span>
-                      <span className="stk-lic-perf">
-                        {exercise.load > 0
-                          ? exercise.load.toLocaleString(language) + " kg"
-                          : t("story.bodyweight")}
-                        {exercise.reps > 0 && " × " + exercise.reps}
-                        {exercise.hasPr && (
-                          <em className="stk-pr-mini">{t("story.pr")}</em>
-                        )}
-                      </span>
+                      {exercise.kind === "run" ? (
+                        // Course : 🏃 nom … 5 km · 5:30 /km
+                        <>
+                          <span className="stk-lic-exname">
+                            🏃 {exercise.name || "—"}
+                          </span>
+                          <span className="stk-lic-perf">
+                            {exercise.distance.toLocaleString(language)} km
+                            {exercise.pace &&
+                              " · " + formatDuration(exercise.pace) + " /km"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="stk-lic-exname">
+                            {exercise.sets}× {exercise.name || "—"}
+                          </span>
+                          <span className="stk-lic-perf">
+                            {exercise.load > 0
+                              ? exercise.load.toLocaleString(language) + " kg"
+                              : t("story.bodyweight")}
+                            {exercise.reps > 0 && " × " + exercise.reps}
+                            {exercise.hasPr && (
+                              <em className="stk-pr-mini">{t("story.pr")}</em>
+                            )}
+                          </span>
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -312,7 +345,9 @@ export default function StoryShareModal({
                   ))}
                 </div>
                 <span className="stk-aura-summary">
-                  {t("story.summary", { kg, n: session.sets })}
+                  {session.sets > 0
+                    ? t("story.summary", { result, n: session.sets })
+                    : result}
                 </span>
                 <Watermark text={t("story.watermarkShort")} />
               </div>

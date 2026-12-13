@@ -4,6 +4,7 @@
 
 import { getDaySets } from "./nenCalculator.js";
 import { getDiscipline, toNumber } from "./format.js";
+import { isRun } from "./run.js";
 
 const MAX_EXERCISES = 5; // exercices listés sur le sticker « Licence »
 
@@ -20,17 +21,40 @@ function beatsRecord(set, profile) {
 }
 
 // Résumé d'une journée :
-// { volume, sets, avgRpe, hasPr, exercises: [{ name, sets, load, reps, hasPr }] }
+// { volume, sets, distance, pace, avgRpe, hasPr, exercises: [...] }
+// - sets = séries de musculation cochées ; distance = km de course faits
+// - pace = allure moyenne des courses (secondes par km), null si aucune
+// - exercises : { name, sets, load, reps, hasPr } ou, pour une course,
+//   { kind: "run", name, distance, pace }
 // avgRpe = null si aucun RPE n'est écrit
 export function summarizeSession(day, profile) {
   let volume = 0;
   let sets = 0;
+  let distance = 0;
+  let runSeconds = 0; // temps de course (distance × allure), pour l'allure moyenne
+  let pacedDistance = 0; // km de course dont l'allure est connue
   const rpes = [];
   const exercises = [];
 
   day.exercises.forEach((exercise) => {
     const done = getDaySets({ ...day, exercises: [exercise] });
     if (done.length === 0) {
+      return;
+    }
+    if (isRun(exercise)) {
+      const run = done[0];
+      distance += run.distance;
+      if (run.pace && run.distance > 0) {
+        runSeconds += run.distance * run.pace;
+        pacedDistance += run.distance;
+      }
+      if (run.actualRpe !== null) rpes.push(run.actualRpe);
+      exercises.push({
+        kind: "run",
+        name: String(exercise.name ?? "").trim(),
+        distance: run.distance,
+        pace: run.pace,
+      });
       return;
     }
     done.forEach((set) => {
@@ -57,6 +81,8 @@ export function summarizeSession(day, profile) {
   return {
     volume: Math.round(volume),
     sets,
+    distance: Math.round(distance * 100) / 100,
+    pace: pacedDistance > 0 ? runSeconds / pacedDistance : null,
     avgRpe,
     hasPr: exercises.some((exercise) => exercise.hasPr),
     exercises: exercises.slice(0, MAX_EXERCISES),

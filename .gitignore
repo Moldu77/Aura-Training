@@ -4,3 +4,6 @@ dist
 .DS_Store
 claude.md
 deploy.yml
+
+# Captures d'écran de test à la racine (jamais publiées)
+/*.png

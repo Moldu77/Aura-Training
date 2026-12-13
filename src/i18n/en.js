@@ -153,6 +153,26 @@ const en = {
     previous: "← Previous",
     next: "Next →",
     finish: "Done",
+    // "Install the app" line of the 1st slide, with its "i" bubble
+    install: {
+      text: "Install the app on your phone: it opens full screen and even works offline.",
+      button: "How to install the app on iPhone or Android",
+      title: "Install the app on your phone",
+      iphoneTitle: "iPhone (Safari)",
+      iphone: [
+        "Open the site in Safari.",
+        "Tap the Share button (the square with an arrow pointing up).",
+        'Choose "Add to Home Screen", then "Add".',
+      ],
+      androidTitle: "Android (Chrome)",
+      android: [
+        "Open the site in Chrome.",
+        'Tap "Install app" at the top of the page, or the ⋮ menu then "Install app" (or "Add to Home screen").',
+        'Confirm with "Install".',
+      ],
+      after:
+        "The Aura Training icon appears on your home screen. Your data stays the same, and on iPhone the installed app keeps it even after a long time without a visit.",
+    },
     steps: {
       app: {
         title: "1. What is Aura Training?",
@@ -160,7 +180,6 @@ const en = {
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
           "Your license gathers your photo, info, records and rank.",
           "Your data stays on your device: no account, no server.",
-          "Install the app on your phone: it even works offline.",
         ],
       },
       planning: {

@@ -1727,6 +1727,35 @@ button:focus-visible,
   width: min(280px, calc(100vw - 16px));
 }
 
+/* Guide de bienvenue : ligne « Installe l'app » et son ⓘ */
+.welcome-install {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  background: var(--field-bg);
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius);
+}
+
+/* Le ⓘ reste au bout de la phrase, sur la même ligne que le dernier mot */
+.welcome-install .info-tip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.welcome-install .info-tip-button {
+  width: 28px;
+  height: 28px;
+}
+
+/* Étapes numérotées dans une bulle (installation de l'app) */
+.info-tip-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 /* Charge négative en cours : bouton « allumé » */
 .load-sign[aria-pressed="true"] {
   color: var(--on-ink);

@@ -153,6 +153,26 @@ const fr = {
     previous: "← Précédent",
     next: "Suivant →",
     finish: "Terminé",
+    // Ligne « Installe l'app » de la 1re diapo, avec sa bulle ⓘ
+    install: {
+      text: "Installe l'app sur ton téléphone : elle s'ouvre en plein écran et marche même sans réseau.",
+      button: "Comment installer l'app sur iPhone ou Android",
+      title: "Installer l'app sur ton téléphone",
+      iphoneTitle: "iPhone (Safari)",
+      iphone: [
+        "Ouvre le site dans Safari.",
+        "Touche le bouton Partager (le carré avec une flèche vers le haut).",
+        "Choisis « Sur l'écran d'accueil », puis « Ajouter ».",
+      ],
+      androidTitle: "Android (Chrome)",
+      android: [
+        "Ouvre le site dans Chrome.",
+        "Touche « Installer l'app » en haut de la page, ou le menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).",
+        "Confirme avec « Installer ».",
+      ],
+      after:
+        "L'icône Aura Training apparaît sur ton écran d'accueil. Tes données restent les mêmes, et sur iPhone l'app installée les garde même sans visite pendant longtemps.",
+    },
     steps: {
       app: {
         title: "1. Aura Training, c'est quoi ?",
@@ -160,7 +180,6 @@ const fr = {
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
           "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
           "Tes données restent sur ton appareil : pas de compte, pas de serveur.",
-          "Installe l'app sur ton téléphone : elle marche même sans réseau.",
         ],
       },
       planning: {

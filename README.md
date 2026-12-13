@@ -26,28 +26,28 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 
 ### 🎯 Fonctionnalités
 
-|     | Fonctionnalité                                                                                              |
-| --- | ----------------------------------------------------------------------------------------------------------- |
-| 👋  | Guide de bienvenue : 3 diapos de présentation, puis ta licence à remplir directement                        |
-| 🧭  | Deux pages : **Dashboard** (licence et stats) et **Training** (planning), avec le menu du haut              |
-| 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                 |
-| 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                 |
-| 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                          |
-| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **reps, charge et RPE réels**, commentaire   |
-| 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé               |
-| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression de la semaine choisie                                |
-| 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul          |
-| ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre        |
-| ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                                     |
-| 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                           |
-| 🧬  | Stats d'aura : type d'aura (hexagone), Flux, Calme, Surge, Signature, lissées sur 4 semaines, avec une aide |
-| 🏅  | Rang de Traqueur (E à S) et emblème animé qui s'enrichit à chaque rang                                      |
-| 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés                   |
-| 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                                 |
-| 🌍  | Interface en anglais ou en français                                                                         |
-| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur                                                        |
-| 📲  | Installable comme une app, fonctionne hors ligne                                                            |
-| ⚖️  | Pages **Mentions légales** et **Confidentialité (RGPD)**, avec un lien dans le pied de page                 |
+|     | Fonctionnalité                                                                                                                                     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 👋  | Guide de bienvenue : 3 diapos de présentation (avec une bulle ⓘ pour installer l'app sur iPhone ou Android), puis ta licence à remplir directement |
+| 🧭  | Deux pages : **Dashboard** (licence et stats) et **Training** (planning), avec le menu du haut                                                     |
+| 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                                                        |
+| 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                                                        |
+| 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                                                                 |
+| 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **reps, charge et RPE réels**, commentaire                                          |
+| 🏃  | Course à pied : carte adaptée avec distance, allure (min/km), valeurs réelles et temps estimé                                                      |
+| 🗓️  | Semaines 1 à X : navigation, ajout, copie, suppression de la semaine choisie                                                                       |
+| 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul                                                 |
+| ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre                                               |
+| ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                                                                            |
+| 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                                                                  |
+| 🧬  | Stats d'aura : type d'aura (hexagone), Flux, Calme, Surge, Signature, lissées sur 4 semaines, avec une aide                                        |
+| 🏅  | Rang de Traqueur (E à S) et emblème animé qui s'enrichit à chaque rang                                                                             |
+| 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés                                                          |
+| 🌙  | Mode clair (papier) ou mode sombre, mémorisé sur l'appareil                                                                                        |
+| 🌍  | Interface en anglais ou en français                                                                                                                |
+| 📱  | Adapté au téléphone, à la tablette et à l'ordinateur                                                                                               |
+| 📲  | Installable comme une app, fonctionne hors ligne                                                                                                   |
+| ⚖️  | Pages **Mentions légales** et **Confidentialité (RGPD)**, avec un lien dans le pied de page                                                        |
 
 ### 🕹️ Utilisation
 
@@ -237,28 +237,28 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 ### 🎯 Features
 
-|     | Feature                                                                                              |
-| --- | ---------------------------------------------------------------------------------------------------- |
-| 👋  | Welcome guide: 3 intro slides, then your license to fill in directly                                 |
-| 🧭  | Two pages: **Dashboard** (license and stats) and **Training** (schedule), with the top menu          |
-| 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                             |
-| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                 |
-| 🏷️  | Records compared with world rankings (by sex and weight class)                                       |
-| 📅  | Editable plan: planned sets, reps, load and RPE, **actual reps, load and RPE**, comment              |
-| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time             |
-| 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                    |
-| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                    |
-| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                    |
-| ✅  | "Done" checkbox: a finished session is shown as a summary                                            |
-| 🔄  | Import a training program from Google Sheets (small button above the plan)                           |
-| 🧬  | Aura stats: aura type (hexagon), Flow, Stillness, Surge, Signature, smoothed over 4 weeks, with help |
-| 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                        |
-| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                      |
-| 🌙  | Light (paper) or dark mode, remembered on the device                                                 |
-| 🌍  | English or French interface                                                                          |
-| 📱  | Works on phone, tablet and desktop                                                                   |
-| 📲  | Installable app, works offline                                                                       |
-| ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                |
+|     | Feature                                                                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 👋  | Welcome guide: 3 intro slides (with an ⓘ bubble to install the app on iPhone or Android), then your license to fill in directly |
+| 🧭  | Two pages: **Dashboard** (license and stats) and **Training** (schedule), with the top menu                                     |
+| 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                                                        |
+| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                                            |
+| 🏷️  | Records compared with world rankings (by sex and weight class)                                                                  |
+| 📅  | Editable plan: planned sets, reps, load and RPE, **actual reps, load and RPE**, comment                                         |
+| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time                                        |
+| 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                                               |
+| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                                               |
+| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                                               |
+| ✅  | "Done" checkbox: a finished session is shown as a summary                                                                       |
+| 🔄  | Import a training program from Google Sheets (small button above the plan)                                                      |
+| 🧬  | Aura stats: aura type (hexagon), Flow, Stillness, Surge, Signature, smoothed over 4 weeks, with help                            |
+| 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                                                   |
+| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                                                 |
+| 🌙  | Light (paper) or dark mode, remembered on the device                                                                            |
+| 🌍  | English or French interface                                                                                                     |
+| 📱  | Works on phone, tablet and desktop                                                                                              |
+| 📲  | Installable app, works offline                                                                                                  |
+| ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                                           |
 
 ### 🕹️ How to use it
 

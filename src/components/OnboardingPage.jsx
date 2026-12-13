@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import EditableProfileCard from "./EditableProfileCard.jsx";
+import InfoTip from "./InfoTip.jsx";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { createBlankProfile } from "../utils/planning.js";
 import {
@@ -110,6 +111,8 @@ export default function OnboardingPage({
               <li key={point}>{point}</li>
             ))}
           </ul>
+          {/* 1re diapo : installer l'app, avec la marche à suivre dans une bulle ⓘ */}
+          {slide.id === "app" && <InstallTip />}
         </div>
       ) : (
         <div className="onboarding-card">
@@ -184,5 +187,40 @@ export default function OnboardingPage({
         </div>
       </div>
     </section>
+  );
+}
+
+// Ligne « Installe l'app » + bulle ⓘ : la marche à suivre sur iPhone et sur Android
+function InstallTip() {
+  const { t } = useTranslation();
+  return (
+    <p className="welcome-install">
+      <span aria-hidden="true">📲 </span>
+      {t("welcome.install.text")}{" "}
+      <InfoTip floating label={t("welcome.install.button")}>
+        <span className="info-tip-title">{t("welcome.install.title")}</span>
+        <span className="info-tip-title">
+          {t("welcome.install.iphoneTitle")}
+        </span>
+        <span className="info-tip-steps">
+          {t("welcome.install.iphone").map((line, index) => (
+            <span key={line} className="info-tip-text">
+              {index + 1}. {line}
+            </span>
+          ))}
+        </span>
+        <span className="info-tip-title">
+          {t("welcome.install.androidTitle")}
+        </span>
+        <span className="info-tip-steps">
+          {t("welcome.install.android").map((line, index) => (
+            <span key={line} className="info-tip-text">
+              {index + 1}. {line}
+            </span>
+          ))}
+        </span>
+        <span className="info-tip-text">{t("welcome.install.after")}</span>
+      </InfoTip>
+    </p>
   );
 }

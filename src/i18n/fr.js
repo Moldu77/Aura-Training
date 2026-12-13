@@ -575,6 +575,29 @@ const fr = {
         text: " : ★★, tous les mouvements principaux à leur objectif et rang S.",
       },
     ],
+    emblemsTitle: "Emblèmes de rang",
+    emblemsText:
+      "Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours. " +
+      "Plus le rang est haut, plus l'emblème est orné et animé. Choisis celui affiché sur " +
+      "ta licence dans « Titres, emblèmes et défis ». Les animations s'arrêtent si ton " +
+      "téléphone demande de réduire les animations.",
+    emblems: [
+      { term: "E · Acier brut", text: " : losange, croix X et 4 gemmes." },
+      { term: "D · Bronze", text: " : + cadre carré." },
+      { term: "C · Argent", text: " : + reflet argenté et lévitation douce." },
+      {
+        term: "B · Platine azur",
+        text: " : + croix renforcée et orbite d'aura cyan qui gravite.",
+      },
+      {
+        term: "A · Or et rubis",
+        text: " : + couronne de laurier, orbite rapide et gemmes qui scintillent.",
+      },
+      {
+        term: "S · Or royal",
+        text: " : + double orbite inversée et étincelles d'aura violette.",
+      },
+    ],
     challengesText:
       "Les 12 défis de l'Association se débloquent tout seuls quand tu les réussis, et " +
       "restent débloqués. Retrouve-les dans « Titres, emblèmes et défis », sur ta licence.",

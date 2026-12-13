@@ -570,6 +570,29 @@ const en = {
         text: ": ★★, every main lift at its goal and rank S.",
       },
     ],
+    emblemsTitle: "Rank emblems",
+    emblemsText:
+      "Each rank you reach unlocks its emblem (and the ones below), forever. The higher " +
+      "the rank, the richer and more animated the emblem. Pick the one shown on your " +
+      'license in "Titles, emblems & challenges". Animations stop if your phone asks ' +
+      "for reduced motion.",
+    emblems: [
+      { term: "E · Raw steel", text: ": diamond, X cross and 4 gems." },
+      { term: "D · Bronze", text: ": + square frame." },
+      { term: "C · Silver", text: ": + silver sheen and gentle floating." },
+      {
+        term: "B · Azure platinum",
+        text: ": + stronger cross and an orbiting cyan aura.",
+      },
+      {
+        term: "A · Gold & ruby",
+        text: ": + laurel crown, faster orbit and twinkling gems.",
+      },
+      {
+        term: "S · Royal gold",
+        text: ": + reversed double orbit and violet aura sparks.",
+      },
+    ],
     challengesText:
       "The 12 Association challenges unlock by themselves when you complete them, and " +
       'stay unlocked. Find them in "Titles, emblems & challenges", on your license.',

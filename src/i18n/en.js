@@ -11,6 +11,123 @@ const en = {
     label: "Main navigation",
     dashboard: "Dashboard",
     training: "Training",
+    account: "Account",
+    login: "Log in",
+    menu: "Menu",
+  },
+  // Account (optional): log in, sign up, forgotten password
+  account: {
+    title: "My account",
+    intro:
+      "An account is optional: without one, the app works as before and everything stays saved on this device.",
+    modeLabel: "Log in or create an account",
+    loginTab: "Log in",
+    signupTab: "Create an account",
+    email: "Email",
+    password: "Password",
+    confirmPassword: "Confirm password",
+    passwordHint:
+      "At least 8 characters. A short sentence that's easy to remember works great.",
+    show: "Show password",
+    hide: "Hide password",
+    loginSubmit: "Log in",
+    signupSubmit: "Create my account",
+    sending: "Sending…",
+    waking:
+      "The server is waking up (it sleeps when nobody uses it): this can take up to 30 seconds…",
+    forgotLink: "Forgot your password?",
+    backToLogin: "Back to log in",
+    signedInAs: "Logged in as",
+    localNote: "Your planning and your license stay saved on this device.",
+    logout: "Log out",
+    passwordChanged: "Password changed: you're logged in.",
+    // What an account brings ("Soon" = still being built)
+    benefits: {
+      title: "With an account",
+      ranking: "Show up in the ranking and compare yourself with other Hunters",
+      sync: "Find your profile and planning on any device",
+      monthlyChallenge: "Take on the monthly challenge to earn experience",
+      monthlyRanking: "Climb the monthly ranking with your experience",
+      faceId: "Log in with a glance using Face ID or your fingerprint",
+      soon: "Soon",
+    },
+    // Face ID / fingerprint / Windows Hello (passkeys)
+    passkey: {
+      loginButton: "Log in with Face ID / fingerprint",
+      toggle: "Turn on Face ID / fingerprint on this device",
+      toggleHint:
+        "To log in without a password next time. Your face and fingerprint never leave your phone.",
+      activating: "Turning on Face ID…",
+      activated:
+        "Face ID is on: next time, log in with a glance or your fingerprint.",
+      notActivated:
+        "You're logged in, but Face ID wasn't turned on. You can try again with the switch next time you log in.",
+      sectionTitle: "Face ID / fingerprint",
+      activeHere: "On for this device.",
+      devices: "Registered devices",
+      unnamedDevice: "Device",
+      addedOn: "added on {date}",
+      remove: "Remove",
+      confirmRemove:
+        "Remove this device? It won't be able to log in with Face ID anymore.",
+    },
+    deleted:
+      "Your account has been deleted from the server. Your data stays on this device.",
+    delete: {
+      title: "Delete my account",
+      intro:
+        "Your account (email, password, Face ID devices) will be erased from the server for good. Your planning and your license stay on this device.",
+      submit: "Delete for good",
+      confirm: "Delete your account for good? This can't be undone.",
+    },
+    forgot: {
+      title: "Forgotten password",
+      intro:
+        "Enter your account's email: you'll get a link to choose a new password.",
+      submit: "Send me the link",
+      sent: "If an account exists for {email}, an email is on its way. The link is valid for 1 hour. Remember to check your spam folder.",
+    },
+    reset: {
+      title: "New password",
+      intro: "Choose your new password. You'll be logged in right after.",
+      newPassword: "New password",
+      submit: "Change password",
+      missing:
+        "This link is incomplete. Open the link from the email, or ask for a new one.",
+      newLink: "Ask for a new link",
+    },
+    errors: {
+      offline: "You're offline. Reconnect to the internet, then try again.",
+      network: "Can't reach the server. Try again in a moment.",
+      timeout:
+        "The server is taking too long to answer. Try again in a moment.",
+      invalidEmail: "This email isn't valid.",
+      passwordTooShort: "The password must be at least 8 characters long.",
+      passwordTooLong:
+        "The password is too long (72 characters max, fewer with accents or emojis).",
+      passwordsDiffer: "The two passwords don't match.",
+      emailTaken:
+        "An account already exists with this email. Log in, or use “Forgot your password?”.",
+      invalidCredentials: "Wrong email or password.",
+      wrongPassword: "Wrong password.",
+      invalidResetLink:
+        "This link is no longer valid (expired or already used). Ask for a new link.",
+      tooManyAttempts:
+        "Too many attempts. Wait 15 minutes before trying again.",
+      emailUnavailable: "Sending emails isn't available yet. Try again later.",
+      unauthorized: "Your session has expired. Log in again.",
+      serverError: "The server ran into a problem. Try again in a moment.",
+      unknown: "Something went wrong. Try again.",
+      passkeyCancelled: "Face ID was cancelled.",
+      passkeyExists: "Face ID is already on for this device.",
+      passkeyFailed: "Face ID didn't work on this device.",
+      passkeyRejected: "The server refused this Face ID key. Try again.",
+      passkeyTaken: "This Face ID key is already linked to another account.",
+      unknownPasskey:
+        "This Face ID key doesn't match any account (deleted?). Log in with your email and password.",
+      tooManyPasskeys:
+        "Too many registered devices (10 max). Remove one first.",
+    },
   },
   theme: {
     dark: "Dark mode",
@@ -66,7 +183,7 @@ const en = {
     projectTitle: "The project",
     project: [
       "Aura Training is a personal, ad-free and non-commercial project. It is designed for phones first and can be installed like an app.",
-      "Your data (profile, planning, photo) stays in your browser: there is no account and no server.",
+      "Your data (profile, planning, photo) stays in your browser. An account is optional and only keeps your email and encrypted password.",
     ],
     contactTitle: "An idea, a bug?",
     contact:
@@ -126,7 +243,7 @@ const en = {
     privacy: {
       title: "Privacy and personal data (GDPR)",
       intro:
-        "In short: your data stays on your device. Aura Training has no account, no server and no database: the publisher does not see, collect or sell any of your information. Only anonymous usage statistics are counted, and you can refuse them (at the bottom of this page).",
+        "In short: your training data stays on your device. An account is optional: if you create one, only your email and your (encrypted) password are saved on the Aura Training server. The publisher does not sell any of your information. Only anonymous usage statistics are counted, and you can refuse them (at the bottom of this page).",
       sections: [
         {
           title: "Data controller",
@@ -151,6 +268,15 @@ const en = {
           ],
         },
         {
+          title: "Account (optional)",
+          paragraphs: [
+            "If you create an account, the Aura Training server saves: your email, your password encrypted with bcrypt (nobody can read it back, not even the publisher) and the account creation date. If you turn on Face ID or fingerprint, it also keeps your device's public key: your face and fingerprint never leave your phone.",
+            'Your email is only used to log you in and to send you the "Forgot your password?" link. No newsletter, no ads.',
+            "Your planning, profile and photo are not sent to the server: they stay on your device.",
+            "Legal basis: providing the service you ask for by creating an account (article 6.1.b of the GDPR). On your device, the login is kept in local storage for 30 days at most.",
+          ],
+        },
+        {
           title: "Cookies and analytics",
           paragraphs: [
             "No cookies, no ads, no advertising trackers.",
@@ -164,6 +290,8 @@ const en = {
           paragraphs: [
             "Statistics: Umami Software, Inc. (Umami Cloud service) receives the anonymous counters described above. See its policy: https://umami.is/privacy",
             'Problem report (only if you use it): the "Report a problem" link opens GitHub, where you write your own message with your GitHub account. The message is pre-filled with the page and browser type, which you can delete before sending.',
+            "Account (only if you create one): the server is hosted by Render (Render Services, Inc., Frankfurt data center, Germany) and the database by MongoDB Atlas (MongoDB, Inc., data center in Europe). See their policies: https://render.com/privacy and https://www.mongodb.com/legal/privacy/privacy-policy",
+            '"Forgot your password?" email (only if you ask for it): it is sent by Brevo (Sendinblue SAS, France), which receives your email address to do so. See its policy: https://www.brevo.com/legal/privacypolicy/',
             "Hosting: like any website, GitHub Pages receives technical data (IP address, browser) to serve pages and keep them secure. See GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Google Sheets import (only if you use it): your browser downloads your sheet directly from Google, which then receives your IP address. See Google's policy: https://policies.google.com/privacy",
             "PDF or photo import (only if you use it): the file is read on your device and never sent anywhere. The first time, the photo reading tool (Tesseract) is downloaded from jsDelivr, which then receives your IP address. See its policy: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net",
@@ -174,12 +302,14 @@ const en = {
           title: "Retention",
           paragraphs: [
             "Your data stays on your device until you delete it. Safari may delete the data of a site that is not installed after 7 days without a visit.",
+            'Account: kept on the server until you delete it. A "Forgot your password?" link expires after 1 hour.',
           ],
         },
         {
           title: "Your rights",
           paragraphs: [
             "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
+            'Account: the Account page shows your email; "Delete my account" erases it from the server for good, with everything it holds.',
             "For any question, contact the publisher (see above). You can also file a complaint with the CNIL, the French data protection authority: https://www.cnil.fr",
           ],
         },
@@ -233,7 +363,7 @@ const en = {
         points: [
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
           "Your license gathers your photo, info, records and rank.",
-          "Your data stays on your device: no account, no server.",
+          "Your data stays on your device: no account needed.",
         ],
       },
       planning: {
@@ -635,6 +765,14 @@ const en = {
   stats: {
     title: "Tracker stats",
     auraType: "Aura type",
+    // Stats block tabs on phones
+    tabs: {
+      label: "Stats sections",
+      aura: "Aura",
+      pillars: "Pillars",
+      lifts: "Lifts",
+    },
+    typesDetail: "All 6 types in detail",
     auraLevel: "Aura level {n} · rank {rank}",
     efficiency: "eff. {n}%",
     principles: "The 4 Pillars of Aura",

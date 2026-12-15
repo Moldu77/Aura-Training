@@ -9,6 +9,127 @@ const fr = {
     label: "Navigation principale",
     dashboard: "Dashboard",
     training: "Training",
+    account: "Compte",
+    login: "Connexion",
+    menu: "Menu",
+  },
+  // Compte (facultatif) : connexion, inscription, mot de passe oublié
+  account: {
+    title: "Mon compte",
+    intro:
+      "Le compte est facultatif : sans compte, l'app marche comme avant et tout reste enregistré sur cet appareil.",
+    modeLabel: "Se connecter ou créer un compte",
+    loginTab: "Se connecter",
+    signupTab: "Créer un compte",
+    email: "Email",
+    password: "Mot de passe",
+    confirmPassword: "Confirme le mot de passe",
+    passwordHint:
+      "8 caractères minimum. Une petite phrase facile à retenir marche très bien.",
+    show: "Afficher le mot de passe",
+    hide: "Masquer le mot de passe",
+    loginSubmit: "Se connecter",
+    signupSubmit: "Créer mon compte",
+    sending: "Envoi…",
+    waking:
+      "Le serveur se réveille (il dort quand personne ne s'en sert) : ça peut prendre jusqu'à 30 secondes…",
+    forgotLink: "Mot de passe oublié ?",
+    backToLogin: "Retour à la connexion",
+    signedInAs: "Connecté avec",
+    localNote:
+      "Ton planning et ta licence restent enregistrés sur cet appareil.",
+    logout: "Se déconnecter",
+    passwordChanged: "Mot de passe changé : tu es connecté.",
+    // Ce que le compte apporte (« Bientôt » = encore en préparation)
+    benefits: {
+      title: "Avec un compte",
+      ranking: "Apparais dans le classement et compare-toi aux autres Hunters",
+      sync: "Retrouve ton profil et ton planning sur n'importe quel appareil",
+      monthlyChallenge: "Relève le défi mensuel pour gagner de l'expérience",
+      monthlyRanking:
+        "Grimpe dans le classement du mois grâce à ton expérience",
+      faceId: "Connecte-toi d'un regard avec Face ID ou ton empreinte",
+      soon: "Bientôt",
+    },
+    // Face ID / empreinte / Windows Hello (passkeys)
+    passkey: {
+      loginButton: "Connexion par Face ID / empreinte",
+      toggle: "Activer Face ID / l'empreinte sur cet appareil",
+      toggleHint:
+        "Pour te connecter ensuite sans mot de passe. Ton visage et ton empreinte ne quittent jamais ton téléphone.",
+      activating: "Activation de Face ID…",
+      activated:
+        "Face ID est activé : la prochaine fois, connecte-toi d'un regard ou avec ton empreinte.",
+      notActivated:
+        "Tu es connecté, mais Face ID n'a pas été activé. Tu pourras réessayer à ta prochaine connexion avec l'interrupteur.",
+      sectionTitle: "Face ID / empreinte",
+      activeHere: "Activé sur cet appareil.",
+      devices: "Appareils enregistrés",
+      unnamedDevice: "Appareil",
+      addedOn: "ajouté le {date}",
+      remove: "Retirer",
+      confirmRemove:
+        "Retirer cet appareil ? Il ne pourra plus se connecter avec Face ID.",
+    },
+    deleted:
+      "Ton compte a été supprimé du serveur. Tes données restent sur cet appareil.",
+    delete: {
+      title: "Supprimer mon compte",
+      intro:
+        "Ton compte (email, mot de passe, appareils Face ID) sera effacé du serveur pour de bon. Ton planning et ta licence restent sur cet appareil.",
+      submit: "Supprimer définitivement",
+      confirm:
+        "Supprimer ton compte pour de bon ? Impossible de revenir en arrière.",
+    },
+    forgot: {
+      title: "Mot de passe oublié",
+      intro:
+        "Indique l'email de ton compte : tu vas recevoir un lien pour choisir un nouveau mot de passe.",
+      submit: "Recevoir le lien",
+      sent: "Si un compte existe avec {email}, un email vient de partir. Le lien est valable 1 heure. Pense à regarder dans les spams.",
+    },
+    reset: {
+      title: "Nouveau mot de passe",
+      intro: "Choisis ton nouveau mot de passe. Tu seras connecté juste après.",
+      newPassword: "Nouveau mot de passe",
+      submit: "Changer le mot de passe",
+      missing:
+        "Ce lien est incomplet. Ouvre le lien reçu par email, ou demande-en un nouveau.",
+      newLink: "Demander un nouveau lien",
+    },
+    errors: {
+      offline: "Tu es hors ligne. Reconnecte-toi à internet, puis réessaie.",
+      network: "Impossible de joindre le serveur. Réessaie dans un instant.",
+      timeout:
+        "Le serveur met trop de temps à répondre. Réessaie dans un instant.",
+      invalidEmail: "Cet email n'est pas valide.",
+      passwordTooShort: "Le mot de passe doit faire au moins 8 caractères.",
+      passwordTooLong:
+        "Le mot de passe est trop long (72 caractères maximum, moins avec des accents ou des emojis).",
+      passwordsDiffer: "Les deux mots de passe ne sont pas identiques.",
+      emailTaken:
+        "Un compte existe déjà avec cet email. Connecte-toi, ou utilise « Mot de passe oublié ».",
+      invalidCredentials: "Email ou mot de passe incorrect.",
+      wrongPassword: "Mot de passe incorrect.",
+      invalidResetLink:
+        "Ce lien n'est plus valable (expiré ou déjà utilisé). Demande un nouveau lien.",
+      tooManyAttempts: "Trop d'essais. Attends 15 minutes avant de réessayer.",
+      emailUnavailable:
+        "L'envoi d'emails n'est pas encore disponible. Réessaie plus tard.",
+      unauthorized: "Ta session a expiré. Reconnecte-toi.",
+      serverError:
+        "Le serveur a rencontré un problème. Réessaie dans un instant.",
+      unknown: "Une erreur est survenue. Réessaie.",
+      passkeyCancelled: "Face ID a été annulé.",
+      passkeyExists: "Face ID est déjà activé sur cet appareil.",
+      passkeyFailed: "Face ID n'a pas fonctionné sur cet appareil.",
+      passkeyRejected: "Le serveur a refusé cette clé Face ID. Réessaie.",
+      passkeyTaken: "Cette clé Face ID est déjà liée à un autre compte.",
+      unknownPasskey:
+        "Cette clé Face ID ne correspond à aucun compte (supprimé ?). Connecte-toi avec ton email et ton mot de passe.",
+      tooManyPasskeys:
+        "Trop d'appareils enregistrés (10 au maximum). Retires-en un d'abord.",
+    },
   },
   theme: {
     dark: "Mode sombre",
@@ -64,7 +185,7 @@ const fr = {
     projectTitle: "Le projet",
     project: [
       "Aura Training est un projet personnel, sans publicité et non commercial. Il est conçu d'abord pour le téléphone et s'installe comme une application.",
-      "Tes données (profil, planning, photo) restent dans ton navigateur : il n'y a ni compte ni serveur.",
+      "Tes données (profil, planning, photo) restent dans ton navigateur. Le compte est facultatif et ne garde que ton email et ton mot de passe chiffré.",
     ],
     contactTitle: "Une idée, un bug ?",
     contact:
@@ -124,7 +245,7 @@ const fr = {
     privacy: {
       title: "Confidentialité et données personnelles (RGPD)",
       intro:
-        "En bref : tes données restent sur ton appareil. Aura Training n'a ni compte, ni serveur, ni base de données : l'éditeur ne voit, ne collecte et ne vend aucune de tes informations. Seules des statistiques anonymes d'utilisation sont comptées, et tu peux les refuser (en bas de cette page).",
+        "En bref : tes données d'entraînement restent sur ton appareil. Le compte est facultatif : si tu en crées un, seuls ton email et ton mot de passe (chiffré) sont enregistrés sur le serveur d'Aura Training. L'éditeur ne vend aucune de tes informations. Seules des statistiques anonymes d'utilisation sont comptées, et tu peux les refuser (en bas de cette page).",
       sections: [
         {
           title: "Responsable du traitement",
@@ -149,6 +270,15 @@ const fr = {
           ],
         },
         {
+          title: "Compte (facultatif)",
+          paragraphs: [
+            "Si tu crées un compte, le serveur d'Aura Training enregistre : ton email, ton mot de passe chiffré avec bcrypt (personne ne peut le relire, pas même l'éditeur) et la date de création du compte. Si tu actives Face ID ou l'empreinte, il garde aussi la clé publique de ton appareil : ton visage et ton empreinte ne quittent jamais ton téléphone.",
+            "Ton email sert uniquement à te connecter et à t'envoyer le lien « Mot de passe oublié ». Aucune newsletter, aucune publicité.",
+            "Ton planning, ton profil et ta photo ne sont pas envoyés au serveur : ils restent sur ton appareil.",
+            "Base légale : l'exécution du service que tu demandes en créant un compte (article 6.1.b du RGPD). Sur ton appareil, la connexion est gardée dans le stockage local pendant 30 jours au plus.",
+          ],
+        },
+        {
           title: "Cookies et mesure d'audience",
           paragraphs: [
             "Aucun cookie, aucune publicité, aucun traceur publicitaire.",
@@ -162,6 +292,8 @@ const fr = {
           paragraphs: [
             "Statistiques : Umami Software, Inc. (service Umami Cloud) reçoit les compteurs anonymes décrits plus haut. Voir sa politique : https://umami.is/privacy",
             "Signalement d'un problème (seulement si tu l'utilises) : le lien « Signaler un problème » ouvre GitHub, où tu écris toi-même ton message avec ton compte GitHub. Le message est prérempli avec la page et le type de navigateur, que tu peux effacer avant d'envoyer.",
+            "Compte (seulement si tu en crées un) : le serveur est hébergé par Render (Render Services, Inc., centre de données de Francfort, Allemagne) et la base de données par MongoDB Atlas (MongoDB, Inc., centre de données en Europe). Voir leurs politiques : https://render.com/privacy et https://www.mongodb.com/legal/privacy/privacy-policy",
+            "Email « Mot de passe oublié » (seulement si tu le demandes) : il est envoyé par Brevo (Sendinblue SAS, France), qui reçoit ton adresse email pour cela. Voir sa politique : https://www.brevo.com/legal/privacypolicy/",
             "Hébergement : comme tout site, GitHub Pages reçoit des données techniques (adresse IP, navigateur) pour afficher les pages et assurer la sécurité. Voir la politique de GitHub : https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Import Google Sheets (seulement si tu l'utilises) : ton navigateur télécharge directement ton tableur depuis Google, qui reçoit alors ton adresse IP. Voir la politique de Google : https://policies.google.com/privacy",
             "Import d'un PDF ou d'une photo (seulement si tu l'utilises) : le fichier est lu sur ton appareil et n'est envoyé nulle part. La première fois, l'outil de lecture des photos (Tesseract) est téléchargé depuis jsDelivr, qui reçoit alors ton adresse IP. Voir sa politique : https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net",
@@ -172,12 +304,14 @@ const fr = {
           title: "Durée de conservation",
           paragraphs: [
             "Tes données restent sur ton appareil tant que tu ne les effaces pas. Safari peut effacer celles d'un site non installé après 7 jours sans visite.",
+            "Compte : gardé sur le serveur tant que tu ne le supprimes pas. Un lien « Mot de passe oublié » expire au bout d'1 heure.",
           ],
         },
         {
           title: "Tes droits",
           paragraphs: [
             "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
+            "Compte : la page Compte affiche ton email ; « Supprimer mon compte » l'efface du serveur pour de bon, avec tout ce qu'il contient.",
             "Pour toute question, contacte l'éditeur (voir plus haut). Tu peux aussi adresser une réclamation à la CNIL : https://www.cnil.fr",
           ],
         },
@@ -231,7 +365,7 @@ const fr = {
         points: [
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
           "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
-          "Tes données restent sur ton appareil : pas de compte, pas de serveur.",
+          "Tes données restent sur ton appareil : pas besoin de compte.",
         ],
       },
       planning: {
@@ -635,6 +769,14 @@ const fr = {
   stats: {
     title: "Stats du Traqueur",
     auraType: "Type d'aura",
+    // Onglets du bloc sur téléphone
+    tabs: {
+      label: "Parties des stats",
+      aura: "Aura",
+      pillars: "Piliers",
+      lifts: "Mouvements",
+    },
+    typesDetail: "Détail des 6 types",
     auraLevel: "Niveau d'aura {n} · rang {rank}",
     efficiency: "eff. {n}%",
     principles: "Les 4 Piliers de l'Aura",

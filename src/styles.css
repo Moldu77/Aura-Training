@@ -201,9 +201,25 @@ body.modal-open {
   border-bottom: 4px solid var(--ink);
 }
 
+/* Menu des pages (Dashboard, Training, Compte).
+   Téléphone : replié derrière le bouton hamburger (.menu-toggle), et déplié
+   en colonne sous les réglages, sur toute la largeur.
+   Ordinateur (720 px et plus) : toujours affiché, en ligne sous le titre. */
+.main-menu {
+  display: none;
+  order: 3; /* sous la ligne langue / thème / hamburger */
+  width: 100%;
+  max-width: 360px;
+}
+
+.main-menu.is-open {
+  display: block;
+}
+
 .site-header ul {
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -213,6 +229,7 @@ body.modal-open {
   /* 44 px de haut : confortable au doigt */
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 14px;
   font-weight: 700;
@@ -222,6 +239,93 @@ body.modal-open {
   color: #fff;
   text-decoration: none;
   border: 2px solid transparent;
+}
+
+/* Bouton hamburger : trois traits, qui deviennent une croix quand le menu est ouvert */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.2s ease;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before {
+  top: -6px;
+}
+
+.menu-icon::after {
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon::before,
+  .menu-icon::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-menu {
+    display: block;
+    order: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .site-header ul {
+    flex-direction: row;
+    gap: 8px;
+  }
 }
 
 /* Page affichée (NavLink ajoute aria-current="page") : case pleine */
@@ -2551,6 +2655,43 @@ button:focus-visible,
   transform: translateX(-50%) rotate(45deg);
 }
 
+/* Téléphone : tableau des 6 types replié sous l'hexagone */
+.nen-details {
+  margin-top: 8px;
+  text-align: left;
+}
+
+.nen-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Flèche qui montre que la partie s'ouvre (display: flex retire celle du navigateur) */
+.nen-details summary::before {
+  content: "▸";
+  margin-right: 8px;
+}
+
+.nen-details[open] summary::before {
+  content: "▾";
+}
+
+/* Onglets des stats (téléphone) : sous le titre du bloc */
+.stats-tabs {
+  margin: 14px 0 0;
+}
+
+/* Partie « Piliers » ou « Mouvements » juste sous les onglets : moins d'espace */
+.stats-tabs + h3 {
+  margin-top: 20px;
+}
+
 .nen-type-list {
   margin: 12px 0 0;
   padding: 0;
@@ -2954,6 +3095,72 @@ button:focus-visible,
   }
 }
 
+/* Licence du dashboard sur téléphone (moins de 640 px) : plus serrée, pour voir
+   les stats sans trop défiler.
+   - infos sur 2 lignes : pseudo + discipline, puis âge, taille, poids
+   - les deux boutons côte à côte */
+.card-compact .card-side {
+  margin-bottom: 12px;
+}
+
+.card-compact .card-infos {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* Records sur deux colonnes, même sur les plus petits téléphones (320 px) */
+.card-compact .card-pr {
+  grid-template-columns: 1fr 1fr;
+}
+
+.card-compact .card-infos,
+.card-compact .card-pr {
+  gap: 6px 12px;
+}
+
+.card-compact .card-infos div,
+.card-compact .card-pr div {
+  padding-bottom: 4px;
+}
+
+.card-compact .card-infos dd {
+  overflow-wrap: anywhere; /* pseudo long : passe à la ligne */
+}
+
+.card-compact .card-info-pseudo {
+  order: 1;
+  grid-column: span 3;
+}
+
+.card-compact .card-info-discipline {
+  order: 2;
+  grid-column: span 3;
+}
+
+.card-compact .card-info-age,
+.card-compact .card-info-height,
+.card-compact .card-info-weight {
+  order: 3;
+  grid-column: span 2;
+}
+
+.card-compact h3 {
+  margin: 12px 0 6px;
+}
+
+.card-compact .card-actions {
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-compact .card-actions button {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
 /* Tablettes et plus (640px et plus) : carte à l'horizontale,
    photo à gauche, infos à droite, comme une vraie licence */
 @media (min-width: 640px) {
@@ -3028,6 +3235,51 @@ button:focus-visible,
 
   .card-actions {
     margin-top: 20px;
+  }
+
+  /* Licence du dashboard : on retrouve la mise en page normale */
+  .card-compact .card-infos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card-compact .card-infos,
+  .card-compact .card-pr {
+    gap: 10px 16px;
+  }
+
+  .card-compact .card-infos div,
+  .card-compact .card-pr div {
+    padding-bottom: 6px;
+  }
+
+  .card-compact .card-infos > div {
+    order: 0;
+    grid-column: auto;
+  }
+
+  .card-compact h3 {
+    margin: 20px 0 12px;
+  }
+
+  .card-compact .card-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .card-compact .card-actions button {
+    flex: none;
+    min-height: 0;
+    font-size: inherit;
+    letter-spacing: 0.05em;
+  }
+
+  .card-compact .card-actions .btn-edit-profile {
+    padding: 10px;
+  }
+
+  .card-compact .card-actions .btn-titles {
+    padding: 9px;
   }
 }
 
@@ -5029,6 +5281,456 @@ button:focus-visible,
   content: "";
   position: absolute;
   inset: -10px;
+}
+
+/* ===== Compte : connexion, inscription, mot de passe oublié ===== */
+/* Pages étroites : un formulaire se lit mieux sur une colonne courte */
+.account-page {
+  max-width: 460px;
+}
+
+/* Lien « Retour » sur sa propre ligne, au-dessus du titre */
+.account-page .legal-back {
+  display: flex;
+  gap: 4px; /* espace après la flèche (supprimé par flex sinon) */
+}
+
+.account-intro {
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Onglets en cases côte à côte : « Se connecter / Créer un compte » (page
+   Compte) et « Aura / Piliers / Mouvements » (stats du dashboard, téléphone) */
+.auth-tabs,
+.stats-tabs {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin-bottom: 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.auth-tabs button,
+.stats-tabs button {
+  min-height: 44px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--field-bg);
+  border: none;
+  cursor: pointer;
+}
+
+.auth-tabs button + button,
+.stats-tabs button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.auth-tabs button[aria-pressed="true"],
+.stats-tabs button[aria-pressed="true"] {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.auth-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 16px; /* 16px : l'iPhone ne zoome pas sur le champ */
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.auth-field input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+  outline: none;
+}
+
+.auth-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Mot de passe : le bouton « œil » est posé dans le champ, à droite */
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 100%;
+  font-size: 1.1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.auth-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Messages : vides = pas de place prise (le formulaire ne saute pas) */
+.auth-status {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.auth-status:empty,
+.account-page .form-error:empty {
+  display: none;
+}
+
+.auth-form .form-error {
+  margin: 0;
+}
+
+.auth-success {
+  padding: 12px 14px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel-bg));
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* Bouton principal : pleine largeur, couleur d'accent */
+.btn-auth-submit {
+  min-height: 48px;
+  margin-top: 4px;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.btn-auth-submit:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.auth-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 0; /* zone de toucher confortable */
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Lien en forme de bouton (« Demander un nouveau lien ») */
+.auth-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.account-signed-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.account-email {
+  margin: 0;
+  overflow-wrap: anywhere; /* long email : passe à la ligne sur téléphone */
+}
+
+/* « Supprimer mon compte » : replié, séparé du reste par un trait */
+.account-delete {
+  align-self: stretch;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--field-border);
+}
+
+.account-delete summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+/* Flèche qui montre que la partie s'ouvre (display: flex retire celle du navigateur) */
+.account-delete summary::before {
+  content: "▸";
+  margin-right: 8px;
+}
+
+.account-delete[open] summary::before {
+  content: "▾";
+}
+
+.account-delete .auth-form {
+  margin-top: 8px;
+}
+
+/* Avantages du compte : liste avec icône, badge « Bientôt » pour ce qui arrive */
+.account-benefits {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--field-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.account-page .account-benefits h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.account-benefits ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.account-benefits li {
+  display: flex;
+  gap: 10px;
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  width: 1.4em;
+  text-align: center;
+}
+
+.badge-soon {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  color: var(--on-ink);
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+/* Liens sous le formulaire de connexion : « Mot de passe oublié » et Face ID */
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin-top: 8px;
+}
+
+.auth-links .auth-link {
+  margin-top: 0;
+}
+
+/* Face ID : proposé discrètement, comme un lien (connexion et activation) */
+.btn-passkey {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .btn-passkey:hover:not(:disabled) {
+    color: var(--ink);
+  }
+}
+
+.btn-passkey:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Interrupteur discret (petit rail, sans cadre) : « Activer Face ID » */
+.switch-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px; /* toute la ligne se touche */
+  cursor: pointer;
+}
+
+/* La vraie case reste là (clavier, lecteurs d'écran) mais invisible, posée sur tout le bloc */
+.switch-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 22px;
+  background: var(--field-border);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+/* Le rond qui glisse */
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.switch-field input:checked + .switch-track {
+  background: var(--accent);
+}
+
+.switch-field input:checked + .switch-track::after {
+  transform: translateX(14px);
+}
+
+.switch-field input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-track::after {
+    transition: none;
+  }
+}
+
+.switch-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Message « connecté, mais Face ID pas activé » */
+.auth-warning {
+  padding: 12px 14px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--danger) 10%, var(--panel-bg));
+  border-left: 4px solid var(--danger);
+  border-radius: var(--radius);
+}
+
+/* Partie « Face ID / empreinte » du compte connecté */
+.passkey-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--field-border);
+}
+
+.account-page .passkey-section h3 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+
+.passkey-section h4 {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+
+.passkey-active {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.passkey-list {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passkey-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--field-border);
+}
+
+.passkey-list .btn-link {
+  min-height: 44px;
+  font-size: 0.85rem;
 }
 
 /* ===== Page « À propos » ===== */

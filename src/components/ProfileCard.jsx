@@ -33,7 +33,10 @@ export default function ProfileCard({
   return (
     <article
       id="profile"
-      className={"card-presentation" + (profile.photo ? " has-photo" : "")}
+      // card-compact : version plus serrée sur téléphone (voir styles.css)
+      className={
+        "card-presentation card-compact" + (profile.photo ? " has-photo" : "")
+      }
       aria-labelledby="card-title"
     >
       <h2 id="card-title" className="visually-hidden">
@@ -82,7 +85,7 @@ export default function ProfileCard({
 
       <dl className="card-infos">
         {infos.map(([key, value]) => (
-          <div key={key}>
+          <div key={key} className={"card-info-" + key}>
             <dt>{t("profileCard." + key)}</dt>
             <dd>{value || "—"}</dd>
           </div>

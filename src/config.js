@@ -252,6 +252,27 @@ export const STORAGE_KEYS = {
   welcomeHidden: "dashboard-training-welcome-hidden",
   // true = statut secret « Président de l'Association » activé sur cet appareil
   admin: "dashboard-training-admin",
+  // compte connecté sur cet appareil : { token, user } (null = pas connecté)
+  account: "dashboard-training-account",
+  // comptes qui ont activé Face ID / l'empreinte SUR CET APPAREIL : [id, …]
+  // (pour ne plus proposer l'activation, et l'afficher « activé » dans le compte)
+  passkeys: "dashboard-training-passkeys",
+};
+
+// Adresse du serveur (API) pour les comptes. En local, on peut viser un serveur
+// lancé sur le PC avec VITE_API_URL=http://localhost:3000/api dans .env.local
+export const API_URL =
+  import.meta.env.VITE_API_URL || "https://aura-training-api.onrender.com/api";
+
+// Longueur minimum d'un mot de passe (même règle que le serveur)
+export const PASSWORD_MIN_LENGTH = 8;
+
+// Adresses des pages du compte. « reset » doit rester identique à celle du lien
+// envoyé par email par le serveur (routes/auth.js du dépôt Aura-Training-API).
+export const ACCOUNT_PATHS = {
+  account: "/compte",
+  forgot: "/mot-de-passe-oublie",
+  reset: "/reinitialiser-mot-de-passe",
 };
 
 // Photo de profil : carré de 1080 px au maximum, en JPEG qualité 0,9.

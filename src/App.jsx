@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
   Navigate,
@@ -21,7 +21,11 @@ import AdminCodeModal from "./components/AdminCodeModal.jsx";
 import StoryShareModal from "./components/StoryShareModal.jsx";
 import LegalPage, { LEGAL_PAGES } from "./components/LegalPage.jsx";
 import AboutPage, { ABOUT_PATH } from "./components/AboutPage.jsx";
-import { STORAGE_KEYS } from "./config.js";
+import AccountPage from "./components/AccountPage.jsx";
+import ForgotPasswordPage from "./components/ForgotPasswordPage.jsx";
+import ResetPasswordPage from "./components/ResetPasswordPage.jsx";
+import { ACCOUNT_PATHS, STORAGE_KEYS } from "./config.js";
+import { repairAccount } from "./utils/api.js";
 import { buildIssueUrl } from "./utils/issue.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { LanguageContext } from "./hooks/useTranslation.js";
@@ -91,6 +95,23 @@ export default function App() {
   );
   // Menu Dashboard / Training : caché pendant le guide (et tant qu'il n'est pas fini)
   const showNav = welcomeHidden && !isOnboarding;
+  // Menu hamburger ouvert ? (téléphone seulement : sur ordinateur, le menu est
+  // toujours affiché et le bouton caché)
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+
+  // Touche Échap : referme le menu et remet le focus sur le bouton
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    function handleKey(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [menuOpen]);
   // Statut secret du créateur (« Président de l'Association ») : purement visuel.
   // 7 touches rapides sur l'emblème de la licence : demande le code secret pour
   // l'activer, ou le désactive directement s'il est déjà actif.
@@ -102,6 +123,20 @@ export default function App() {
   const [adminCodeOpen, setAdminCodeOpen] = useState(false);
   // Partage en Story : { day, dayIndex } du jour terminé à partager, sinon null
   const [storyDay, setStoryDay] = useState(null);
+  // Compte connecté sur cet appareil : { token, user }, ou null (facultatif :
+  // sans compte, l'app marche comme avant)
+  const [account, setAccount] = useLocalStorage(
+    STORAGE_KEYS.account,
+    () => null,
+    repairAccount,
+  );
+  // useCallback : mêmes fonctions à chaque affichage (la page Compte s'en sert
+  // dans un useEffect, qui sinon se relancerait sans fin)
+  const handleLogin = useCallback(
+    (session) => setAccount({ token: session.token, user: session.user }),
+    [setAccount],
+  );
+  const handleLogout = useCallback(() => setAccount(null), [setAccount]);
 
   function handleSecretGesture() {
     if (isAdmin) {
@@ -276,15 +311,30 @@ export default function App() {
     <LanguageContext.Provider value={translation}>
       <header className="site-header">
         <h1>Aura Training</h1>
-        {/* Menu des pages : caché pendant le guide de bienvenue */}
+        {/* Menu des pages : caché pendant le guide de bienvenue.
+            Sur téléphone, replié derrière le bouton hamburger (voir plus bas) ;
+            un lien touché le referme. */}
         {showNav && (
-          <nav aria-label={t("nav.label")}>
+          <nav
+            id="main-menu"
+            className={"main-menu" + (menuOpen ? " is-open" : "")}
+            aria-label={t("nav.label")}
+            onClick={(event) => {
+              if (event.target.closest("a")) setMenuOpen(false);
+            }}
+          >
             <ul>
               <li>
                 <NavLink to={DASHBOARD_PATH}>{t("nav.dashboard")}</NavLink>
               </li>
               <li>
                 <NavLink to={TRAINING_PATH}>{t("nav.training")}</NavLink>
+              </li>
+              <li>
+                {/* « Compte » si connecté, sinon « Connexion » */}
+                <NavLink to={ACCOUNT_PATHS.account}>
+                  {t(account ? "nav.account" : "nav.login")}
+                </NavLink>
               </li>
             </ul>
           </nav>
@@ -293,6 +343,20 @@ export default function App() {
           <LanguageSwitch />
           <ThemeToggle theme={theme} onChange={setTheme} />
           <InstallButton />
+          {/* Bouton hamburger (téléphone seulement, caché en CSS à 720 px et plus) */}
+          {showNav && (
+            <button
+              type="button"
+              ref={menuButton}
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="main-menu"
+              aria-label={t("nav.menu")}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span className="menu-icon" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </header>
 
@@ -420,6 +484,24 @@ export default function App() {
             element={<LegalPage page="privacy" />}
           />
           <Route path={ABOUT_PATH} element={<AboutPage />} />
+
+          {/* Compte (facultatif) : connexion, inscription, mot de passe oublié.
+              Accessibles sans avoir fini le guide : le lien de l'email doit marcher. */}
+          <Route
+            path={ACCOUNT_PATHS.account}
+            element={
+              <AccountPage
+                account={account}
+                onLogin={handleLogin}
+                onLogout={handleLogout}
+              />
+            }
+          />
+          <Route path={ACCOUNT_PATHS.forgot} element={<ForgotPasswordPage />} />
+          <Route
+            path={ACCOUNT_PATHS.reset}
+            element={<ResetPasswordPage onLogin={handleLogin} />}
+          />
           {/* Adresse inconnue : retour à l'accueil */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

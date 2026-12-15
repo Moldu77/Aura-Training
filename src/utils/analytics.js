@@ -57,6 +57,9 @@ export function loadAnalytics() {
   script.src = SCRIPT_URL;
   script.dataset.websiteId = WEBSITE_ID;
   script.dataset.doNotTrack = "true";
+  // La fin des adresses après « # » n'est jamais envoyée (elle peut contenir le
+  // secret du lien « mot de passe oublié »)
+  script.dataset.excludeHash = "true";
   script.addEventListener("load", sendWaiting);
   document.head.append(script);
 }

@@ -224,6 +224,7 @@ const fr = {
           title: "Hébergeur",
           paragraphs: [
             "Le site est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis : https://github.com",
+            "Les comptes (facultatifs) sont gérés par le serveur d'Aura Training, hébergé par Render Services, Inc., San Francisco, États-Unis (https://render.com), avec une base de données MongoDB Atlas de MongoDB, Inc., New York, États-Unis (https://www.mongodb.com).",
           ],
         },
         {
@@ -239,6 +240,7 @@ const fr = {
           paragraphs: [
             "Les stats, rangs et titres sont donnés à titre indicatif, pour te motiver. Ils ne remplacent pas l'avis d'un médecin ni d'un coach. Tu t'entraînes sous ta propre responsabilité : écoute ton corps et fais-toi accompagner si besoin.",
             "L'éditeur fait de son mieux pour que le site fonctionne et que ses informations soient justes, sans pouvoir le garantir. Il n'est pas responsable du contenu des sites externes vers lesquels pointent les liens.",
+            "Si tu crées un compte, garde ton mot de passe pour toi et choisis-en un que tu n'utilises nulle part ailleurs. Les fonctions annoncées « Bientôt » (classement, synchronisation, défis mensuels) sont en préparation : leur arrivée n'est pas garantie à une date précise.",
           ],
         },
       ],
@@ -266,14 +268,18 @@ const fr = {
         {
           title: "Où sont-elles enregistrées ?",
           paragraphs: [
-            "Uniquement dans le stockage local (localStorage) de ton navigateur, sur ton appareil. Elles ne sont jamais envoyées à l'éditeur. Elles sont propres à chaque appareil et navigateur.",
+            "Ton profil, ta photo et ton entraînement sont enregistrés uniquement dans le stockage local (localStorage) de ton navigateur, sur ton appareil. Ils ne sont jamais envoyés à l'éditeur et sont propres à chaque appareil et navigateur.",
+            "Seul ton compte, si tu en crées un, est enregistré sur un serveur (voir « Compte » plus bas).",
             "Ce stockage est nécessaire au fonctionnement de l'app : il ne demande donc pas de consentement (article 82 de la loi Informatique et Libertés).",
           ],
         },
         {
           title: "Compte (facultatif)",
           paragraphs: [
-            "Si tu crées un compte, le serveur d'Aura Training enregistre : ton email, ton mot de passe chiffré avec bcrypt (personne ne peut le relire, pas même l'éditeur) et la date de création du compte. Si tu actives Face ID ou l'empreinte, il garde aussi la clé publique de ton appareil : ton visage et ton empreinte ne quittent jamais ton téléphone.",
+            "Si tu crées un compte, le serveur d'Aura Training enregistre : ton email, ton mot de passe chiffré avec bcrypt (personne ne peut le relire, pas même l'éditeur), la date de création du compte et celle du dernier changement de mot de passe.",
+            "Si tu actives Face ID ou l'empreinte, il garde aussi, pour chaque appareil : sa clé publique, son nom (par exemple « iPhone »), la date d'ajout et celle de la dernière connexion. Ton visage et ton empreinte ne quittent jamais ton téléphone : c'est lui qui les vérifie.",
+            "Données temporaires : l'empreinte chiffrée d'un lien « Mot de passe oublié » (effacée après usage ou au bout d'1 heure) et les codes à usage unique de Face ID (effacés au bout de 5 minutes).",
+            "Sécurité : pour bloquer les tentatives de piratage, le serveur compte les essais de connexion par adresse IP. Ce compteur reste en mémoire 15 minutes au plus et n'est pas enregistré dans la base de données.",
             "Ton email sert uniquement à te connecter et à t'envoyer le lien « Mot de passe oublié ». Aucune newsletter, aucune publicité.",
             "Ton planning, ton profil et ta photo ne sont pas envoyés au serveur : ils restent sur ton appareil.",
             "Base légale : l'exécution du service que tu demandes en créant un compte (article 6.1.b du RGPD). Sur ton appareil, la connexion est gardée dans le stockage local pendant 30 jours au plus.",
@@ -293,7 +299,7 @@ const fr = {
           paragraphs: [
             "Statistiques : Umami Software, Inc. (service Umami Cloud) reçoit les compteurs anonymes décrits plus haut. Voir sa politique : https://umami.is/privacy",
             "Signalement d'un problème (seulement si tu l'utilises) : le lien « Signaler un problème » ouvre GitHub, où tu écris toi-même ton message avec ton compte GitHub. Le message est prérempli avec la page et le type de navigateur, que tu peux effacer avant d'envoyer.",
-            "Compte (seulement si tu en crées un) : le serveur est hébergé par Render (Render Services, Inc., centre de données de Francfort, Allemagne) et la base de données par MongoDB Atlas (MongoDB, Inc., centre de données en Europe). Voir leurs politiques : https://render.com/privacy et https://www.mongodb.com/legal/privacy/privacy-policy",
+            "Compte (seulement si tu en crées un) : le serveur est hébergé par Render (Render Services, Inc., centre de données de Francfort, Allemagne) et la base de données par MongoDB Atlas (MongoDB, Inc., centre de données en Europe). Ces deux sociétés sont américaines : elles s'engagent à protéger les données selon les règles européennes (clauses contractuelles types de la Commission européenne). Voir leurs politiques : https://render.com/privacy et https://www.mongodb.com/legal/privacy/privacy-policy",
             "Email « Mot de passe oublié » (seulement si tu le demandes) : il est envoyé par Brevo (Sendinblue SAS, France), qui reçoit ton adresse email pour cela. Voir sa politique : https://www.brevo.com/legal/privacypolicy/",
             "Hébergement : comme tout site, GitHub Pages reçoit des données techniques (adresse IP, navigateur) pour afficher les pages et assurer la sécurité. Voir la politique de GitHub : https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Import Google Sheets (seulement si tu l'utilises) : ton navigateur télécharge directement ton tableur depuis Google, qui reçoit alors ton adresse IP. Voir la politique de Google : https://policies.google.com/privacy",
@@ -305,14 +311,14 @@ const fr = {
           title: "Durée de conservation",
           paragraphs: [
             "Tes données restent sur ton appareil tant que tu ne les effaces pas. Safari peut effacer celles d'un site non installé après 7 jours sans visite.",
-            "Compte : gardé sur le serveur tant que tu ne le supprimes pas. Un lien « Mot de passe oublié » expire au bout d'1 heure.",
+            "Compte : gardé sur le serveur tant que tu ne le supprimes pas. Un lien « Mot de passe oublié » expire au bout d'1 heure. Sur ton appareil, la connexion expire au bout de 30 jours, et changer de mot de passe déconnecte tous tes autres appareils.",
           ],
         },
         {
           title: "Tes droits",
           paragraphs: [
             "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
-            "Compte : la page Compte affiche ton email ; « Supprimer mon compte » l'efface du serveur pour de bon, avec tout ce qu'il contient.",
+            "Compte : la page Compte affiche ton email et tes appareils Face ID / empreinte ; « Retirer » supprime un appareil, et « Supprimer mon compte » efface le compte du serveur pour de bon, avec tout ce qu'il contient (appareils compris).",
             "Pour toute question, contacte l'éditeur (voir plus haut). Tu peux aussi adresser une réclamation à la CNIL : https://www.cnil.fr",
           ],
         },
@@ -366,7 +372,8 @@ const fr = {
         points: [
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
           "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
-          "Tes données restent sur ton appareil : pas besoin de compte.",
+          "Tes données restent sur ton appareil. Le compte est facultatif : connexion en un geste avec Face ID ou ton empreinte. Bientôt : tes données sur tous tes appareils, le classement et les défis mensuels.",
+          "Sur téléphone, le menu ☰ en haut de l'écran mène aux pages Training et Dashboard, et à la connexion à ton compte.",
         ],
       },
       planning: {
@@ -375,7 +382,7 @@ const fr = {
           "Choisis ta semaine, puis ton jour avec les onglets Lun… Dim. Rien ne change tout seul.",
           "Pour chaque exercice : séries, répétitions, charge et RPE prévus, puis tes répétitions, ta charge et ton RPE réels.",
           "Coche chaque série terminée, puis « Fait » quand la séance est finie. Tu peux la partager en story.",
-          "Tu peux aussi importer ton programme depuis Google Sheets.",
+          "Tu peux aussi importer ton programme depuis Google Sheets, un PDF ou une photo.",
         ],
       },
       hunter: {

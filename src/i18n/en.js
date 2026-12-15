@@ -222,6 +222,7 @@ const en = {
           title: "Host",
           paragraphs: [
             "The site is hosted by GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA: https://github.com",
+            "Accounts (optional) are handled by the Aura Training server, hosted by Render Services, Inc., San Francisco, USA (https://render.com), with a MongoDB Atlas database from MongoDB, Inc., New York, USA (https://www.mongodb.com).",
           ],
         },
         {
@@ -237,6 +238,7 @@ const en = {
           paragraphs: [
             "Stats, ranks and titles are given for information and motivation only. They do not replace the advice of a doctor or a coach. You train at your own risk: listen to your body and get support when needed.",
             "The publisher does their best to keep the site working and its information accurate, without being able to guarantee it, and is not responsible for the content of external sites linked from here.",
+            'If you create an account, keep your password to yourself and choose one you do not use anywhere else. Features marked "Soon" (ranking, sync, monthly challenges) are in progress: no release date is guaranteed.',
           ],
         },
       ],
@@ -264,14 +266,18 @@ const en = {
         {
           title: "Where is it stored?",
           paragraphs: [
-            "Only in your browser's local storage (localStorage), on your device. It is never sent to the publisher, and it is specific to each device and browser.",
+            "Your profile, photo and training are stored only in your browser's local storage (localStorage), on your device. They are never sent to the publisher, and they are specific to each device and browser.",
+            'Only your account, if you create one, is stored on a server (see "Account" below).',
             "This storage is needed for the app to work, so it does not require consent (article 82 of the French Data Protection Act).",
           ],
         },
         {
           title: "Account (optional)",
           paragraphs: [
-            "If you create an account, the Aura Training server saves: your email, your password encrypted with bcrypt (nobody can read it back, not even the publisher) and the account creation date. If you turn on Face ID or fingerprint, it also keeps your device's public key: your face and fingerprint never leave your phone.",
+            "If you create an account, the Aura Training server saves: your email, your password encrypted with bcrypt (nobody can read it back, not even the publisher), the account creation date and the date of your last password change.",
+            'If you turn on Face ID or fingerprint, it also keeps, for each device: its public key, its name (for example "iPhone"), the date it was added and the date of its last login. Your face and fingerprint never leave your phone: the phone checks them itself.',
+            'Temporary data: the encrypted fingerprint of a "Forgot your password?" link (erased once used or after 1 hour) and the one-time Face ID codes (erased after 5 minutes).',
+            "Security: to block hacking attempts, the server counts login attempts per IP address. This counter stays in memory for 15 minutes at most and is not saved in the database.",
             'Your email is only used to log you in and to send you the "Forgot your password?" link. No newsletter, no ads.',
             "Your planning, profile and photo are not sent to the server: they stay on your device.",
             "Legal basis: providing the service you ask for by creating an account (article 6.1.b of the GDPR). On your device, the login is kept in local storage for 30 days at most.",
@@ -291,7 +297,7 @@ const en = {
           paragraphs: [
             "Statistics: Umami Software, Inc. (Umami Cloud service) receives the anonymous counters described above. See its policy: https://umami.is/privacy",
             'Problem report (only if you use it): the "Report a problem" link opens GitHub, where you write your own message with your GitHub account. The message is pre-filled with the page and browser type, which you can delete before sending.',
-            "Account (only if you create one): the server is hosted by Render (Render Services, Inc., Frankfurt data center, Germany) and the database by MongoDB Atlas (MongoDB, Inc., data center in Europe). See their policies: https://render.com/privacy and https://www.mongodb.com/legal/privacy/privacy-policy",
+            "Account (only if you create one): the server is hosted by Render (Render Services, Inc., Frankfurt data center, Germany) and the database by MongoDB Atlas (MongoDB, Inc., data center in Europe). Both companies are American: they commit to protecting data under European rules (the European Commission's standard contractual clauses). See their policies: https://render.com/privacy and https://www.mongodb.com/legal/privacy/privacy-policy",
             '"Forgot your password?" email (only if you ask for it): it is sent by Brevo (Sendinblue SAS, France), which receives your email address to do so. See its policy: https://www.brevo.com/legal/privacypolicy/',
             "Hosting: like any website, GitHub Pages receives technical data (IP address, browser) to serve pages and keep them secure. See GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Google Sheets import (only if you use it): your browser downloads your sheet directly from Google, which then receives your IP address. See Google's policy: https://policies.google.com/privacy",
@@ -303,14 +309,14 @@ const en = {
           title: "Retention",
           paragraphs: [
             "Your data stays on your device until you delete it. Safari may delete the data of a site that is not installed after 7 days without a visit.",
-            'Account: kept on the server until you delete it. A "Forgot your password?" link expires after 1 hour.',
+            'Account: kept on the server until you delete it. A "Forgot your password?" link expires after 1 hour. On your device, the login expires after 30 days, and changing your password logs out all your other devices.',
           ],
         },
         {
           title: "Your rights",
           paragraphs: [
             "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
-            'Account: the Account page shows your email; "Delete my account" erases it from the server for good, with everything it holds.',
+            'Account: the Account page shows your email and your Face ID / fingerprint devices; "Remove" deletes a device, and "Delete my account" erases the account from the server for good, with everything it holds (devices included).',
             "For any question, contact the publisher (see above). You can also file a complaint with the CNIL, the French data protection authority: https://www.cnil.fr",
           ],
         },
@@ -364,7 +370,8 @@ const en = {
         points: [
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
           "Your license gathers your photo, info, records and rank.",
-          "Your data stays on your device: no account needed.",
+          "Your data stays on your device. An account is optional: sign in with one touch using Face ID or your fingerprint. Coming soon: your data on all your devices, the ranking and monthly challenges.",
+          "On a phone, the ☰ menu at the top of the screen leads to the Training and Dashboard pages, and to your account login.",
         ],
       },
       planning: {
@@ -373,7 +380,7 @@ const en = {
           "Pick your week, then your day with the Mon… Sun tabs. Nothing changes on its own.",
           "For each exercise: planned sets, reps, load and RPE, then your actual reps, load and RPE.",
           "Tick each finished set, then “Done” when the session is over. You can share it as a story.",
-          "You can also import your program from Google Sheets.",
+          "You can also import your program from Google Sheets, a PDF or a photo.",
         ],
       },
       hunter: {

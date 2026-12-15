@@ -24,10 +24,13 @@ import AboutPage, { ABOUT_PATH } from "./components/AboutPage.jsx";
 import AccountPage from "./components/AccountPage.jsx";
 import ForgotPasswordPage from "./components/ForgotPasswordPage.jsx";
 import ResetPasswordPage from "./components/ResetPasswordPage.jsx";
-import { ACCOUNT_PATHS, STORAGE_KEYS } from "./config.js";
+import SyncChoiceModal from "./components/SyncChoiceModal.jsx";
+import { ACCOUNT_PATHS, EMPTY_SHEET_SETTINGS, STORAGE_KEYS } from "./config.js";
 import { repairAccount } from "./utils/api.js";
 import { buildIssueUrl } from "./utils/issue.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
+import { useSync } from "./hooks/useSync.js";
+import { profileForSync, settingsForSync } from "./utils/sync.js";
 import { LanguageContext } from "./hooks/useTranslation.js";
 import {
   createTranslator,
@@ -157,6 +160,85 @@ export default function App() {
     detectLanguage,
     (saved) => (saved in DICTIONARIES ? saved : detectLanguage()),
   );
+
+  // Lien Google Sheets et import automatique (gardés ici pour être synchronisés)
+  const [sheetSettings, setSheetSettings] = useLocalStorage(
+    STORAGE_KEYS.sync,
+    () => EMPTY_SHEET_SETTINGS,
+  );
+
+  /* Synchronisation avec le compte (voir hooks/useSync.js).
+     Chaque section donne ce qu'on envoie (data, même objet tant que rien ne
+     change) et comment reprendre les données du serveur (apply). */
+  const profileSync = useMemo(() => profileForSync(profile), [profile]);
+  const settingsSync = useMemo(
+    () => settingsForSync({ theme, language, sheets: sheetSettings }),
+    [theme, language, sheetSettings],
+  );
+  const syncSections = useMemo(
+    () => ({
+      profile: {
+        data: profileSync,
+        // Le profil du serveur n'a pas de photo : on garde celle d'ici
+        apply: (data) =>
+          setProfile((current) =>
+            repairProfile({ ...data, photo: current.photo }),
+          ),
+      },
+      planning: {
+        data: planning,
+        apply: (data) => setPlanning(repairPlanning(data)),
+      },
+      hunter: {
+        data: hunterProgress,
+        apply: (data) => setHunterProgress(repairHunterProgress(data)),
+      },
+      settings: {
+        data: settingsSync,
+        apply: (data) => {
+          setTheme(data.theme === "dark" ? "dark" : "light");
+          if (data.language in DICTIONARIES) setLanguage(data.language);
+          setSheetSettings((current) => ({
+            ...current,
+            url: typeof data.sheetUrl === "string" ? data.sheetUrl : "",
+            syncOnLoad: Boolean(data.sheetAutoImport),
+          }));
+        },
+      },
+    }),
+    [
+      profileSync,
+      planning,
+      hunterProgress,
+      settingsSync,
+      setProfile,
+      setPlanning,
+      setHunterProgress,
+      setTheme,
+      setLanguage,
+      setSheetSettings,
+    ],
+  );
+  const syncPhoto = useMemo(
+    () => ({
+      data: profile.photo || "",
+      apply: (photo) => setProfile((current) => ({ ...current, photo })),
+    }),
+    [profile.photo, setProfile],
+  );
+  const sync = useSync({
+    account,
+    sections: syncSections,
+    photo: syncPhoto,
+    // Pendant le guide, ce ne sont que des données d'exemple : rien n'est envoyé
+    paused: !welcomeHidden,
+    onUnauthorized: handleLogout,
+    // Appareil neuf : les données du compte sont reprises, le guide est inutile
+    onRemoteAdopted: () => setWelcomeHidden(true),
+  });
+  // Fenêtre « Ce compte a déjà des données » fermée sans choisir (rouvrable
+  // depuis la page Compte)
+  const [choiceDismissed, setChoiceDismissed] = useState(false);
 
   // La fonction t n'est recréée que si la langue change
   const translation = useMemo(
@@ -385,6 +467,7 @@ export default function App() {
             element={
               <OnboardingPage
                 profile={profile}
+                hasAccount={Boolean(account)}
                 hasCard={welcomeHidden}
                 onSaveProfile={saveProfile}
                 onFinish={finishOnboarding}
@@ -456,6 +539,8 @@ export default function App() {
                 <SessionsPanel
                   planning={planning}
                   setPlanning={setPlanning}
+                  sheetSettings={sheetSettings}
+                  setSheetSettings={setSheetSettings}
                   onShare={(day, dayIndex) => setStoryDay({ day, dayIndex })}
                 />
 
@@ -494,6 +579,8 @@ export default function App() {
                 account={account}
                 onLogin={handleLogin}
                 onLogout={handleLogout}
+                sync={sync}
+                onOpenChoice={() => setChoiceDismissed(false)}
               />
             }
           />
@@ -506,6 +593,16 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      {/* Compte et appareil ont chacun des données : lesquelles garder ? */}
+      <SyncChoiceModal
+        open={Boolean(sync.choice) && !choiceDismissed}
+        remote={sync.choice}
+        local={{ profile, planning }}
+        onKeepRemote={sync.chooseRemote}
+        onKeepLocal={sync.chooseLocal}
+        onClose={() => setChoiceDismissed(true)}
+      />
 
       <footer className="site-footer">
         <p>{t("app.footer")}</p>

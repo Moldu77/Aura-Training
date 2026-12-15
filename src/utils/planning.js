@@ -341,6 +341,18 @@ function sameExercise(a, b) {
   );
 }
 
+// Même séance ? (mêmes exercices, dans le même ordre). Sert à garder la case
+// « Fait » d'un jour après un import : si une semaine a été supprimée, les
+// suivantes ont remonté d'un cran et le jour à cette place n'est plus le même.
+function sameDay(a, b) {
+  const before = a?.exercises ?? [];
+  const after = b?.exercises ?? [];
+  return (
+    before.length === after.length &&
+    before.every((exercise, row) => sameExercise(exercise, after[row]))
+  );
+}
+
 export function weekHasData(week) {
   return week.days.some((day) => day.exercises.length > 0 || day.title);
 }
@@ -355,15 +367,16 @@ export function mergeWeeks(planning, sheetWeeks) {
   }
   numbers.forEach((number) => {
     const oldWeek = planning.weeks[number - 1];
-    // Les jours déjà cochés « terminés » le restent après l'import. Les séries cochées et
-    // les valeurs réelles aussi, si l'exercice à la même place a le même nom
+    // Les jours déjà cochés « terminés » le restent après l'import, si c'est la même
+    // séance (mêmes exercices). Les séries cochées et les valeurs réelles aussi, si
+    // l'exercice à la même place a le même nom
     weeks[number - 1] = {
       ...sheetWeeks[number],
       days: sheetWeeks[number].days.map((day, index) => {
         const oldDay = oldWeek?.days[index];
         return {
           ...day,
-          done: Boolean(oldDay?.done),
+          done: Boolean(oldDay?.done) && sameDay(oldDay, day),
           exercises: day.exercises.map((exercise, row) => {
             const oldExercise = oldDay?.exercises[row];
             if (!sameExercise(exercise, oldExercise)) {

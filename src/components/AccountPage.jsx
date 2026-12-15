@@ -4,6 +4,7 @@ import AuthStatus from "./AuthStatus.jsx";
 import EmailField from "./EmailField.jsx";
 import PasskeySection from "./PasskeySection.jsx";
 import PasswordField from "./PasswordField.jsx";
+import SyncStatus from "./SyncStatus.jsx";
 import { ACCOUNT_PATHS, PASSWORD_MIN_LENGTH, STORAGE_KEYS } from "../config.js";
 import { useApiAction } from "../hooks/useApiAction.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
@@ -22,8 +23,8 @@ import { loginWithPasskey, registerPasskey } from "../utils/passkey.js";
 // Ce que le compte apporte (soon = encore en préparation : badge « Bientôt »).
 // Quand une fonction est prête, passer soon à false.
 const BENEFITS = [
+  { id: "sync", icon: "📱", soon: false },
   { id: "ranking", icon: "🏆", soon: true },
-  { id: "sync", icon: "📱", soon: true },
   { id: "monthlyChallenge", icon: "🎯", soon: true },
   { id: "monthlyRanking", icon: "📈", soon: true },
   { id: "faceId", icon: "🔐", soon: false },
@@ -36,7 +37,15 @@ const repairIdList = (saved) =>
 // Page « Compte » : connexion ou inscription si personne n'est connecté,
 // sinon l'email du compte, la déconnexion et la suppression du compte.
 // account : { token, user } ou null ; onLogin(session) ; onLogout()
-export default function AccountPage({ account, onLogin, onLogout }) {
+// sync : état de la synchro (hooks/useSync.js) ; onOpenChoice rouvre la fenêtre
+// « Ce compte a déjà des données » si elle a été fermée sans choisir
+export default function AccountPage({
+  account,
+  onLogin,
+  onLogout,
+  sync,
+  onOpenChoice,
+}) {
   const { t } = useTranslation();
   const heading = usePageTitle(t("account.title"));
   // Face ID / empreinte : possible sur cet appareil ? activé pour quels comptes ?
@@ -74,6 +83,8 @@ export default function AccountPage({ account, onLogin, onLogout }) {
           onLogin={onLogin}
           onLogout={onLogout}
           passkeys={passkeys}
+          sync={sync}
+          onOpenChoice={onOpenChoice}
         />
       ) : (
         <SignInForm onLogin={onLogin} passkeys={passkeys} />
@@ -83,7 +94,14 @@ export default function AccountPage({ account, onLogin, onLogout }) {
 }
 
 // Compte connecté : email, Face ID, déconnexion et suppression du compte
-function SignedIn({ account, onLogin, onLogout, passkeys }) {
+function SignedIn({
+  account,
+  onLogin,
+  onLogout,
+  passkeys,
+  sync,
+  onOpenChoice,
+}) {
   const { t } = useTranslation();
   const { state } = useLocation();
   const { token } = account;
@@ -114,6 +132,7 @@ function SignedIn({ account, onLogin, onLogout, passkeys }) {
       <p className="account-email">
         {t("account.signedInAs")} <strong>{account.user.email}</strong>
       </p>
+      <SyncStatus sync={sync} onOpenChoice={onOpenChoice} />
       {/* Juste après la connexion : résultat de l'activation de Face ID */}
       {state?.passkey === "activated" && (
         <p className="auth-success" role="status">

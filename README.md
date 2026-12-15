@@ -57,7 +57,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 3. Sur la page **Training**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note tes **reps réelles**, ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
    - **Dips, tractions (pronation ou supination / chin-up) et muscle-ups** : la charge peut être **négative** quand un élastique t'aide (ex. `-15` = 15 kg de poids du corps en moins). Le bouton **±** à côté de la charge change le signe, pratique sur iPhone dont le clavier numérique n'a pas de « − ». Une charge négative compte comme 0 kg dans le volume soulevé, et passer de `-15` à `-10` compte bien comme une progression.
-     Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
+     Pour une course à pied, utilise **+ Course** (ou le bouton **🏋️ ⇄** d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton montre le type actuel (🏋️ musculation, 🏃 course) ; le toucher change de type, et la première fois une fenêtre explique ce qu'il fait.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
 6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine en cours** la recopie dans une nouvelle semaine, ajoutée à la fin, avec les cases décochées. **Supprimer la semaine en cours** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
 7. Les **stats d'aura** et ton **rang**, sur le dashboard, se mettent à jour tout seuls. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
@@ -99,7 +99,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 3. Dans le dashboard, clique sur **Importer ma séance** (au-dessus du planning), puis **Google Sheets** ; colle le lien et clique sur **Importer**. En format A, l'onglet affiché dans le lien (`#gid=…`) est celui qui est lu. En format B, tous les onglets de semaine sont lus.
 4. Ensuite, **Importer ma séance → Google Sheets** suffit pour recharger le programme. **Changer de tableur** permet d'en choisir un autre, et l'option d'**import automatique** recharge le programme à chaque ouverture.
 
-> ⚠️ Les semaines présentes dans le tableur **remplacent** les mêmes semaines du dashboard (une confirmation est demandée lors d'un import manuel). Les autres semaines ne sont pas modifiées, et la semaine et le jour affichés ne changent pas. Les cases cochées, la case « Fait » et les valeurs réelles déjà notées sont gardées si l'exercice n'a pas changé. L'import est **en lecture seule** : le dashboard ne modifie jamais le tableur.
+> ⚠️ Les semaines présentes dans le tableur **remplacent** les mêmes semaines du dashboard (une confirmation est demandée lors d'un import manuel). Les autres semaines ne sont pas modifiées, et la semaine et le jour affichés ne changent pas. Les cases cochées et les valeurs réelles déjà notées sont gardées si l'exercice n'a pas changé, et la case « Fait » d'un jour si sa séance n'a pas changé. Une semaine supprimée dans l'app mais encore présente dans le tableur revient au prochain import : pour la retirer pour de bon, supprime-la dans le tableur. L'import est **en lecture seule** : le dashboard ne modifie jamais le tableur.
 
 ### 📄 Importer une séance depuis un PDF ou une photo
 
@@ -228,7 +228,7 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 
 ### ⚠️ Bon à savoir
 
-- Tes données restent **dans ce navigateur, sur cet appareil** : rien n'est envoyé sur un serveur. Le téléphone et l'ordinateur ne partagent donc pas leurs données ; l'import Google Sheets permet de retrouver le même programme partout.
+- Sans compte, tes données restent **dans ce navigateur, sur cet appareil** : rien n'est envoyé sur un serveur. Avec un **compte** (facultatif, page **Connexion**), elles sont synchronisées : profil, photo, planning, progression et réglages se retrouvent sur tous tes appareils, quelques secondes après chaque changement. Si un appareil et le compte ont chacun des données, l'app demande lesquelles garder ; les défis, titres et emblèmes débloqués sont toujours additionnés.
 - Sur iPhone, Safari peut effacer les données d'un site **non installé** après 7 jours sans visite : installe l'app pour les garder.
 - La photo est recadrée en carré et réduite à 1080 px, pour rester nette sur téléphone sans prendre trop de place.
 - L'import Google Sheets va dans un seul sens (tableur → dashboard) et demande un tableur **partagé par lien** : toute personne qui a le lien peut le lire.
@@ -284,7 +284,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 3. On the **Training** page, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
 4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual reps**, **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
    - **Dips, pull-ups (including chin-ups) and muscle-ups**: the load can be **negative** when a band helps you (e.g. `-15` = 15 kg of bodyweight off). The **±** button next to the load switches the sign, handy on iPhone whose number keyboard has no "−". A negative load counts as 0 kg in the lifted volume, and going from `-15` to `-10` does count as progress.
-     For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
+     For a run, use **+ Run** (or an exercise's **🏋️ ⇄** button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The button shows the current type (🏋️ strength, 🏃 run); tapping it switches type, and the first time a window explains what it does.
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
 6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy current week** copies it into a new week, added at the end, with the boxes unticked. **Delete current week** deletes the week chosen in the drop-down menu (after confirmation); the following weeks move up one number.
 7. **Aura stats** and your **rank**, on the dashboard, update on their own. **How is the aura calculated?** explains each stat.
@@ -299,7 +299,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 Two layouts are supported: one table with `Week` and `Day` columns, or one tab per week (`S1`, `S2`…) where a row like `Lundi — Push` starts each day, followed by an `Exercice, Series, Repetitions…` header row.
 
-Weeks found in the sheet replace the same weeks in the dashboard; other weeks are kept, and the displayed week and day don't change. Ticked boxes, "Done" and actual values are kept when the exercise hasn't changed. The import is read-only: the dashboard never writes to the sheet.
+Weeks found in the sheet replace the same weeks in the dashboard; other weeks are kept, and the displayed week and day don't change. Ticked boxes and actual values are kept when the exercise hasn't changed, and a day's "Done" box when its session hasn't changed. A week deleted in the app but still in the sheet comes back at the next import: to remove it for good, delete it in the sheet. The import is read-only: the dashboard never writes to the sheet.
 
 ### 📄 Import a session from a PDF or a photo
 
@@ -333,7 +333,7 @@ Open the site on your phone. **Android (Chrome)**: tap **Install app** in the he
 
 ### ⚠️ Good to know
 
-- Your data stays **in this browser, on this device**: nothing is sent to a server. Phone and computer don't share data; the Google Sheets import lets you get the same program everywhere.
+- Without an account, your data stays **in this browser, on this device**: nothing is sent to a server. With an **account** (optional, **Log in** page), it is synced: profile, photo, schedule, progress and settings are on all your devices, a few seconds after each change. If a device and the account both have data, the app asks which to keep; unlocked challenges, titles and emblems are always added together.
 - On iPhone, Safari may erase data from a site that is **not installed** after 7 days without a visit: install the app to keep it.
 - The photo is cropped to a square and resized to 1080 px: sharp on phones without taking too much space.
 - Google Sheets import is one-way and requires a sheet shared by link: anyone with the link can read it.

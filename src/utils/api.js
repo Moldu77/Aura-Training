@@ -27,6 +27,7 @@ export const KNOWN_ERRORS = [
   "emailUnavailable",
   "unauthorized",
   "serverError",
+  "conflict",
   // Face ID / empreinte (passkeys)
   "passkeyCancelled",
   "passkeyExists",
@@ -37,12 +38,14 @@ export const KNOWN_ERRORS = [
   "tooManyPasskeys",
 ];
 
-// Erreur d'un appel au serveur, avec son code
+// Erreur d'un appel au serveur, avec son code (et la réponse du serveur, ex. les
+// données gagnantes d'un conflit de synchro)
 export class ApiError extends Error {
-  constructor(code, status = 0) {
+  constructor(code, status = 0, data = null) {
     super(code);
     this.code = code;
     this.status = status;
+    this.data = data;
   }
 }
 
@@ -52,11 +55,12 @@ export function errorCode(error) {
   return KNOWN_ERRORS.includes(code) ? code : "unknown";
 }
 
-// Appel générique. options : method, body (objet envoyé en JSON), token
-// (compte connecté), onSlow (appelée si le serveur tarde : il se réveille)
+// Appel générique. options : method, body (objet envoyé en JSON), form
+// (FormData, pour un fichier), token (compte connecté), image (true = la réponse
+// est une image, renvoyée en Blob), onSlow (appelée si le serveur tarde : il se réveille)
 export async function apiRequest(
   path,
-  { method = "GET", body, token, onSlow } = {},
+  { method = "GET", body, form, token, image = false, onSlow } = {},
 ) {
   if (navigator.onLine === false) {
     throw new ApiError("offline");
@@ -72,7 +76,8 @@ export async function apiRequest(
           ...(body && { "Content-Type": "application/json" }),
           ...(token && { Authorization: "Bearer " + token }),
         },
-        body: body && JSON.stringify(body),
+        // FormData : le navigateur écrit lui-même l'en-tête du formulaire
+        body: form ?? (body && JSON.stringify(body)),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch (error) {
@@ -80,11 +85,15 @@ export async function apiRequest(
       throw new ApiError(error.name === "TimeoutError" ? "timeout" : "network");
     }
 
+    // Image demandée et reçue : renvoyée telle quelle (204 = pas d'image)
+    if (image && response.ok) {
+      return response.status === 204 ? null : response.blob();
+    }
     // 204 = réussi, sans contenu (ex. compte supprimé)
     const data =
       response.status === 204 ? null : await response.json().catch(() => null);
     if (!response.ok) {
-      throw new ApiError(data?.error || "serverError", response.status);
+      throw new ApiError(data?.error || "serverError", response.status, data);
     }
     return data;
   } finally {
@@ -152,4 +161,46 @@ export function repairAccount(saved) {
     typeof saved.user?.email === "string"
     ? saved
     : null;
+}
+
+/* ===== Synchronisation des données (voir utils/sync.js) ===== */
+
+// Toutes les sections du compte, et les infos de la photo
+// → { sections: { profile, planning, hunter, settings }, photo }
+export function fetchSyncData(token) {
+  return apiRequest("/data", { token });
+}
+
+// Envoie une section → { version, changedAt } (+ data pour la progression).
+// Conflit perdu : ApiError « conflict » (409), error.data.section = version du serveur.
+export function putSyncSection(token, name, { data, baseVersion, changedAt }) {
+  return apiRequest("/data/" + name, {
+    method: "PUT",
+    body: { data, baseVersion, changedAt },
+    token,
+  });
+}
+
+// Photo du compte en data URL (texte, pour le localStorage), "" si aucune
+export async function fetchSyncPhoto(token) {
+  const blob = await apiRequest("/data/photo", { token, image: true });
+  if (!blob) return "";
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new ApiError("network"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+// Envoie la photo (data URL), ou l'enlève si photo = "" → { version, changedAt, hasPhoto }
+export async function putSyncPhoto(token, photo, { baseVersion, changedAt }) {
+  const form = new FormData();
+  form.append("baseVersion", String(baseVersion));
+  form.append("changedAt", String(changedAt));
+  if (photo) {
+    const blob = await (await fetch(photo)).blob();
+    form.append("photo", blob, "photo.jpg");
+  }
+  return apiRequest("/data/photo", { method: "PUT", form, token });
 }

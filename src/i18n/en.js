@@ -230,7 +230,7 @@ const en = {
           paragraphs: [
             "The source code of the site is public on GitHub. The texts, design, logo and emblems of Aura Training belong to the publisher: copying them without permission is not allowed.",
             "Rank references come from public rankings: Official Streetlifting (https://rankings.officialstreetlifting.com/) and OpenIPF (https://www.openipf.org/). This data remains the property of its authors.",
-            "The photos and content you add in the app remain yours: they never leave your device.",
+            "The photos and content you add in the app remain yours. They only leave your device to be synced with your account, if you have one.",
           ],
         },
         {
@@ -238,7 +238,7 @@ const en = {
           paragraphs: [
             "Stats, ranks and titles are given for information and motivation only. They do not replace the advice of a doctor or a coach. You train at your own risk: listen to your body and get support when needed.",
             "The publisher does their best to keep the site working and its information accurate, without being able to guarantee it, and is not responsible for the content of external sites linked from here.",
-            'If you create an account, keep your password to yourself and choose one you do not use anywhere else. Features marked "Soon" (ranking, sync, monthly challenges) are in progress: no release date is guaranteed.',
+            'If you create an account, keep your password to yourself and choose one you do not use anywhere else. Features marked "Soon" (ranking, monthly challenges) are in progress: no release date is guaranteed.',
           ],
         },
       ],
@@ -246,7 +246,7 @@ const en = {
     privacy: {
       title: "Privacy and personal data (GDPR)",
       intro:
-        "In short: your training data stays on your device. An account is optional: if you create one, only your email and your (encrypted) password are saved on the Aura Training server. The publisher does not sell any of your information. Only anonymous usage statistics are counted, and you can refuse them (at the bottom of this page).",
+        "In short: without an account, your training data stays on your device. An account is optional: if you create one, a copy of your data is kept on the Aura Training server so you can find it on all your devices. The publisher does not sell any of your information. Only anonymous usage statistics are counted, and you can refuse them (at the bottom of this page).",
       sections: [
         {
           title: "Data controller",
@@ -267,7 +267,7 @@ const en = {
           title: "Where is it stored?",
           paragraphs: [
             "Your profile, photo and training are stored only in your browser's local storage (localStorage), on your device. They are never sent to the publisher, and they are specific to each device and browser.",
-            'Only your account, if you create one, is stored on a server (see "Account" below).',
+            'If you have an account, a copy is also kept on the server for syncing (see "Account" below).',
             "This storage is needed for the app to work, so it does not require consent (article 82 of the French Data Protection Act).",
           ],
         },
@@ -279,7 +279,8 @@ const en = {
             'Temporary data: the encrypted fingerprint of a "Forgot your password?" link (erased once used or after 1 hour) and the one-time Face ID codes (erased after 5 minutes).',
             "Security: to block hacking attempts, the server counts login attempts per IP address. This counter stays in memory for 15 minutes at most and is not saved in the database.",
             'Your email is only used to log you in and to send you the "Forgot your password?" link. No newsletter, no ads.',
-            "Your planning, profile and photo are not sent to the server: they stay on your device.",
+            "Sync: so you can find your data on all your devices, the server keeps a copy of your profile, your photo, your planning, your progress (challenges, titles, emblems) and your settings (theme, language, Google Sheets link and automatic import). The photo is re-encoded by the server, without its metadata (GPS location, phone model).",
+            "Sync only works while you are logged in: once logged out, nothing is sent anymore, and your data stays on this device.",
             "Legal basis: providing the service you ask for by creating an account (article 6.1.b of the GDPR). On your device, the login is kept in local storage for 30 days at most.",
           ],
         },
@@ -316,7 +317,7 @@ const en = {
           title: "Your rights",
           paragraphs: [
             "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
-            'Account: the Account page shows your email and your Face ID / fingerprint devices; "Remove" deletes a device, and "Delete my account" erases the account from the server for good, with everything it holds (devices included).',
+            'Account: the Account page shows your email and your Face ID / fingerprint devices; "Remove" deletes a device, and "Delete my account" erases the account from the server for good, with everything it holds (synced data, photo and devices included).',
             "For any question, contact the publisher (see above). You can also file a complaint with the CNIL, the French data protection authority: https://www.cnil.fr",
           ],
         },
@@ -335,9 +336,38 @@ const en = {
         "This browser cannot check the code here (an https address is needed).",
     },
   },
+  // Sync with the account (hooks/useSync.js)
+  sync: {
+    status: {
+      idle: "Sync ready",
+      syncing: "Syncing…",
+      synced: "Your data is up to date on your account",
+      offline: "Offline: your changes will be sent when you're back online",
+      error: "Sync failed, trying again in 30 seconds",
+      choice: "Sync paused: choose which data to keep",
+    },
+    at: "(at {time})",
+    now: "Sync now",
+    choose: "Choose",
+    choice: {
+      title: "This account already has data",
+      intro:
+        "This device and your account each have a profile and a schedule. Which ones do you want to keep? The others will be replaced.",
+      remoteTitle: "On your account",
+      localTitle: "On this device",
+      pseudo: "Nickname: {pseudo}",
+      weeks: { one: "{n} week of schedule", other: "{n} weeks of schedule" },
+      sessions: { one: "{n} session done", other: "{n} sessions done" },
+      keepRemote: "Keep the account's",
+      keepLocal: "Keep this device's",
+      note: "Either way, unlocked challenges, titles and emblems are added together: nothing is lost.",
+    },
+  },
   // Welcome modal (first time the app is opened)
   welcome: {
     title: "Welcome to the Order!",
+    haveAccount: "Already have an account?",
+    login: "Log in to get your card and schedule back",
     stepCount: "Step {n} of {total}",
     stepsLabel: "Guide steps",
     goToStep: "Go to step {n}",
@@ -370,7 +400,7 @@ const en = {
         points: [
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
           "Your license gathers your photo, info, records and rank.",
-          "Your data stays on your device. An account is optional: sign in with one touch using Face ID or your fingerprint. Coming soon: your data on all your devices, the ranking and monthly challenges.",
+          "Your data stays on your device. An account is optional: sign in with one touch using Face ID or your fingerprint. It also keeps your data on all your devices. Coming soon: the ranking and monthly challenges.",
           "On a phone, the ☰ menu at the top of the screen leads to the Training and Dashboard pages, and to your account login.",
         ],
       },

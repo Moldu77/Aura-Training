@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 import EditableProfileCard from "./EditableProfileCard.jsx";
 import InfoTip from "./InfoTip.jsx";
+import { ACCOUNT_PATHS } from "../config.js";
 import { track } from "../utils/analytics.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { createBlankProfile } from "../utils/planning.js";
@@ -35,6 +37,7 @@ const MISSING_LABELS = {
 // getStats(profil) : stats calculées pour un profil (rang et titre en direct).
 export default function OnboardingPage({
   profile,
+  hasAccount,
   hasCard,
   onSaveProfile,
   onFinish,
@@ -189,6 +192,14 @@ export default function OnboardingPage({
           )}
         </div>
       </div>
+
+      {/* Nouvel appareil : se connecter reprend la carte et le planning du compte */}
+      {!hasAccount && !hasCard && (
+        <p className="onboarding-login">
+          {t("welcome.haveAccount")}{" "}
+          <Link to={ACCOUNT_PATHS.account}>{t("welcome.login")}</Link>
+        </p>
+      )}
     </section>
   );
 }

@@ -5547,6 +5547,103 @@ button:focus-visible,
   overflow-wrap: anywhere; /* long email : passe à la ligne sur téléphone */
 }
 
+/* État de la synchro sur la page Compte */
+.sync-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.sync-status p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.sync-status.is-offline,
+.sync-status.is-error,
+.sync-status.is-choice {
+  border-color: var(--danger);
+}
+
+.sync-time {
+  color: var(--text-muted);
+}
+
+.sync-status .btn-link {
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+
+/* Fenêtre « Ce compte a déjà des données » : deux choix côte à côte
+   (l'un sous l'autre sur un petit téléphone) */
+.sync-choice > p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.sync-choice-options {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .sync-choice-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sync-choice-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.sync-choice-option h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sync-choice-option ul {
+  flex: 1;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.btn-sync-main {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.sync-choice-note {
+  margin: 12px 0 0 !important;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Guide de bienvenue : « Déjà un compte ? Connecte-toi… » */
+.onboarding-login {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 /* « Supprimer mon compte » : replié, séparé du reste par un trait */
 .account-delete {
   align-self: stretch;

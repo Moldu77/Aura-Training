@@ -18,7 +18,13 @@ import { createEmptyRun, switchExerciseKind } from "../utils/run.js";
 
 // Tableau des séances : navigation entre les semaines, import Google Sheets, 7 jours
 // onShare(jour, numéroDuJour) : partage en Story d'un jour terminé
-export default function SessionsPanel({ planning, setPlanning, onShare }) {
+export default function SessionsPanel({
+  planning,
+  setPlanning,
+  sheetSettings,
+  setSheetSettings,
+  onShare,
+}) {
   const { t, language } = useTranslation();
   const [newExercise, setNewExercise] = useState(null); // { day, row } du dernier ajout
   // Jour choisi dans les onglets : 0 (lundi) à 6 (dimanche), lundi au premier lancement.
@@ -91,6 +97,8 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
         planning={planning}
         setPlanning={setPlanning}
         shownDay={shownDay}
+        settings={sheetSettings}
+        setSettings={setSheetSettings}
       />
 
       <section

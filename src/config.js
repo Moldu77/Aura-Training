@@ -259,6 +259,16 @@ export const STORAGE_KEYS = {
   passkeys: "dashboard-training-passkeys",
   // true = « Ne plus afficher » coché dans l'explication du bouton musculation / course
   kindHelpHidden: "dashboard-training-kind-help-hidden",
+  // Synchro avec le compte : versions, empreintes et envois en attente (utils/sync.js)
+  syncState: "dashboard-training-sync-state",
+};
+
+// Réglages Google Sheets par défaut (clé STORAGE_KEYS.sync) : lien du tableur,
+// import automatique à l'ouverture, date du dernier import (propre à l'appareil)
+export const EMPTY_SHEET_SETTINGS = {
+  url: "",
+  syncOnLoad: false,
+  lastSync: "",
 };
 
 // Adresse du serveur (API) pour les comptes. En local, on peut viser un serveur

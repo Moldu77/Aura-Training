@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import ImportPreview from "./ImportPreview.jsx";
 import Modal from "./Modal.jsx";
-import { STORAGE_KEYS, TEMPLATE_URL } from "../config.js";
+import { EMPTY_SHEET_SETTINGS, TEMPLATE_URL } from "../config.js";
 import { formatWeekList } from "../utils/format.js";
 import { importDays, mergeWeeks, weekHasData } from "../utils/planning.js";
 import { readImageText, readPdfText } from "../utils/fileText.js";
 import { parseSessionText } from "../utils/sessionText.js";
 import { csvToTabs, parseSheetLink, readProgram } from "../utils/sheets.js";
-import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { track } from "../utils/analytics.js";
-
-const EMPTY_SETTINGS = { url: "", syncOnLoad: false, lastSync: "" };
 
 // Vrai dès que l'import automatique a été tenté depuis l'ouverture de l'app
 let autoImportDone = false;
@@ -22,12 +19,16 @@ let autoImportDone = false;
 // - PDF / photo : le texte est lu sur l'appareil, puis un écran de vérification montre
 //   les exercices reconnus avant de les ajouter (voir ImportPreview).
 // shownDay : jour affiché, proposé pour des exercices dont le fichier ne dit pas le jour
-export default function SheetsBar({ planning, setPlanning, shownDay }) {
+// settings / setSettings : lien du tableur et import automatique, gardés dans App
+// (ils sont synchronisés avec le compte)
+export default function SheetsBar({
+  planning,
+  setPlanning,
+  shownDay,
+  settings,
+  setSettings,
+}) {
   const { t } = useTranslation();
-  const [settings, setSettings] = useLocalStorage(
-    STORAGE_KEYS.sync,
-    () => EMPTY_SETTINGS,
-  );
   const [modalOpen, setModalOpen] = useState(false);
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [preview, setPreview] = useState(null); // résultat lu dans un PDF ou une photo
@@ -387,7 +388,7 @@ export default function SheetsBar({ planning, setPlanning, shownDay }) {
             setSettings((latest) => ({ ...latest, syncOnLoad }))
           }
           onForget={() => {
-            setSettings(EMPTY_SETTINGS);
+            setSettings(EMPTY_SHEET_SETTINGS);
             setModalOpen(false);
             setStatus({
               message: t("sheets.forgotten"),

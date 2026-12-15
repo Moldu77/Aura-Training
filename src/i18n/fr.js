@@ -232,7 +232,7 @@ const fr = {
           paragraphs: [
             "Le code source du site est public et consultable sur GitHub. Les textes, le design, le logo et les emblèmes d'Aura Training appartiennent à l'éditeur : leur reproduction sans autorisation est interdite.",
             "Les références de rang viennent de classements publics : Official Streetlifting (https://rankings.officialstreetlifting.com/) et OpenIPF (https://www.openipf.org/). Ces données restent la propriété de leurs auteurs.",
-            "Les photos et les contenus que tu ajoutes dans l'app restent les tiens : ils ne quittent pas ton appareil.",
+            "Les photos et les contenus que tu ajoutes dans l'app restent les tiens. Ils ne quittent ton appareil que pour être synchronisés avec ton compte, si tu en as un.",
           ],
         },
         {
@@ -240,7 +240,7 @@ const fr = {
           paragraphs: [
             "Les stats, rangs et titres sont donnés à titre indicatif, pour te motiver. Ils ne remplacent pas l'avis d'un médecin ni d'un coach. Tu t'entraînes sous ta propre responsabilité : écoute ton corps et fais-toi accompagner si besoin.",
             "L'éditeur fait de son mieux pour que le site fonctionne et que ses informations soient justes, sans pouvoir le garantir. Il n'est pas responsable du contenu des sites externes vers lesquels pointent les liens.",
-            "Si tu crées un compte, garde ton mot de passe pour toi et choisis-en un que tu n'utilises nulle part ailleurs. Les fonctions annoncées « Bientôt » (classement, synchronisation, défis mensuels) sont en préparation : leur arrivée n'est pas garantie à une date précise.",
+            "Si tu crées un compte, garde ton mot de passe pour toi et choisis-en un que tu n'utilises nulle part ailleurs. Les fonctions annoncées « Bientôt » (classement, défis mensuels) sont en préparation : leur arrivée n'est pas garantie à une date précise.",
           ],
         },
       ],
@@ -248,7 +248,7 @@ const fr = {
     privacy: {
       title: "Confidentialité et données personnelles (RGPD)",
       intro:
-        "En bref : tes données d'entraînement restent sur ton appareil. Le compte est facultatif : si tu en crées un, seuls ton email et ton mot de passe (chiffré) sont enregistrés sur le serveur d'Aura Training. L'éditeur ne vend aucune de tes informations. Seules des statistiques anonymes d'utilisation sont comptées, et tu peux les refuser (en bas de cette page).",
+        "En bref : sans compte, tes données d'entraînement restent sur ton appareil. Le compte est facultatif : si tu en crées un, une copie de tes données est gardée sur le serveur d'Aura Training pour les retrouver sur tous tes appareils. L'éditeur ne vend aucune de tes informations. Seules des statistiques anonymes d'utilisation sont comptées, et tu peux les refuser (en bas de cette page).",
       sections: [
         {
           title: "Responsable du traitement",
@@ -269,7 +269,7 @@ const fr = {
           title: "Où sont-elles enregistrées ?",
           paragraphs: [
             "Ton profil, ta photo et ton entraînement sont enregistrés uniquement dans le stockage local (localStorage) de ton navigateur, sur ton appareil. Ils ne sont jamais envoyés à l'éditeur et sont propres à chaque appareil et navigateur.",
-            "Seul ton compte, si tu en crées un, est enregistré sur un serveur (voir « Compte » plus bas).",
+            "Si tu as un compte, une copie est aussi gardée sur le serveur pour la synchronisation (voir « Compte » plus bas).",
             "Ce stockage est nécessaire au fonctionnement de l'app : il ne demande donc pas de consentement (article 82 de la loi Informatique et Libertés).",
           ],
         },
@@ -281,7 +281,8 @@ const fr = {
             "Données temporaires : l'empreinte chiffrée d'un lien « Mot de passe oublié » (effacée après usage ou au bout d'1 heure) et les codes à usage unique de Face ID (effacés au bout de 5 minutes).",
             "Sécurité : pour bloquer les tentatives de piratage, le serveur compte les essais de connexion par adresse IP. Ce compteur reste en mémoire 15 minutes au plus et n'est pas enregistré dans la base de données.",
             "Ton email sert uniquement à te connecter et à t'envoyer le lien « Mot de passe oublié ». Aucune newsletter, aucune publicité.",
-            "Ton planning, ton profil et ta photo ne sont pas envoyés au serveur : ils restent sur ton appareil.",
+            "Synchronisation : pour que tu retrouves tes données sur tous tes appareils, le serveur garde une copie de ton profil, de ta photo, de ton planning, de ta progression (défis, titres, emblèmes) et de tes réglages (thème, langue, lien Google Sheets et import automatique). La photo est réencodée par le serveur, sans ses métadonnées (position GPS, modèle du téléphone).",
+            "La synchronisation ne fonctionne que si tu es connecté : déconnecté, plus rien n'est envoyé, et tes données restent sur cet appareil.",
             "Base légale : l'exécution du service que tu demandes en créant un compte (article 6.1.b du RGPD). Sur ton appareil, la connexion est gardée dans le stockage local pendant 30 jours au plus.",
           ],
         },
@@ -318,7 +319,7 @@ const fr = {
           title: "Tes droits",
           paragraphs: [
             "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
-            "Compte : la page Compte affiche ton email et tes appareils Face ID / empreinte ; « Retirer » supprime un appareil, et « Supprimer mon compte » efface le compte du serveur pour de bon, avec tout ce qu'il contient (appareils compris).",
+            "Compte : la page Compte affiche ton email et tes appareils Face ID / empreinte ; « Retirer » supprime un appareil, et « Supprimer mon compte » efface le compte du serveur pour de bon, avec tout ce qu'il contient (données synchronisées, photo et appareils compris).",
             "Pour toute question, contacte l'éditeur (voir plus haut). Tu peux aussi adresser une réclamation à la CNIL : https://www.cnil.fr",
           ],
         },
@@ -337,9 +338,42 @@ const fr = {
         "Ce navigateur ne peut pas vérifier le code ici (il faut une adresse en https).",
     },
   },
+  // Synchronisation avec le compte (hooks/useSync.js)
+  sync: {
+    status: {
+      idle: "Synchronisation prête",
+      syncing: "Synchronisation…",
+      synced: "Données à jour sur ton compte",
+      offline:
+        "Hors ligne : tes changements seront envoyés au retour du réseau",
+      error: "La synchronisation a échoué, nouvel essai dans 30 secondes",
+      choice: "Synchronisation en pause : choisis quelles données garder",
+    },
+    at: "(à {time})",
+    now: "Synchroniser maintenant",
+    choose: "Choisir",
+    choice: {
+      title: "Ce compte a déjà des données",
+      intro:
+        "Cet appareil et ton compte ont chacun un profil et un planning. Lesquels veux-tu garder ? Les autres seront remplacés.",
+      remoteTitle: "Sur ton compte",
+      localTitle: "Sur cet appareil",
+      pseudo: "Pseudo : {pseudo}",
+      weeks: {
+        one: "{n} semaine de planning",
+        other: "{n} semaines de planning",
+      },
+      sessions: { one: "{n} séance faite", other: "{n} séances faites" },
+      keepRemote: "Garder celles du compte",
+      keepLocal: "Garder celles de cet appareil",
+      note: "Dans les deux cas, les défis, titres et emblèmes débloqués sont additionnés : rien n'est perdu.",
+    },
+  },
   // Modale de bienvenue (première ouverture de l'app)
   welcome: {
     title: "Bienvenue dans l'Ordre !",
+    haveAccount: "Déjà un compte ?",
+    login: "Connecte-toi pour retrouver ta carte et ton planning",
     stepCount: "Étape {n} sur {total}",
     stepsLabel: "Étapes du guide",
     goToStep: "Aller à l'étape {n}",
@@ -372,7 +406,7 @@ const fr = {
         points: [
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
           "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
-          "Tes données restent sur ton appareil. Le compte est facultatif : connexion en un geste avec Face ID ou ton empreinte. Bientôt : tes données sur tous tes appareils, le classement et les défis mensuels.",
+          "Tes données restent sur ton appareil. Le compte est facultatif : connexion en un geste avec Face ID ou ton empreinte. Il garde aussi tes données sur tous tes appareils. Bientôt : le classement et les défis mensuels.",
           "Sur téléphone, le menu ☰ en haut de l'écran mène aux pages Training et Dashboard, et à la connexion à ton compte.",
         ],
       },

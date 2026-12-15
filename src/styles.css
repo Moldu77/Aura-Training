@@ -836,7 +836,7 @@ body.modal-open {
 }
 
 /* Curseur de zoom : « Zoom » à gauche, le curseur prend le reste de la largeur */
-#profile-form .photo-zoom {
+.photo-zoom {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -844,7 +844,13 @@ body.modal-open {
   margin: 10px 0 0;
 }
 
-#profile-form .photo-zoom input {
+.photo-zoom span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.photo-zoom input {
   flex: 1;
   padding: 0;
   accent-color: var(--accent);
@@ -4490,10 +4496,46 @@ button:focus-visible,
   white-space: nowrap;
 }
 
+/* Type de l'exercice : emoji du type actuel + ⇄ (« on peut changer ») */
 .btn-kind {
-  width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
+  min-width: 52px;
   height: 40px;
+  padding: 0 6px;
   font-size: 0.9rem;
+}
+
+.btn-kind-arrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* Fenêtre d'explication du bouton musculation / course */
+.kind-help p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+.kind-help-hide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 4px 0 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.kind-help-hide input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 /* Deux boutons d'ajout : exercice et course (côte à côte, même largeur, sur téléphone) */
@@ -4544,8 +4586,9 @@ button:focus-visible,
   }
 
   .btn-kind {
-    width: 28px;
+    min-width: 40px;
     height: 28px;
+    padding: 0 4px;
     margin-left: 4px;
   }
 
@@ -5994,9 +6037,17 @@ button:focus-visible,
   font-size: 0.8rem;
 }
 
+/* « Recadrer la photo » et « Retirer la photo » sous la photo de la carte */
+.card-photo-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
+  margin-top: 6px;
+}
+
 .card-photo-remove {
-  display: block;
-  margin: 6px auto 0;
+  min-height: 32px;
   font-size: 0.75rem;
   color: var(--text-muted);
 }

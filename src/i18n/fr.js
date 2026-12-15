@@ -492,6 +492,9 @@ const fr = {
     choosePicture: "Choisir ta photo",
     changePicture: "Changer ta photo",
     removePicture: "Retirer la photo",
+    reframePicture: "Recadrer la photo",
+    cropTitle: "Place ta photo",
+    cropConfirm: "Valider",
     zoom: "Zoom",
     cropHint:
       "Fais glisser la photo pour la placer dans le cadre. Pince ou utilise le zoom pour l'agrandir.",
@@ -663,8 +666,23 @@ const fr = {
     runStatus: "Course",
     runDone: "Faite",
     runDoneAria: "Course faite, {name}, {day}",
-    toRun: "Changer {name} en course à pied",
-    toStrength: "Changer {name} en exercice de musculation",
+    toRun: "{name} : exercice de musculation. Changer en course à pied",
+    toStrength: "{name} : course à pied. Changer en exercice de musculation",
+    // Fenêtre d'explication du bouton 🏋️ ⇄ / 🏃 ⇄ (affichée tant qu'on n'a pas coché la case)
+    kindHelp: {
+      title: "Musculation ou course ?",
+      button:
+        "Le bouton 🏋️ ⇄ ou 🏃 ⇄ montre le type de l'exercice : musculation ou course à pied. Il permet de le changer.",
+      toRun:
+        "« {name} » va devenir une course à pied : les champs deviennent distance, allure et RPE.",
+      toStrength:
+        "« {name} » va redevenir un exercice de musculation : séries, répétitions, charge et RPE.",
+      kept: "Rien n'est perdu : les valeurs de l'autre type sont gardées, un nouveau toucher les fait revenir. Les séries cochées repartent à zéro.",
+      hide: "Ne plus afficher ce message",
+      cancel: "Annuler",
+      confirmRun: "🏃 Changer en course",
+      confirmStrength: "🏋️ Changer en musculation",
+    },
   },
 
   import: {

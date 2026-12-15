@@ -1,7 +1,8 @@
 import { useState } from "react";
 import InfoTip from "./InfoTip.jsx";
+import KindSwitchModal from "./KindSwitchModal.jsx";
 import { track } from "../utils/analytics.js";
-import { EXERCISE_FIELDS, RUN_FIELDS } from "../config.js";
+import { EXERCISE_FIELDS, RUN_FIELDS, STORAGE_KEYS } from "../config.js";
 import {
   countSetsDone,
   getSetCount,
@@ -58,6 +59,26 @@ function SetChecks({ exercise, label, onToggle }) {
 }
 
 // "35" -> "35 kg" ; un texte (« élastique rouge ») reste tel quel
+// « Ne plus afficher » l'explication du bouton musculation / course.
+// Lu au moment du clic (et non gardé dans un état React) : les 7 jours de la
+// semaine sont affichés en même temps, et une case cochée dans l'un doit valoir
+// tout de suite pour les autres.
+function isKindHelpHidden() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.kindHelpHidden) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function hideKindHelp() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.kindHelpHidden, "true");
+  } catch {
+    // Stockage plein ou bloqué : la fenêtre s'affichera encore, sans gravité
+  }
+}
+
 function withKg(value) {
   return /^[\d.,+-]+$/.test(String(value).trim()) ? value + " kg" : value;
 }
@@ -169,7 +190,25 @@ export default function DaySection({
   // - collapsingRows : exercices en train de s'aplatir (le temps de l'animation)
   const [openRows, setOpenRows] = useState([]);
   const [collapsingRows, setCollapsingRows] = useState([]);
+  // Changement musculation <-> course en attente de confirmation :
+  // { rowIndex, to: "run" | "strength", name } (null = fenêtre fermée)
+  const [pendingSwitch, setPendingSwitch] = useState(null);
   const dayName = t("days")[dayIndex];
+
+  function switchKind(rowIndex, to) {
+    resetRows();
+    onSwitchKind(rowIndex, to);
+  }
+
+  // Bouton du type : la 1re fois (tant que « Ne plus afficher » n'est pas coché),
+  // une fenêtre explique ce qu'il fait avant de changer quoi que ce soit
+  function askSwitchKind(rowIndex, to, name) {
+    if (isKindHelpHidden()) {
+      switchKind(rowIndex, to);
+    } else {
+      setPendingSwitch({ rowIndex, to, name });
+    }
+  }
   const isRest = day.exercises.length === 0;
   const isDone = Boolean(day.done) && !isRest;
 
@@ -466,7 +505,8 @@ export default function DaySection({
           >
             &times;
           </button>
-          {/* Muscu <-> course : 🏃 transforme en course, 🏋️ en musculation */}
+          {/* Type de l'exercice : l'emoji montre le type ACTUEL (🏋️ musculation,
+              🏃 course) et ⇄ indique qu'on peut changer */}
           <button
             type="button"
             className="btn-icon btn-kind"
@@ -476,12 +516,14 @@ export default function DaySection({
             title={t(run ? "day.toStrength" : "day.toRun", {
               name: exerciseName,
             })}
-            onClick={() => {
-              resetRows();
-              onSwitchKind(rowIndex, run ? "strength" : "run");
-            }}
+            onClick={() =>
+              askSwitchKind(rowIndex, run ? "strength" : "run", exerciseName)
+            }
           >
-            <span aria-hidden="true">{run ? "🏋️" : "🏃"}</span>
+            <span aria-hidden="true">{run ? "🏃" : "🏋️"}</span>
+            <span aria-hidden="true" className="btn-kind-arrow">
+              ⇄
+            </span>
           </button>
         </td>
       </tr>
@@ -576,6 +618,16 @@ export default function DaySection({
           {t("day.addRun")}
         </button>
       </div>
+
+      <KindSwitchModal
+        pending={pendingSwitch}
+        onCancel={() => setPendingSwitch(null)}
+        onConfirm={(hideNextTime) => {
+          if (hideNextTime) hideKindHelp();
+          switchKind(pendingSwitch.rowIndex, pendingSwitch.to);
+          setPendingSwitch(null);
+        }}
+      />
     </section>
   );
 }

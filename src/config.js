@@ -257,6 +257,8 @@ export const STORAGE_KEYS = {
   // comptes qui ont activé Face ID / l'empreinte SUR CET APPAREIL : [id, …]
   // (pour ne plus proposer l'activation, et l'afficher « activé » dans le compte)
   passkeys: "dashboard-training-passkeys",
+  // true = « Ne plus afficher » coché dans l'explication du bouton musculation / course
+  kindHelpHidden: "dashboard-training-kind-help-hidden",
 };
 
 // Adresse du serveur (API) pour les comptes. En local, on peut viser un serveur

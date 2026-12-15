@@ -497,6 +497,9 @@ const en = {
     cropAria:
       "Photo position: drag it, or use the arrow keys (+ and - to zoom)",
     removePicture: "Remove the picture",
+    reframePicture: "Reframe the picture",
+    cropTitle: "Position your picture",
+    cropConfirm: "Confirm",
     wrongFile: "Please choose a picture (JPEG, PNG, WebP…).",
     photoFormat:
       "This picture format can't be read here. Please choose a JPEG or PNG picture " +
@@ -660,8 +663,23 @@ const en = {
     runStatus: "Run",
     runDone: "Done",
     runDoneAria: "Run done, {name}, {day}",
-    toRun: "Change {name} into a run",
-    toStrength: "Change {name} into a strength exercise",
+    toRun: "{name}: strength exercise. Change it into a run",
+    toStrength: "{name}: run. Change it into a strength exercise",
+    // Explanation window for the 🏋️ ⇄ / 🏃 ⇄ button (shown until the box is ticked)
+    kindHelp: {
+      title: "Strength or run?",
+      button:
+        "The 🏋️ ⇄ or 🏃 ⇄ button shows the exercise type: strength or running. It lets you change it.",
+      toRun:
+        "“{name}” will become a run: the fields become distance, pace and RPE.",
+      toStrength:
+        "“{name}” will become a strength exercise again: sets, reps, load and RPE.",
+      kept: "Nothing is lost: the values of the other type are kept, and tapping again brings them back. Ticked sets start over.",
+      hide: "Don't show this again",
+      cancel: "Cancel",
+      confirmRun: "🏃 Change into a run",
+      confirmStrength: "🏋️ Change into strength",
+    },
   },
 
   import: {

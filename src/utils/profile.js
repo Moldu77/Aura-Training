@@ -46,6 +46,7 @@ export function cleanProfile(draft) {
   return {
     ...draft,
     pseudo: String(draft.pseudo ?? "").trim(),
+    bio: String(draft.bio ?? "").trim(),
     age: withDot(draft.age),
     height: withDot(draft.height),
     weight: withDot(draft.weight),

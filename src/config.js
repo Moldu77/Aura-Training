@@ -153,6 +153,9 @@ export const CREATOR = { pseudo: "Moldu77", sex: "" };
 // Longueur maximale d'un pseudo (il doit tenir sur la licence et la story)
 export const PSEUDO_MAX_LENGTH = 24;
 
+// Longueur maximale de la bio (quelques mots sous la licence)
+export const BIO_MAX_LENGTH = 150;
+
 // Mouvements au poids du corps : la charge peut être négative (élastique qui aide,
 // ex. -15 kg). Le bouton ± apparaît à côté de leurs charges dans le planning.
 export const ASSISTED_MOVEMENTS = ["muscleUp", "pullUp", "dip"];

@@ -17,7 +17,7 @@ _Your training planner, character-sheet style._
 
 Aura Training est une application web **installable sur téléphone** pour planifier et suivre ses entraînements de force (streetlifting, powerlifting, bodybuilding). Elle réunit :
 
-- 🪪 une **licence de Traqueur** : ta carte de profil (photo, emblème de discipline, rang, titre, infos, records)
+- 🪪 une **licence de Traqueur** : ta carte de profil (photo avec l'emblème de ton rang, titre, force, bio, infos avec l'emblème de ta discipline, records)
 - 📅 un **planning de séances** éditable, semaine par semaine et jour par jour
 - 📊 des **stats d'aura** façon manga (Force, Régularité, Maîtrise et un rang de E à S), calculées à partir de tes records personnels (PR) et des séances que tu coches
 - 🏆 des **titres, emblèmes et défis** à débloquer en progressant
@@ -29,8 +29,8 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 |     | Fonctionnalité                                                                                                                                     |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 👋  | Guide de bienvenue : 3 diapos de présentation (avec une bulle ⓘ pour installer l'app sur iPhone ou Android), puis ta licence à remplir directement |
-| 🧭  | Deux pages : **Dashboard** (licence et stats) et **Training** (planning), avec la barre du bas                                                     |
-| 🪪  | Licence de Traqueur : photo, emblème de la discipline, rang, titre, étoiles, infos, records                                                        |
+| 🧭  | Barre du bas : **Dashboard** (licence et stats), **Training** (planning), **🏆 Titres** et **Compte** (modifier sa licence, langue, thème)         |
+| 🪪  | Licence de Traqueur : photo et emblème du rang, titre, étoiles, force, bio, infos (avec l'emblème de la discipline), records                       |
 | 🖼️  | Photo depuis la galerie ou l'appareil photo, à recadrer en la faisant glisser et en zoomant                                                        |
 | 🏷️  | Records comparés aux classements mondiaux (selon le sexe et la catégorie de poids)                                                                 |
 | 📅  | Planning éditable : séries, répétitions, charge et RPE prévus, **reps, charge et RPE réels**, commentaire                                          |
@@ -53,7 +53,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 ### 🕹️ Utilisation
 
 1. À la première ouverture, un **guide** présente l'app en 3 diapos. La 4e est ta **licence** : touche un champ pour le remplir (photo, pseudo, âge, taille, poids, sexe, discipline, PR). Le bouton **Terminé** s'active quand le pseudo, le sexe et la discipline sont remplis : il enregistre ta carte et ouvre le **Dashboard**. Le lien **Revoir le guide**, en bas de la page, le rouvre.
-2. La barre en bas de l'écran, toujours visible, passe d'une page à l'autre : **Dashboard** (ta licence et tes stats), **Training** (ton planning) et **Compte** (ou **Connexion**). Sur le dashboard, **Modifier le profil** change tes infos et permet de recadrer ta photo (fais-la glisser ou pince pour zoomer).
+2. La barre en bas de l'écran, toujours visible, passe d'une page à l'autre : **Dashboard** (ta licence et tes stats), **Training** (ton planning), **🏆 Titres** et **Compte** (ou **Connexion**). Sur la page **Compte**, **Modifier le profil** change ta licence : photo (recadrable : fais-la glisser ou pince pour zoomer), pseudo, **bio** (150 caractères, affichée sur la carte), infos et PR.
 3. Sur la page **Training**, choisis ta semaine, puis ton jour avec les onglets **Lun… Dim** (✓ = séance terminée, • = séance à faire). L'app rouvre toujours la semaine et le jour que tu as choisis : c'est toi qui avances.
 4. Ajoute des exercices avec **+ Exercice** : séries, répétitions, charge et RPE prévus. Pendant la séance, note tes **reps réelles**, ta **charge réelle** et ton **RPE réel** (laissés vides, ils comptent comme les valeurs prévues). Tout est enregistré automatiquement.
    - **Dips, tractions (pronation ou supination / chin-up) et muscle-ups** : la charge peut être **négative** quand un élastique t'aide (ex. `-15` = 15 kg de poids du corps en moins). Le bouton **±** à côté de la charge change le signe, pratique sur iPhone dont le clavier numérique n'a pas de « − ». Une charge négative compte comme 0 kg dans le volume soulevé, et passer de `-15` à `-10` compte bien comme une progression.
@@ -61,14 +61,14 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
 6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine en cours** la recopie dans une nouvelle semaine, ajoutée à la fin, avec les cases décochées. **Supprimer la semaine en cours** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
 7. Les **stats d'aura** et ton **rang**, sur le dashboard, se mettent à jour tout seuls. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
-8. Le bouton **🏆 Titres, emblèmes et défis**, sur ta licence, affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
+8. Le trophée **🏆** de la barre du bas ouvre **Titres, emblèmes et défis**, qui affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
 9. Sur la page **Compte**, la partie **Affichage** change la langue (**EN / FR**) et passe en mode sombre (☀ / ☾), même sans compte. Pendant le guide, ces réglages sont en haut de l'écran. Au premier lancement, l'app prend la langue de ton téléphone, puis garde ton choix.
 
 ### 🔄 Importer un programme Google Sheets
 
 1. Écris ton programme dans Google Sheets. Deux formats sont reconnus.
 
-   **Format A : un seul tableau.** Dans la fenêtre d'import du dashboard :
+   **Format A : un seul tableau.** Dans la fenêtre d'import de la page Training :
    - **Copier le modèle** copie le modèle : colle-le dans la case A1 d'un nouveau Google Sheet, chaque valeur se range dans sa colonne. C'est le plus simple sur téléphone.
    - **Télécharger le modèle** télécharge le fichier [`template-program.csv`](public/template-program.csv), à importer dans Google Sheets (_Fichier → Importer_).
 
@@ -153,7 +153,7 @@ Dans **Modifier le profil**, seul le PR se remplit : sous chaque mouvement, une 
 
 ### 🏆 Titres, emblèmes et défis
 
-Les titres et les emblèmes ne sont disponibles **que tant que leur condition est remplie** : si tes stats ou ton rang baissent, ils se **reverrouillent**. Les défis réussis, eux, restent acquis. Tout se retrouve dans la fenêtre **Titres, emblèmes et défis**, sur ta licence.
+Les titres et les emblèmes ne sont disponibles **que tant que leur condition est remplie** : si tes stats ou ton rang baissent, ils se **reverrouillent**. Les défis réussis, eux, restent acquis. Tout se retrouve dans la fenêtre **Titres, emblèmes et défis**, ouverte par le trophée de la barre du bas.
 
 **Titres.** Par défaut, la licence affiche le meilleur titre dont tu remplis les conditions. Tu peux en choisir un autre parmi ceux débloqués. Les titres s'accordent au **sexe** choisi dans le profil.
 
@@ -167,7 +167,7 @@ Les titres et les emblèmes ne sont disponibles **que tant que leur condition es
 
 **Étoiles.** ★ : un mouvement principal au niveau S et rang C ou plus. ★★ : ★, Régularité ≥ 80, 8 semaines complètes et 3 défis débloqués. ★★★ : ★★, tous les mouvements principaux au niveau S et rang S.
 
-**Emblème de discipline.** Ta discipline (streetlifting, powerlifting ou bodybuilding) a son propre emblème, affiché sur ta photo.
+**Emblème de discipline.** Ta discipline (streetlifting, powerlifting ou bodybuilding) a son propre emblème, affiché à côté du nom de ta discipline sur ta licence. L'emblème de ton rang (ou celui que tu as choisi) est, lui, en bas à droite de ta photo.
 
 **Emblèmes de rang.** Ton rang actuel débloque son emblème (et ceux d'en dessous). Plus le rang est haut, plus l'emblème est orné et animé :
 
@@ -228,7 +228,7 @@ L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau
 
 Aura Training is a web app, **installable on your phone**, to plan and track strength training (streetlifting, powerlifting, bodybuilding). It brings together:
 
-- 🪪 a **Tracker license**: your profile card (photo, discipline emblem, rank, title, info, records)
+- 🪪 a **Tracker license**: your profile card (photo with your rank emblem, title, strength, bio, info with your discipline emblem, records)
 - 📅 an editable **training plan**, week by week and day by day
 - 📊 manga-style **aura stats** (Strength, Consistency, Mastery and a rank from E to S), built on your personal records (PRs) and the sessions you tick
 - 🏆 **titles, emblems and challenges** to unlock as you progress
@@ -237,34 +237,34 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 ### 🎯 Features
 
-|     | Feature                                                                                                                         |
-| --- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 👋  | Welcome guide: 3 intro slides (with an ⓘ bubble to install the app on iPhone or Android), then your license to fill in directly |
-| 🧭  | Two pages: **Dashboard** (license and stats) and **Training** (schedule), with the bottom bar                                   |
-| 🪪  | Tracker license: photo, discipline emblem, rank, title, stars, info, PRs                                                        |
-| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                                            |
-| 🏷️  | Records compared with world rankings (by sex and weight class)                                                                  |
-| 📅  | Editable plan: planned sets, reps, load and RPE, **actual reps, load and RPE**, comment                                         |
-| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time                                        |
-| 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                                               |
-| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                                               |
-| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                                               |
-| ✅  | "Done" checkbox: a finished session is shown as a summary                                                                       |
-| 🔄  | **Import my session** (above the plan): from Google Sheets, a PDF or a photo                                                    |
-| 🧬  | Aura stats: Strength (rank E to S), Consistency and Mastery over the last 4 weeks, with help                                    |
-| 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                                                   |
-| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                                                 |
-| 🌙  | Light (paper) or dark mode, remembered on the device                                                                            |
-| 🌍  | English or French interface                                                                                                     |
-| 📱  | Works on phone, tablet and desktop                                                                                              |
-| 📲  | Installable app, works offline                                                                                                  |
-| ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                                           |
-| ℹ️  | **About** page: the project, the creator card and a link to report a problem                                                    |
+|     | Feature                                                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 👋  | Welcome guide: 3 intro slides (with an ⓘ bubble to install the app on iPhone or Android), then your license to fill in directly       |
+| 🧭  | Bottom bar: **Dashboard** (license and stats), **Training** (schedule), **🏆 Titles** and **Account** (edit license, language, theme) |
+| 🪪  | Tracker license: photo and rank emblem, title, stars, strength, bio, info (with the discipline emblem), PRs                           |
+| 🖼️  | Photo from the gallery or the camera, framed by dragging and zooming                                                                  |
+| 🏷️  | Records compared with world rankings (by sex and weight class)                                                                        |
+| 📅  | Editable plan: planned sets, reps, load and RPE, **actual reps, load and RPE**, comment                                               |
+| 🏃  | Running: a dedicated card with distance, pace (min/km), actual values and estimated time                                              |
+| 🗓️  | Weeks 1 to X: navigate, add, copy, delete the week of your choice                                                                     |
+| 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                                                     |
+| ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                                                     |
+| ✅  | "Done" checkbox: a finished session is shown as a summary                                                                             |
+| 🔄  | **Import my session** (above the plan): from Google Sheets, a PDF or a photo                                                          |
+| 🧬  | Aura stats: Strength (rank E to S), Consistency and Mastery over the last 4 weeks, with help                                          |
+| 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                                                         |
+| 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                                                       |
+| 🌙  | Light (paper) or dark mode, remembered on the device                                                                                  |
+| 🌍  | English or French interface                                                                                                           |
+| 📱  | Works on phone, tablet and desktop                                                                                                    |
+| 📲  | Installable app, works offline                                                                                                        |
+| ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                                                 |
+| ℹ️  | **About** page: the project, the creator card and a link to report a problem                                                          |
 
 ### 🕹️ How to use it
 
 1. On first launch, a **guide** presents the app in 3 slides. The 4th one is your **license**: tap a field to fill it in (photo, nickname, age, height, weight, sex, discipline, PRs). **Done** turns on once your nickname, sex and discipline are filled in: it saves your card and opens the **Dashboard**. The **Show the guide again** link at the bottom of the page reopens it.
-2. The bar at the bottom of the screen, always visible, switches pages: **Dashboard** (your license and stats), **Training** (your schedule) and **Account** (or **Log in**). On the dashboard, **Edit profile** changes your info and lets you reframe your photo (drag it or pinch to zoom).
+2. The bar at the bottom of the screen, always visible, switches pages: **Dashboard** (your license and stats), **Training** (your schedule), **🏆 Titles** and **Account** (or **Log in**). On the **Account** page, **Edit profile** changes your license: photo (reframe it: drag or pinch to zoom), nickname, **bio** (150 characters, shown on the card), info and PRs.
 3. On the **Training** page, pick your week, then your day with the **Mon… Sun** tabs (✓ = session done, • = session to do). The app always reopens the week and day you chose: you decide when to move on.
 4. Add exercises with **+ Exercise**: planned sets, reps, load and RPE. During the session, write your **actual reps**, **actual load** and **actual RPE** (left empty, they count as the planned values). Everything is saved automatically.
    - **Dips, pull-ups (including chin-ups) and muscle-ups**: the load can be **negative** when a band helps you (e.g. `-15` = 15 kg of bodyweight off). The **±** button next to the load switches the sign, handy on iPhone whose number keyboard has no "−". A negative load counts as 0 kg in the lifted volume, and going from `-15` to `-10` does count as progress.
@@ -272,12 +272,12 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
 6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy current week** copies it into a new week, added at the end, with the boxes unticked. **Delete current week** deletes the week chosen in the drop-down menu (after confirmation); the following weeks move up one number.
 7. **Aura stats** and your **rank**, on the dashboard, update on their own. **How is the aura calculated?** explains each stat.
-8. The **🏆 Titles, emblems & challenges** button on your license shows your titles, emblems and the 12 challenges. Pick the title and emblem shown on your license there (or **Automatic**).
+8. The **🏆** trophy in the bottom bar opens **Titles, emblems & challenges**, which shows your titles, emblems and the 12 challenges. Pick the title and emblem shown on your license there (or **Automatic**).
 9. On the **Account** page, the **Display** section switches the language (**EN / FR**) and turns on dark mode (☀ / ☾), even without an account. During the guide, these settings are at the top of the screen. On first launch, the app uses your phone language, then keeps your choice.
 
 ### 🔄 Google Sheets import
 
-1. Create a Google Sheet from the template: in the dashboard's import window, **Copy template** and paste it in cell A1 of a new sheet (easiest on a phone), or **Download template** and use _File → Import_. Columns: `Week`, `Day`, `Session`, `Exercise`, `Sets`, `Reps`, `Load`, `RPE`, `Comment`, plus optional `Actual reps`, `Actual load` and `Actual RPE` (French headers work too). For running, add `Distance` (km), `Pace` (min/km, e.g. `5:30`), `Actual distance` and `Actual pace`: a row with a distance becomes a run ("5 km" in `Reps` works too).
+1. Create a Google Sheet from the template: in the import window of the Training page, **Copy template** and paste it in cell A1 of a new sheet (easiest on a phone), or **Download template** and use _File → Import_. Columns: `Week`, `Day`, `Session`, `Exercise`, `Sets`, `Reps`, `Load`, `RPE`, `Comment`, plus optional `Actual reps`, `Actual load` and `Actual RPE` (French headers work too). For running, add `Distance` (km), `Pace` (min/km, e.g. `5:30`), `Actual distance` and `Actual pace`: a row with a distance becomes a run ("5 km" in `Reps` works too).
 2. Share it with _Anyone with the link → Viewer_.
 3. In the dashboard, click **Import my session** (above the plan), then **Google Sheets**; paste the link and click **Import**. Next time, one click on the button re-imports the program; **Change sheet** lets you pick another sheet.
 
@@ -304,11 +304,11 @@ Stats form a manga-style **aura system**: **three stats** and a **rank**. A sess
 
 ### 🏆 Titles, emblems and challenges
 
-Titles and emblems are only available **while their condition is met**: if your stats or rank drop, they **lock again**. Completed challenges stay yours. Find it all in the **Titles, emblems & challenges** window on your license.
+Titles and emblems are only available **while their condition is met**: if your stats or rank drop, they **lock again**. Completed challenges stay yours. Find it all in the **Titles, emblems & challenges** window, opened by the trophy in the bottom bar.
 
 - **Titles**: Guild Aspirant (start), Iron Initiate (2 complete weeks), Certified Tracker (Consistency and Mastery ≥ 50), Aura Master (rank B or higher, Consistency and Mastery ≥ 70), Arena Sovereign (rank A or S and one main lift at S level). By default the license shows your best one; you can pick another. In French, titles follow the sex chosen in the profile (e.g. Traqueur / Traqueuse Certifiée); English titles are already neutral.
 - **Stars** (★ to ★★★): main lifts at S level, Consistency, complete weeks and challenges.
-- **Discipline emblem**: your discipline (streetlifting, powerlifting or bodybuilding) has its own emblem, shown on your photo.
+- **Discipline emblem**: your discipline (streetlifting, powerlifting or bodybuilding) has its own emblem, shown next to your discipline's name on your license. Your rank emblem (or the one you picked) sits in the bottom-right corner of your photo.
 - **Rank emblems**: your current rank unlocks its emblem (and the ones below). Higher ranks add ornaments and animations: silver sheen and floating (C), orbiting aura (B), laurel and twinkling gems (A), double orbit and aura sparks (S). Animations stop if your phone asks for reduced motion.
 - **Crown of the Twelve**: a special emblem, only for those who complete **all 12 challenges**: aurora colors, "XII" in the center and a crown of 12 gems twinkling in turn, one per challenge. In **Automatic** mode, it shows on your license as soon as it is unlocked. An **ⓘ** button next to "Your emblem" explains how to get each emblem.
 - **12 Order challenges**, unlocked automatically and kept for good. Consistency: a complete week, 4 weeks in a row with 3+ sessions, Consistency ≥ 90% over 4 active weeks. Mastery: Mastery ≥ 90% over a week, a session with every strength exercise completed, Mastery ≥ 80% over 4 active weeks. Strength: a new PR, actual load up on 3 exercises, 3 main lifts at rank A, one main lift at S level. Effort: a 10,000 kg session, a run of 10 km or more.

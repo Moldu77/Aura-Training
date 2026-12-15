@@ -49,6 +49,7 @@ export default function AccountPage({
   onLogout,
   sync,
   onOpenChoice,
+  onEditProfile,
 }) {
   const { t } = useTranslation();
   const heading = usePageTitle(t("account.title"));
@@ -80,6 +81,20 @@ export default function AccountPage({
       <h2 id="account-title" tabIndex={-1} ref={heading}>
         {t("account.title")}
       </h2>
+
+      {/* Ma licence : modifier la carte du dashboard (photo, bio, infos, PR) */}
+      <section className="account-license" aria-labelledby="license-title">
+        <h3 id="license-title">{t("account.license.title")}</h3>
+        <p>{t("account.license.text")}</p>
+        <button
+          type="button"
+          className="btn-edit-profile"
+          aria-haspopup="dialog"
+          onClick={onEditProfile}
+        >
+          {t("profileCard.edit")}
+        </button>
+      </section>
 
       {/* Affichage : langue et thème, que l'on soit connecté ou non */}
       <section className="account-display" aria-labelledby="display-title">

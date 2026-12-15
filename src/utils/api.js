@@ -36,6 +36,7 @@ export const KNOWN_ERRORS = [
   "passkeyTaken",
   "unknownPasskey",
   "tooManyPasskeys",
+  "reloginRequired",
 ];
 
 // Erreur d'un appel au serveur, avec son code (et la réponse du serveur, ex. les

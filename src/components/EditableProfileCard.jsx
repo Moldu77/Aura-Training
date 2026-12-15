@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import HunterEmblem from "./HunterEmblem.jsx";
 import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
 import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
@@ -118,7 +119,7 @@ export default function EditableProfileCard({ draft, onChange, stats }) {
           {t("profileCard.title")}
         </h4>
 
-        <div className="card-side">
+        <div className="card-side card-side-stacked">
           <div className="card-photo-column">
             {/* Toute la zone de la photo est un bouton : elle ouvre la galerie ou
             l'appareil photo du téléphone */}
@@ -144,11 +145,11 @@ export default function EditableProfileCard({ draft, onChange, stats }) {
                     : "profileModal.choosePicture",
                 )}
               </span>
-              {discipline && (
-                <span className="card-badge" aria-hidden="true">
-                  <SpecialtyEmblem discipline={draft.discipline} size="100%" />
-                </span>
-              )}
+              {/* Emblème du niveau en bas à droite (comme la carte du dashboard) */}
+              <HunterEmblem
+                id={stats.rank}
+                className="hunter-rank-emblem card-photo-emblem"
+              />
             </label>
             {draft.photo && (
               <div className="card-photo-links">
@@ -182,6 +183,7 @@ export default function EditableProfileCard({ draft, onChange, stats }) {
             stars={stats.title.stars}
             force={stats.force}
             sex={draft.sex}
+            showEmblem={false}
           />
         </div>
 

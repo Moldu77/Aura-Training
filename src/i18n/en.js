@@ -11,6 +11,7 @@ const en = {
     label: "Main navigation",
     dashboard: "Dashboard",
     training: "Training",
+    titles: "Titles, emblems & challenges",
     account: "Account",
     login: "Log in",
   },
@@ -18,6 +19,11 @@ const en = {
   account: {
     title: "My account",
     // Display settings (top of the Account page)
+    // Edit the license (dashboard card)
+    license: {
+      title: "My license",
+      text: "Photo, nickname, bio, info and records shown on your card.",
+    },
     display: {
       title: "Display",
       language: "Language",
@@ -133,6 +139,7 @@ const en = {
         "This Face ID key doesn't match any account (deleted?). Log in with your email and password.",
       tooManyPasskeys:
         "Too many registered devices (10 max). Remove one first.",
+      reloginRequired: "To turn on Face ID, log in again first (for security).",
     },
   },
   theme: {
@@ -261,7 +268,7 @@ const en = {
         {
           title: "Data used by the app",
           paragraphs: [
-            "Profile: nickname, age, height, weight, sex, discipline, photo and records (PRs).",
+            "Profile: nickname, bio, age, height, weight, sex, discipline, photo and records (PRs).",
             "Training: schedule, sessions, loads, RPE, runs, completed challenges, chosen title and emblem.",
             "Settings: language, theme, displayed day, Google Sheets link and automatic import option.",
             "Sex and weight are only used to pick your class when computing your ranks (see the ⓘ button in the profile). Nothing is sent anywhere.",
@@ -293,7 +300,7 @@ const en = {
           paragraphs: [
             "No cookies, no ads, no advertising trackers.",
             'Anonymous analytics with Umami (https://umami.is), an open-source, cookie-free tool. It counts page views and a few actions to learn what is useful in the app: guide steps, ticked sets, "Done" sessions, Google Sheets, PDF or photo imports (successful or failed, never their content), shared stories, opened ⓘ bubbles, installed app.',
-            "Never sent: your nickname, photo, age, weight, sex, records, plan or sheet link. Umami does not keep your IP address and cannot recognize you.",
+            "Never sent: your nickname, bio, photo, age, weight, sex, records, plan or sheet link. Umami does not keep your IP address and cannot recognize you.",
             'Your browser\'s "Do Not Track" setting is respected. You can also refuse these statistics at any time with the checkbox at the bottom of this page.',
           ],
         },
@@ -320,7 +327,7 @@ const en = {
         {
           title: "Your rights",
           paragraphs: [
-            "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
+            "The GDPR gives you the right to access, correct, delete and retrieve your data. Since it is on your device, you do it yourself: “Edit profile” (Account page) to correct it, “Reset all data” at the bottom of the page (or your browser settings) to delete it.",
             'Account: the Account page shows your email and your Face ID / fingerprint devices; "Remove" deletes a device, and "Delete my account" erases the account from the server for good, with everything it holds (synced data, photo and devices included).',
             "For any question, contact the publisher (see above). You can also file a complaint with the CNIL, the French data protection authority: https://www.cnil.fr",
           ],
@@ -350,7 +357,7 @@ const en = {
       error: "Sync failed, trying again in 30 seconds",
       choice: "Sync paused: choose which data to keep",
     },
-    at: "(at {time})",
+    at: "Last synced at {time}",
     now: "Sync now",
     choose: "Choose",
     choice: {
@@ -403,9 +410,9 @@ const en = {
         title: "1. What is Aura Training?",
         points: [
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
-          "Your license gathers your photo, info, records and rank.",
+          "Your license gathers your photo, title, strength, bio, info and records. Your rank emblem sits in the bottom-right corner of your photo.",
           "Your data stays on your device. An account is optional: sign in with one touch using Face ID or your fingerprint. It also keeps your data on all your devices. Coming soon: the ranking and monthly challenges.",
-          "The bar at the bottom of the screen leads to the Dashboard and Training pages, and to your account, where you also set the language and dark mode.",
+          "The bar at the bottom of the screen leads to the Dashboard and Training pages, opens your titles and challenges (the trophy) and leads to your account (the gear): that's where you edit your license and set the language and dark mode.",
         ],
       },
       planning: {
@@ -422,7 +429,7 @@ const en = {
         points: [
           "Your Strength compares your PRs with the world rankings of your class: it gives your rank, from E to S.",
           "Your Consistency (sessions done) and Mastery (exercises completed) are calculated over your last 4 weeks.",
-          "Your titles and emblems follow your current stats: they lock again if your stats drop. Your 12 completed challenges stay yours.",
+          "Your titles and emblems follow your current stats: they lock again if your stats drop. Your 12 completed challenges stay yours. Find them all with the trophy in the bottom bar.",
           "Last step: create your profile card!",
         ],
       },
@@ -430,7 +437,7 @@ const en = {
     card: {
       title: "4. Create your profile card",
       intro:
-        "Here is your license: tap a field to fill it in. You can change everything later from the dashboard.",
+        "Here is your license: tap a field to fill it in. You can change everything later (and add a bio) from the Account page.",
       missing: "Still to fill in: {fields}.",
       ready: "Your card is ready! Tap “Done” to open your dashboard.",
       chooseDiscipline: "Choose your discipline to enter your records.",
@@ -479,12 +486,11 @@ const en = {
     discipline: "Discipline",
     photoOf: "Profile photo of {name}",
     photo: "Profile photo",
-    badge: "Discipline: {name}",
     rank: "Tracker rank",
     force: "Strength {n}%",
+    bio: "Bio",
     records: "Personal records",
     edit: "Edit profile",
-    titles: "Titles, emblems & challenges",
   },
 
   profileModal: {
@@ -506,6 +512,9 @@ const en = {
       "This picture format can't be read here. Please choose a JPEG or PNG picture " +
       "(on iPhone: Settings → Camera → Formats → Most Compatible).",
     pseudo: "Nickname",
+    bio: "Bio (optional)",
+    bioPlaceholder: "A few words about you, your goal…",
+    bioCount: "{n} / {max} characters",
     age: "Age",
     height: "Height (cm)",
     weight: "Weight (kg)",
@@ -932,7 +941,7 @@ const en = {
     },
     new_pr: {
       name: "New Personal Record",
-      text: 'Beat an old PR on a main lift (in "Edit profile").',
+      text: 'Beat an old PR on a main lift (in "Edit profile", Account page).',
     },
     progressive_overload: {
       name: "Progressive Overload",
@@ -960,7 +969,7 @@ const en = {
   nenHelp: {
     title: "How are the stats calculated?",
     dataText:
-      'Calculations use your PRs (in "Edit profile") and your sessions. A session counts ' +
+      'Calculations use your PRs (in "Edit profile", Account page) and your sessions. A session counts ' +
       'when its day is ticked "Done". Empty "actual" load or RPE count as the planned value.',
     statsTitle: "The 3 stats",
     statsText:

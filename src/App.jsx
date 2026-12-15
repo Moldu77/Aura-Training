@@ -168,14 +168,19 @@ export default function App() {
           setProfile((current) =>
             repairProfile({ ...data, photo: current.photo }),
           ),
+        // Le profil tel que l'app le garde (champs réparés), sans la photo
+        normalize: (data) => profileForSync(repairProfile(data)),
       },
       planning: {
         data: planning,
         apply: (data) => setPlanning(repairPlanning(data)),
+        normalize: repairPlanning,
       },
       hunter: {
         data: hunterProgress,
         apply: (data) => setHunterProgress(repairHunterProgress(data)),
+        // Titres et emblèmes remis dans l'ordre de l'app, anciens noms retirés
+        normalize: repairHunterProgress,
       },
       settings: {
         data: settingsSync,
@@ -419,8 +424,6 @@ export default function App() {
                   stats={stats}
                   titleId={displayedTitle}
                   emblemId={displayedEmblem}
-                  onEdit={() => setProfileModalOpen(true)}
-                  onOpenTitles={() => setTitlesOpen(true)}
                   isAdmin={isAdmin}
                   onSecretGesture={handleSecretGesture}
                 />
@@ -437,29 +440,6 @@ export default function App() {
                     }}
                   />
                 )}
-
-                <HunterTitlesModal
-                  open={titlesOpen}
-                  onClose={() => setTitlesOpen(false)}
-                  currentTitle={currentTitle}
-                  unlockedTitles={unlockedTitles}
-                  selectedTitle={hunterProgress.selectedTitle}
-                  onSelectTitle={selectTitle}
-                  currentRank={currentRank}
-                  unlockedEmblems={unlockedEmblems}
-                  selectedEmblem={hunterProgress.selectedEmblem}
-                  onSelectEmblem={selectEmblem}
-                  isAdmin={isAdmin}
-                  unlockedChallenges={hunterProgress.unlockedChallenges}
-                  sex={profile.sex}
-                />
-
-                <ProfileModal
-                  open={profileModalOpen}
-                  profile={profile}
-                  onClose={() => setProfileModalOpen(false)}
-                  onSave={saveProfile}
-                />
               </div>,
             )}
           />
@@ -516,6 +496,7 @@ export default function App() {
                 onLogout={handleLogout}
                 sync={sync}
                 onOpenChoice={() => setChoiceDismissed(false)}
+                onEditProfile={() => setProfileModalOpen(true)}
               />
             }
           />
@@ -527,6 +508,31 @@ export default function App() {
           {/* Adresse inconnue : retour à l'accueil */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+
+        {/* Titres, emblèmes et défis : ouverts depuis la barre du bas */}
+        <HunterTitlesModal
+          open={titlesOpen}
+          onClose={() => setTitlesOpen(false)}
+          currentTitle={currentTitle}
+          unlockedTitles={unlockedTitles}
+          selectedTitle={hunterProgress.selectedTitle}
+          onSelectTitle={selectTitle}
+          currentRank={currentRank}
+          unlockedEmblems={unlockedEmblems}
+          selectedEmblem={hunterProgress.selectedEmblem}
+          onSelectEmblem={selectEmblem}
+          isAdmin={isAdmin}
+          unlockedChallenges={hunterProgress.unlockedChallenges}
+          sex={profile.sex}
+        />
+
+        {/* « Modifier le profil » : ouvert depuis la page Compte */}
+        <ProfileModal
+          open={profileModalOpen}
+          profile={profile}
+          onClose={() => setProfileModalOpen(false)}
+          onSave={saveProfile}
+        />
       </main>
 
       {/* Compte et appareil ont chacun des données : lesquelles garder ? */}
@@ -546,13 +552,19 @@ export default function App() {
           items={[
             {
               to: DASHBOARD_PATH,
-              icon: "dashboard",
+              icon: "person",
               label: t("nav.dashboard"),
             },
             { to: TRAINING_PATH, icon: "training", label: t("nav.training") },
             {
+              onClick: () => setTitlesOpen(true),
+              open: titlesOpen,
+              icon: "titles",
+              label: t("nav.titles"),
+            },
+            {
               to: ACCOUNT_PATHS.account,
-              icon: "account",
+              icon: "settings",
               label: t(account ? "nav.account" : "nav.login"),
             },
           ]}

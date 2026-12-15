@@ -47,17 +47,18 @@ function saveSyncState(state) {
   }
 }
 
-// Empreinte d'une section (la photo est déjà du texte)
-const hashOf = (name, data) =>
-  name === PHOTO ? hashText(data || "") : hashData(data);
-
 /* Synchronisation des données de cet appareil avec le compte connecté.
 
    Paramètres :
    - account : { token, user } ou null (pas connecté : rien ne se passe)
-   - sections : { profile, planning, hunter, settings }, chacune { data, apply }
+   - sections : { profile, planning, hunter, settings }, chacune
+       { data, apply, normalize }
        data  = ce qui est envoyé au serveur (même objet tant que rien ne change)
        apply(data) = remplace les données de l'app par celles du serveur
+       normalize(data) (facultatif) = les données telles que l'app les garde
+         (ordre, valeurs réparées). Les empreintes sont calculées dessus : sans
+         ça, des données remises en ordre par l'app paraîtraient « modifiées »
+         et seraient renvoyées sans fin.
    - photo : { data, apply } (data URL, "" = pas de photo)
    - paused : vrai pendant le guide de bienvenue (données d'exemple : rien à envoyer)
    - onUnauthorized() : session expirée (ou mot de passe changé ailleurs)
@@ -106,6 +107,15 @@ export function useSync({
 
   const item = (name) =>
     name === PHOTO ? latest.current.photo : latest.current.sections[name];
+
+  // Empreinte d'une section (la photo est déjà du texte), calculée sur les
+  // données telles que l'app les garde : celles du serveur et celles d'ici
+  // se comparent alors à l'identique
+  function hashOf(name, data) {
+    if (name === PHOTO) return hashText(data || "");
+    const { normalize } = item(name);
+    return hashData(normalize ? normalize(data) : data);
+  }
 
   // Remplace les données de l'app par celles du serveur. L'empreinte est notée
   // d'abord : ce changement ne sera pas pris pour une modification à renvoyer.
@@ -173,7 +183,7 @@ export function useSync({
         // Progression : on additionne, et on renvoie si on avait plus que le serveur
         const merged = mergeHunter(item(name).data, section.data);
         state.versions[name] = section.version;
-        if (hashData(merged) === hashData(section.data)) {
+        if (hashOf(name, merged) === hashOf(name, section.data)) {
           applyRemote(name, section.data);
         } else {
           item(name).apply(merged);
@@ -225,7 +235,11 @@ export function useSync({
             : await putSyncSection(currentToken, name, { data, ...write });
         state.versions[name] = saved.version;
         state.hashes[name] = hash;
-        if (name === "hunter" && saved.data && hashData(saved.data) !== hash) {
+        if (
+          name === "hunter" &&
+          saved.data &&
+          hashOf(name, saved.data) !== hash
+        ) {
           // Le serveur avait débloqué plus de choses : on reprend l'addition
           applyRemote(name, saved.data);
         } else if (hashOf(name, item(name).data) === hash) {
@@ -324,8 +338,8 @@ export function useSync({
       applyRemote(name, data);
       // Progression : si cet appareil avait débloqué plus que le compte,
       // l'addition est à renvoyer au serveur
-      state.hashes[name] = hashData(section.data);
-      if (hashData(data) !== state.hashes[name]) {
+      state.hashes[name] = hashOf(name, section.data);
+      if (hashOf(name, data) !== state.hashes[name]) {
         state.pending[name] = Date.now();
       }
     }

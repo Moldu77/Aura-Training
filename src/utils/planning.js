@@ -5,6 +5,7 @@ import {
   DAYS_IN_WEEK,
   HUNTER_EMBLEMS,
   HUNTER_TITLES,
+  BIO_MAX_LENGTH,
   MAX_SET_BOXES,
 } from "../config.js";
 import { toNumber } from "./format.js";
@@ -15,6 +16,7 @@ import { convertLegacyRun, getRunDistance, isRun } from "./run.js";
 export function createDefaultProfile() {
   return {
     pseudo: "Gon", // pseudo affiché sur la licence (plus de nom ni de prénom)
+    bio: "Je cherche mon père… et mon premier muscle-up lesté.", // texte libre
     age: 22,
     height: 175,
     weight: 75,
@@ -33,6 +35,7 @@ export function createBlankProfile() {
   return {
     ...createDefaultProfile(),
     pseudo: "",
+    bio: "",
     age: "",
     height: "",
     weight: "",
@@ -221,6 +224,11 @@ export function repairProfile(profile) {
     ...createDefaultProfile(),
     ...rest,
     pseudo,
+    // Ancien profil sans bio : vide (et pas celle du profil de démo)
+    bio:
+      typeof profile.bio === "string"
+        ? profile.bio.slice(0, BIO_MAX_LENGTH)
+        : "",
     // Un ancien profil sans sexe n'en reçoit pas un au hasard : vide = objectifs perso
     sex: profile.sex ?? "",
     records: profile.records || {},

@@ -18,22 +18,27 @@ export default function SyncStatus({ sync, onOpenChoice }) {
   const { status, lastSyncedAt, syncNow } = sync;
   const isChoice = status === "choice";
 
+  // Heure de la dernière synchro réussie, sur sa propre ligne. Elle reste
+  // affichée pendant une nouvelle synchro : le cadre ne change pas de hauteur.
+  const time =
+    lastSyncedAt && !isChoice
+      ? new Date(lastSyncedAt).toLocaleTimeString(language, {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : null;
+
   return (
     <div className={"sync-status is-" + status}>
       <p role="status">
-        <span aria-hidden="true">{ICONS[status] ?? ICONS.idle} </span>
-        {t("sync.status." + status)}
-        {status === "synced" && lastSyncedAt && (
-          <span className="sync-time">
-            {" "}
-            {t("sync.at", {
-              time: new Date(lastSyncedAt).toLocaleTimeString(language, {
-                hour: "2-digit",
-                minute: "2-digit",
-              }),
-            })}
+        <span className="sync-label">
+          <span className="sync-icon" aria-hidden="true">
+            {ICONS[status] ?? ICONS.idle}
           </span>
-        )}
+          {t("sync.status." + status)}
+        </span>
+        {/* Espace : les lecteurs d'écran ne collent pas les deux phrases */}{" "}
+        {time && <span className="sync-time">{t("sync.at", { time })}</span>}
       </p>
       <button
         type="button"

@@ -4,7 +4,7 @@ import Modal from "./Modal.jsx";
 import PhotoCropper from "./PhotoCropper.jsx";
 import ReferenceLadder from "./ReferenceLadder.jsx";
 import SpecialtyEmblem from "./SpecialtyEmblem.jsx";
-import { DISCIPLINES, PSEUDO_MAX_LENGTH } from "../config.js";
+import { BIO_MAX_LENGTH, DISCIPLINES, PSEUDO_MAX_LENGTH } from "../config.js";
 import { formatRecord, isDecimal, toNumber } from "../utils/format.js";
 import { getReference, SEXES } from "../utils/references.js";
 import { REFERENCE_SOURCES } from "../data/liftReferences.js";
@@ -222,6 +222,7 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
       photo,
       records: withDot(draft.records),
       pseudo: String(draft.pseudo ?? "").trim(),
+      bio: String(draft.bio ?? "").trim(),
       sessionsGoal: toNumber(draft.sessionsGoal) || 5,
     });
   }
@@ -274,6 +275,24 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
         value={draft.pseudo ?? ""}
         onChange={(event) => update("pseudo", event.target.value)}
       />
+
+      {/* Bio : quelques mots affichés sur la licence (facultatif) */}
+      <label htmlFor="bio">{t("profileModal.bio")}</label>
+      <textarea
+        id="bio"
+        rows={3}
+        maxLength={BIO_MAX_LENGTH}
+        placeholder={t("profileModal.bioPlaceholder")}
+        aria-describedby="bio-count"
+        value={draft.bio ?? ""}
+        onChange={(event) => update("bio", event.target.value)}
+      />
+      <p id="bio-count" className="field-count">
+        {t("profileModal.bioCount", {
+          n: (draft.bio ?? "").length,
+          max: BIO_MAX_LENGTH,
+        })}
+      </p>
 
       <label htmlFor="age">{t("profileModal.age")}</label>
       <input

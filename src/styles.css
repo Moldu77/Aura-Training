@@ -292,6 +292,40 @@ body.modal-open {
   display: block;
 }
 
+/* Emblème du niveau sur la photo de la carte, en bas à droite (sans cadre :
+   sa propre lueur le détache de la photo) */
+.card-photo .card-photo-emblem {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 50px;
+  height: 50px;
+}
+
+/* Bio sur la licence : citation en italique, filet doré à gauche */
+.card-bio {
+  margin: 12px 0 0;
+  padding: 6px 0 6px 12px;
+  border-left: 2px solid var(--gold);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--hunter-sub-color, inherit);
+  overflow-wrap: anywhere;
+  white-space: pre-line; /* garde les retours à la ligne écrits */
+}
+
+/* Nom de la discipline précédé de son emblème */
+.card-discipline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-discipline .specialty-emblem {
+  flex-shrink: 0;
+}
+
 /* ===== Badge de rang (emblème E à S) et titre de Hunter ===== */
 .hunter-license-badge {
   display: flex;
@@ -522,20 +556,10 @@ body.modal-open {
   user-select: none;
 }
 
-.hunter-rank-emblem svg,
-.hunter-rank-emblem-small svg {
+.hunter-rank-emblem svg {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-/* Petit emblème (32px) dans l'en-tête des stats */
-.hunter-rank-emblem-small {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  margin-right: 8px;
-  vertical-align: middle;
 }
 
 .hunter-license-details {
@@ -763,14 +787,7 @@ body.modal-open {
   color: var(--gold);
 }
 
-/* Boutons de la licence : « Modifier le profil » et « Titres et défis » */
-.card-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-}
-
+/* « Modifier le profil » (page Compte) */
 .btn-edit-profile {
   display: block;
   width: 100%;
@@ -905,37 +922,11 @@ body.modal-open {
   }
 }
 
-/* « Titres et défis » : contour doré, plus discret que « Modifier le profil » */
-.btn-titles {
-  display: block;
-  width: 100%;
-  padding: 9px;
-  font: inherit;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--gold);
-  background: transparent;
-  border: 2px solid var(--gold);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .btn-titles:hover {
-    background: rgba(227, 196, 107, 0.1);
-  }
-}
-
-.btn-titles:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .btn-edit-profile:focus-visible,
 .modal button:focus-visible,
 .modal input:focus-visible,
-.modal select:focus-visible {
+.modal select:focus-visible,
+.modal textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1030,13 +1021,29 @@ body.modal-open {
 }
 
 #profile-form input,
-#profile-form select {
+#profile-form select,
+#profile-form textarea {
   padding: 9px 10px;
   font: inherit;
   color: var(--text);
   background: var(--field-bg);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
+}
+
+/* Bio : 16 px (pas de zoom sur iPhone), agrandissable en hauteur seulement */
+#profile-form textarea {
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+/* Compteur de caractères sous la bio */
+#profile-form .field-count {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--text-muted);
 }
 
 /* Modale du code secret (Président de l'Association) */
@@ -1068,6 +1075,7 @@ body.modal-open {
 
 #profile-form input:focus,
 #profile-form select:focus,
+#profile-form textarea:focus,
 .admin-code-form input:focus,
 .sync-form input[type="url"]:focus {
   border-color: var(--ink);
@@ -2768,6 +2776,152 @@ button:focus-visible,
   font-size: 0.95rem;
 }
 
+/* Carte du dashboard : la photo, puis le titre en dessous (centrés) */
+.card-side-stacked {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-side-stacked .hunter-license-badge,
+.card-side-stacked .hunter-license-badge[class*="rank-"] {
+  align-self: stretch;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  /* Pas de bord lumineux animé (aura du Président) : seulement le titre */
+  animation: none;
+}
+
+/* Photo un peu plus grande quand le titre est dessous (téléphone) */
+.card-side.card-side-stacked .card-photo,
+.card-side.card-side-stacked .card-photo-column {
+  width: 165px;
+}
+
+.card-side.card-side-stacked .card-photo-column .card-photo {
+  width: 100%;
+}
+
+/* Titre centré sous la photo, même sur ordinateur */
+.card-side.card-side-stacked .hunter-license-badge {
+  justify-content: center;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.card-side.card-side-stacked .hunter-title-line {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.card-side.card-side-stacked .hunter-license-details {
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.card-side-stacked .hunter-title-line {
+  width: 100%;
+}
+
+/* Filets dorés de chaque côté du titre, qui s'effacent vers l'extérieur */
+.card-side-stacked .hunter-title-line::before,
+.card-side-stacked .hunter-title-line::after {
+  content: "";
+  flex: 1 1 12px;
+  min-width: 12px;
+  max-width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.card-side-stacked .hunter-title-line::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.card-side-stacked .hunter-gold-title {
+  min-width: 0;
+  text-shadow: none;
+}
+
+/* Reflet clair qui traverse le titre de temps en temps (le Président garde le sien) */
+.card-side-stacked .hunter-gold-title:not(.admin-shimmer) {
+  background:
+    linear-gradient(
+      100deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 58%
+    ),
+    var(--hunter-gold-grad);
+  background-size:
+    300% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: title-shine 5s ease-in-out infinite;
+}
+
+@keyframes title-shine {
+  0%,
+  55% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      -50% 0,
+      0 0;
+  }
+}
+
+/* Force : texte puis petite jauge dorée qui se remplit à l'ouverture */
+.hunter-force {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.hunter-force-bar {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  overflow: hidden;
+}
+
+.hunter-force-bar span {
+  display: block;
+  width: var(--force);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c68b00, #f8d36a, #fff3b0);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--gold) 70%, transparent);
+  animation: force-fill 1.2s ease-out;
+}
+
+@keyframes force-fill {
+  from {
+    width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-side-stacked .hunter-gold-title:not(.admin-shimmer),
+  .hunter-force-bar span {
+    animation: none;
+  }
+}
+
 /* 360 px et plus : infos sur deux colonnes, photo un peu plus grande, fenêtres plus aérées */
 @media (min-width: 360px) {
   .card-infos,
@@ -2840,20 +2994,6 @@ button:focus-visible,
   margin: 12px 0 6px;
 }
 
-.card-compact .card-actions {
-  flex-direction: row;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.card-compact .card-actions button {
-  flex: 1 1 0;
-  min-height: 48px;
-  padding: 6px 8px;
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-}
-
 /* Tablettes et plus (640px et plus) : carte à l'horizontale,
    photo à gauche, infos à droite, comme une vraie licence */
 @media (min-width: 640px) {
@@ -2861,7 +3001,7 @@ button:focus-visible,
     max-width: 640px;
     padding: 20px;
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 250px 1fr;
     column-gap: 24px;
     align-items: start;
   }
@@ -2869,11 +3009,13 @@ button:focus-visible,
   .card-side {
     display: block;
     grid-column: 1;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 4; /* infos, bio, titre des records, records */
     margin-bottom: 0;
   }
 
-  .card-photo {
+  .card-photo,
+  .card-side.card-side-stacked .card-photo,
+  .card-side.card-side-stacked .card-photo-column {
     width: auto;
   }
 
@@ -2882,6 +3024,13 @@ button:focus-visible,
     height: 56px;
     padding: 5px;
     border-radius: 20px;
+  }
+
+  .card-photo .card-photo-emblem {
+    right: -5px;
+    bottom: -5px;
+    width: 64px;
+    height: 64px;
   }
 
   .card-photo-placeholder {
@@ -2911,9 +3060,9 @@ button:focus-visible,
   }
 
   .card-infos,
+  .card-bio,
   .card-presentation h3,
-  .card-pr,
-  .card-actions {
+  .card-pr {
     grid-column: 2;
   }
 
@@ -2924,10 +3073,6 @@ button:focus-visible,
 
   .card-presentation h3 {
     margin: 20px 0 12px;
-  }
-
-  .card-actions {
-    margin-top: 20px;
   }
 
   /* Licence du dashboard : on retrouve la mise en page normale */
@@ -2952,27 +3097,6 @@ button:focus-visible,
 
   .card-compact h3 {
     margin: 20px 0 12px;
-  }
-
-  .card-compact .card-actions {
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  .card-compact .card-actions button {
-    flex: none;
-    min-height: 0;
-    font-size: inherit;
-    letter-spacing: 0.05em;
-  }
-
-  .card-compact .card-actions .btn-edit-profile {
-    padding: 10px;
-  }
-
-  .card-compact .card-actions .btn-titles {
-    padding: 9px;
   }
 }
 
@@ -3202,8 +3326,8 @@ button:focus-visible,
    et les jauges passent à côté du tableau */
 @media (min-width: 1024px) {
   .card-presentation {
-    max-width: 720px;
-    grid-template-columns: 260px 1fr;
+    max-width: 760px;
+    grid-template-columns: 290px 1fr;
     padding: 24px;
   }
 
@@ -3470,20 +3594,26 @@ button:focus-visible,
 
 .bottom-nav ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 420px;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 480px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.bottom-nav a {
+.bottom-nav a,
+.bottom-nav button {
   position: relative; /* pour placer le halo de la page affichée */
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-height: 50px;
+  padding: 0;
   color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -3509,15 +3639,23 @@ button:focus-visible,
   transition: transform 0.15s ease;
 }
 
-/* Page affichée : icône pleine (formes remplies, traits plus épais) */
-.bottom-nav a[aria-current="page"] .bottom-nav-icon {
+/* Page affichée (ou fenêtre ouverte) : icône pleine (formes remplies, traits
+   plus épais) */
+.bottom-nav a[aria-current="page"] .bottom-nav-icon,
+.bottom-nav button[aria-expanded="true"] .bottom-nav-icon {
   fill: currentColor;
   stroke-width: 2.2;
 }
 
+/* Traits seuls (anses et pied du trophée) : jamais remplis */
+.bottom-nav-icon .bottom-nav-stroke {
+  fill: none;
+}
+
 /* Halo doré autour de l'icône de la page affichée : une lueur ronde derrière
    l'icône, et une légère lueur sur l'icône elle-même */
-.bottom-nav a[aria-current="page"]::before {
+.bottom-nav a[aria-current="page"]::before,
+.bottom-nav button[aria-expanded="true"]::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -3535,16 +3673,19 @@ button:focus-visible,
   pointer-events: none;
 }
 
-.bottom-nav a[aria-current="page"] .bottom-nav-icon {
+.bottom-nav a[aria-current="page"] .bottom-nav-icon,
+.bottom-nav button[aria-expanded="true"] .bottom-nav-icon {
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 55%, transparent));
 }
 
 /* Petit enfoncement au toucher */
-.bottom-nav a:active .bottom-nav-icon {
+.bottom-nav a:active .bottom-nav-icon,
+.bottom-nav button:active .bottom-nav-icon {
   transform: scale(0.9);
 }
 
-.bottom-nav a:focus-visible {
+.bottom-nav a:focus-visible,
+.bottom-nav button:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: -6px;
 }
@@ -3562,6 +3703,32 @@ button:focus-visible,
 
 /* ===== Page Compte : réglages d'affichage (langue et thème) =====
    Mêmes boutons que dans l'en-tête du guide, mais à l'encre sur le fond clair */
+/* Ma licence : texte court et bouton « Modifier le profil » */
+.account-license {
+  margin: 18px 0 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.account-license h3 {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.account-license p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.account-license .btn-edit-profile {
+  width: 100%;
+  min-height: 44px;
+}
+
 .account-display {
   margin: 18px 0 20px;
   padding: 0 0 8px;
@@ -5452,9 +5619,35 @@ button:focus-visible,
   border-radius: var(--radius);
 }
 
+/* Texte à gauche (il prend la place libre), bouton à droite ; sur un petit
+   écran, le bouton passe dessous, calé à droite */
 .sync-status p {
+  flex: 1 1 200px;
+  min-width: 0;
   margin: 0;
   font-size: 0.9rem;
+}
+
+.sync-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sync-icon {
+  flex-shrink: 0;
+}
+
+/* L'icône tourne pendant la synchro */
+.sync-status.is-syncing .sync-icon {
+  display: inline-block;
+  animation: spin 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-status.is-syncing .sync-icon {
+    animation: none;
+  }
 }
 
 .sync-status.is-offline,
@@ -5463,13 +5656,20 @@ button:focus-visible,
   border-color: var(--danger);
 }
 
+/* Heure de la dernière synchro : petite ligne grise sous le texte, jamais coupée */
 .sync-time {
+  display: block;
+  margin: 2px 0 0 26px; /* alignée sur le texte, après l'icône */
+  font-size: 0.78rem;
+  white-space: nowrap;
   color: var(--text-muted);
 }
 
 .sync-status .btn-link {
+  margin-left: auto;
   min-height: 36px;
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 /* Fenêtre « Ce compte a déjà des données » : deux choix côte à côte
@@ -5972,6 +6172,19 @@ button:focus-visible,
   margin: 0;
   cursor: pointer;
   border-style: dashed;
+}
+
+/* Emblème du niveau plus petit sur téléphone : il laisse lire « Choisir ta photo » */
+.card-editable .card-photo-input .card-photo-emblem {
+  width: 36px;
+  height: 36px;
+}
+
+@media (min-width: 640px) {
+  .card-editable .card-photo-input .card-photo-emblem {
+    width: 64px;
+    height: 64px;
+  }
 }
 
 .card-editable.has-photo .card-photo-input {

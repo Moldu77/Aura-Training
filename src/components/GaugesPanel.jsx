@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Gauge from "./Gauge.jsx";
-import HunterEmblem from "./HunterEmblem.jsx";
 import NenHelpModal from "./NenHelpModal.jsx";
 import { formatRecord } from "../utils/format.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
@@ -52,11 +51,8 @@ export default function GaugesPanel({ stats, inModal = false }) {
 
       {isShown("stats") && (
         <>
+          {/* Rang en texte seulement : son emblème est déjà sur la photo de la carte */}
           <p className="nen-aura">
-            <HunterEmblem
-              id={stats.rank}
-              className="hunter-rank-emblem-small"
-            />
             {t("stats.rankLine", { n: stats.force, rank: stats.rank })}
           </p>
           <ul className="gauge-list">

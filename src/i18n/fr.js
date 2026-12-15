@@ -9,6 +9,7 @@ const fr = {
     label: "Navigation principale",
     dashboard: "Dashboard",
     training: "Training",
+    titles: "Titres, emblèmes et défis",
     account: "Compte",
     login: "Connexion",
   },
@@ -16,6 +17,11 @@ const fr = {
   account: {
     title: "Mon compte",
     // Réglages d'affichage (en haut de la page Compte)
+    // Modifier la licence (carte du dashboard)
+    license: {
+      title: "Ma licence",
+      text: "Photo, pseudo, bio, infos et records affichés sur ta carte.",
+    },
     display: {
       title: "Affichage",
       language: "Langue",
@@ -135,6 +141,8 @@ const fr = {
         "Cette clé Face ID ne correspond à aucun compte (supprimé ?). Connecte-toi avec ton email et ton mot de passe.",
       tooManyPasskeys:
         "Trop d'appareils enregistrés (10 au maximum). Retires-en un d'abord.",
+      reloginRequired:
+        "Pour activer Face ID, reconnecte-toi d'abord (par sécurité).",
     },
   },
   theme: {
@@ -263,7 +271,7 @@ const fr = {
         {
           title: "Données utilisées par l'app",
           paragraphs: [
-            "Profil : pseudo, âge, taille, poids, sexe, discipline, photo et records (PR).",
+            "Profil : pseudo, bio, âge, taille, poids, sexe, discipline, photo et records (PR).",
             "Entraînement : planning, séances, charges, RPE, courses, défis réussis, titre et emblème choisis.",
             "Réglages : langue, thème, jour affiché, lien du tableur Google Sheets et option d'import automatique.",
             "Le sexe et le poids servent uniquement à choisir ta catégorie pour calculer tes rangs (voir le bouton ⓘ du profil). Rien n'est envoyé ailleurs.",
@@ -295,7 +303,7 @@ const fr = {
           paragraphs: [
             "Aucun cookie, aucune publicité, aucun traceur publicitaire.",
             "Mesure d'audience anonyme avec Umami (https://umami.is), un outil open source sans cookie. Il compte les pages vues et quelques actions pour savoir ce qui sert ou non dans l'app : étapes du guide, séries cochées, séances « Fait », imports Google Sheets, PDF ou photo (réussis ou en erreur, jamais leur contenu), stories partagées, bulles ⓘ ouvertes, app installée.",
-            "Ne sont jamais envoyés : ton pseudo, ta photo, ton âge, ton poids, ton sexe, tes records, ton planning ni le lien de ton tableur. Umami ne conserve pas ton adresse IP et ne permet pas de te reconnaître.",
+            "Ne sont jamais envoyés : ton pseudo, ta bio, ta photo, ton âge, ton poids, ton sexe, tes records, ton planning ni le lien de ton tableur. Umami ne conserve pas ton adresse IP et ne permet pas de te reconnaître.",
             "Le réglage « Ne pas me pister » (Do Not Track) de ton navigateur est respecté. Tu peux aussi refuser ces statistiques à tout moment avec la case en bas de cette page.",
           ],
         },
@@ -322,7 +330,7 @@ const fr = {
         {
           title: "Tes droits",
           paragraphs: [
-            "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
+            "Le RGPD te donne le droit d'accéder à tes données, de les corriger, de les effacer et de les récupérer. Comme elles sont sur ton appareil, tu le fais toi-même : « Modifier le profil » (page Compte) pour les corriger, « Effacer toutes les données » en bas de page (ou les réglages de ton navigateur) pour les supprimer.",
             "Compte : la page Compte affiche ton email et tes appareils Face ID / empreinte ; « Retirer » supprime un appareil, et « Supprimer mon compte » efface le compte du serveur pour de bon, avec tout ce qu'il contient (données synchronisées, photo et appareils compris).",
             "Pour toute question, contacte l'éditeur (voir plus haut). Tu peux aussi adresser une réclamation à la CNIL : https://www.cnil.fr",
           ],
@@ -353,7 +361,7 @@ const fr = {
       error: "La synchronisation a échoué, nouvel essai dans 30 secondes",
       choice: "Synchronisation en pause : choisis quelles données garder",
     },
-    at: "(à {time})",
+    at: "Dernière synchro à {time}",
     now: "Synchroniser maintenant",
     choose: "Choisir",
     choice: {
@@ -409,9 +417,9 @@ const fr = {
         title: "1. Aura Training, c'est quoi ?",
         points: [
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
-          "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
+          "Ta licence réunit ta photo, ton titre, ta force, ta bio, tes infos et tes records. L'emblème de ton rang est en bas à droite de ta photo.",
           "Tes données restent sur ton appareil. Le compte est facultatif : connexion en un geste avec Face ID ou ton empreinte. Il garde aussi tes données sur tous tes appareils. Bientôt : le classement et les défis mensuels.",
-          "La barre en bas de l'écran mène aux pages Dashboard et Training, et à ton compte, où tu règles aussi la langue et le mode sombre.",
+          "La barre en bas de l'écran mène aux pages Dashboard et Training, ouvre tes titres et défis (le trophée) et mène à ton compte (le rouage) : c'est là que tu modifies ta licence et que tu règles la langue et le mode sombre.",
         ],
       },
       planning: {
@@ -428,7 +436,7 @@ const fr = {
         points: [
           "Ta Force compare tes PR aux classements mondiaux de ta catégorie : elle donne ton rang, de E à S.",
           "Ta Régularité (séances faites) et ta Maîtrise (exercices réussis) se calculent sur tes 4 dernières semaines.",
-          "Tes titres et emblèmes suivent tes stats du moment : ils se reverrouillent si elles baissent. Les 12 défis réussis, eux, restent à toi.",
+          "Tes titres et emblèmes suivent tes stats du moment : ils se reverrouillent si elles baissent. Les 12 défis réussis, eux, restent à toi. Retrouve-les avec le trophée de la barre du bas.",
           "Dernière étape : crée ta carte de profil !",
         ],
       },
@@ -436,7 +444,7 @@ const fr = {
     card: {
       title: "4. Crée ta carte de profil",
       intro:
-        "Voici ta licence : touche un champ pour le remplir. Tu pourras tout modifier plus tard depuis le dashboard.",
+        "Voici ta licence : touche un champ pour le remplir. Tu pourras tout modifier plus tard (et ajouter une bio) depuis la page Compte.",
       missing: "Encore à remplir : {fields}.",
       ready:
         "Ta carte est prête ! Appuie sur « Terminé » pour ouvrir ton dashboard.",
@@ -483,12 +491,11 @@ const fr = {
     discipline: "Discipline",
     photoOf: "Photo de profil de {name}",
     photo: "Photo de profil",
-    badge: "Discipline : {name}",
     rank: "Rang de Traqueur",
     force: "Force {n}%",
+    bio: "Bio",
     records: "Records personnels",
     edit: "Modifier le profil",
-    titles: "Titres, emblèmes et défis",
   },
 
   profileModal: {
@@ -510,6 +517,9 @@ const fr = {
       "Ce format de photo ne peut pas être lu ici. Choisis une photo JPEG ou PNG " +
       "(sur iPhone : Réglages → Appareil photo → Formats → Le plus compatible).",
     pseudo: "Pseudo",
+    bio: "Bio (facultatif)",
+    bioPlaceholder: "Quelques mots sur toi, ton objectif…",
+    bioCount: "{n} / {max} caractères",
     age: "Âge",
     height: "Taille (cm)",
     weight: "Poids (kg)",
@@ -942,7 +952,7 @@ const fr = {
     },
     new_pr: {
       name: "Nouveau Record (PR)",
-      text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil »).",
+      text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil », page Compte).",
     },
     progressive_overload: {
       name: "Surcharge Progressive",
@@ -969,7 +979,7 @@ const fr = {
   nenHelp: {
     title: "Comment les stats sont-elles calculées ?",
     dataText:
-      "Les calculs utilisent tes PR (dans « Modifier le profil ») et tes séances. Une séance " +
+      "Les calculs utilisent tes PR (dans « Modifier le profil », page Compte) et tes séances. Une séance " +
       "compte quand le jour est coché « Fait ». Une charge ou un RPE « réels » laissés vides " +
       "comptent comme la valeur prévue.",
     statsTitle: "Les 3 stats",

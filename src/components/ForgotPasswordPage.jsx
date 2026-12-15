@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import AuthStatus from "./AuthStatus.jsx";
+import EmailField from "./EmailField.jsx";
 import { ACCOUNT_PATHS } from "../config.js";
 import { useApiAction } from "../hooks/useApiAction.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
@@ -49,22 +50,14 @@ export default function ForgotPasswordPage() {
         <>
           <p className="account-intro">{t("account.forgot.intro")}</p>
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
-            <div className="auth-field">
-              <label htmlFor="forgot-email">{t("account.email")}</label>
-              <input
-                id="forgot-email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                aria-invalid={error === "invalidEmail" ? "true" : undefined}
-                aria-describedby="forgot-error"
-                required
-              />
-            </div>
+            <EmailField
+              id="forgot-email"
+              label={t("account.email")}
+              value={email}
+              onChange={setEmail}
+              invalid={error === "invalidEmail"}
+              describedBy="forgot-error"
+            />
             <AuthStatus id="forgot-error" slow={slow} error={error} />
             <button type="submit" className="btn-auth-submit" disabled={busy}>
               {busy ? t("account.sending") : t("account.forgot.submit")}

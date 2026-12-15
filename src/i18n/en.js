@@ -24,6 +24,7 @@ const en = {
     loginTab: "Log in",
     signupTab: "Create an account",
     email: "Email",
+    didYouMean: "Did you mean {email}?",
     password: "Password",
     confirmPassword: "Confirm password",
     passwordHint:

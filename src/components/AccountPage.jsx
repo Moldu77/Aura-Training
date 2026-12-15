@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import AuthStatus from "./AuthStatus.jsx";
+import EmailField from "./EmailField.jsx";
 import PasskeySection from "./PasskeySection.jsx";
 import PasswordField from "./PasswordField.jsx";
 import { ACCOUNT_PATHS, PASSWORD_MIN_LENGTH, STORAGE_KEYS } from "../config.js";
@@ -330,22 +331,14 @@ function SignInForm({ onLogin, passkeys }) {
       </div>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        <div className="auth-field">
-          <label htmlFor="account-email">{t("account.email")}</label>
-          <input
-            id="account-email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={error === "invalidEmail" ? "true" : undefined}
-            aria-describedby="account-error"
-            required
-          />
-        </div>
+        <EmailField
+          id="account-email"
+          label={t("account.email")}
+          value={email}
+          onChange={setEmail}
+          invalid={error === "invalidEmail"}
+          describedBy="account-error"
+        />
 
         <PasswordField
           id="account-password"

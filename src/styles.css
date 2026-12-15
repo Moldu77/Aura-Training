@@ -5377,6 +5377,27 @@ button:focus-visible,
   border-color: var(--danger);
 }
 
+/* « Tu voulais dire gon@gmail.com ? » sous le champ email */
+.email-fix {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.email-fix-button {
+  min-height: 32px;
+  padding: 2px 4px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
 /* Mot de passe : le bouton « œil » est posé dans le champ, à droite */
 .password-input {
   position: relative;

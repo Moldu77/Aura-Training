@@ -22,6 +22,7 @@ const fr = {
     loginTab: "Se connecter",
     signupTab: "Créer un compte",
     email: "Email",
+    didYouMean: "Tu voulais dire {email} ?",
     password: "Mot de passe",
     confirmPassword: "Confirme le mot de passe",
     passwordHint:

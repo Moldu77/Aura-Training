@@ -13,6 +13,9 @@ import { track } from "../utils/analytics.js";
 
 const EMPTY_SETTINGS = { url: "", syncOnLoad: false, lastSync: "" };
 
+// Vrai dès que l'import automatique a été tenté depuis l'ouverture de l'app
+let autoImportDone = false;
+
 // Bouton « Importer ma séance » : une fenêtre propose Google Sheets, un PDF ou une photo.
 // - Google Sheets : le tableur est la source du programme, les semaines qu'il contient
 //   remplacent les mêmes semaines du dashboard. Lecture seule : rien n'est écrit dedans.
@@ -125,14 +128,15 @@ export default function SheetsBar({ planning, setPlanning, shownDay }) {
     }
   }
 
-  // Import automatique à l'ouverture de l'app (si l'option est cochée).
-  // La ref évite un double import en mode développement (React lance les effets deux fois).
-  const autoImportDone = useRef(false);
+  // Import automatique à l'ouverture de l'app (si l'option est cochée), une seule fois.
+  // Une variable du module (et pas une ref) : elle n'est pas remise à zéro quand on
+  // quitte la page Training puis qu'on y revient. Elle évite aussi le double import du
+  // mode développement (React lance les effets deux fois).
   useEffect(() => {
-    if (autoImportDone.current) {
+    if (autoImportDone) {
       return;
     }
-    autoImportDone.current = true;
+    autoImportDone = true;
     if (settings.url && settings.syncOnLoad) {
       runImport(settings.url, true);
     }

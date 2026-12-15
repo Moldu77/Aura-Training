@@ -1,31 +1,32 @@
 import { NavLink } from "react-router";
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Icônes sobres au trait : elles prennent la couleur du texte (currentColor)
+// Icônes sobres au trait, en formes fermées pour pouvoir être remplies sur la page
+// affichée (CSS). Elles prennent la couleur du texte (currentColor).
 const ICONS = {
   // Dashboard : trois barres de stats
   dashboard: (
     <>
-      <path d="M4 20V11" />
-      <path d="M12 20V4" />
-      <path d="M20 20v-6" />
+      <rect x="3.5" y="12" width="4" height="8.5" rx="1" />
+      <rect x="10" y="3.5" width="4" height="17" rx="1" />
+      <rect x="16.5" y="8.5" width="4" height="12" rx="1" />
     </>
   ),
-  // Training : haltère
+  // Training : haltère (deux disques et la barre)
   training: (
     <>
-      <path d="M7 6v12" />
-      <path d="M17 6v12" />
-      <path d="M3.5 9.5v5" />
-      <path d="M20.5 9.5v5" />
-      <path d="M7 12h10" />
+      <rect x="4.5" y="6" width="4" height="12" rx="1" />
+      <rect x="15.5" y="6" width="4" height="12" rx="1" />
+      <path d="M2 10v4" />
+      <path d="M22 10v4" />
+      <path d="M8.5 12h7" />
     </>
   ),
   // Compte : silhouette
   account: (
     <>
       <circle cx="12" cy="8" r="4" />
-      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z" />
     </>
   ),
 };

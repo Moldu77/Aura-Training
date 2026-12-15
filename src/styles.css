@@ -3453,9 +3453,10 @@ button:focus-visible,
 }
 
 /* ===== Barre de navigation du bas (Dashboard, Training, Compte) =====
-   Fixée en bas de l'écran : elle reste visible pendant le défilement, à portée du
-   pouce. Volontairement discrète (fine, couleur du papier, translucide) pour ne pas
-   gêner pendant la séance. Cachée pendant le guide de bienvenue. */
+   Style « réseau social » : fond plein, trait fin en haut, icônes seules (le nom de
+   la page reste lu par les lecteurs d'écran). L'icône de la page affichée devient
+   pleine. Fixée en bas : elle reste visible pendant le défilement.
+   Cachée pendant le guide de bienvenue. */
 .bottom-nav {
   position: fixed;
   right: 0;
@@ -3463,10 +3464,8 @@ button:focus-visible,
   left: 0;
   z-index: 8; /* sous les modales (10) */
   padding-bottom: env(safe-area-inset-bottom, 0px); /* barre de l'iPhone */
-  background: color-mix(in srgb, var(--panel-bg) 88%, transparent);
+  background: var(--panel-bg);
   border-top: 1px solid var(--line-soft);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .bottom-nav ul {
@@ -3479,47 +3478,80 @@ button:focus-visible,
 }
 
 .bottom-nav a {
+  position: relative; /* pour placer le halo de la page affichée */
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 48px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-  text-decoration: none;
+  min-height: 50px;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Nom de la page : caché à l'écran, lu par les lecteurs d'écran */
+.bottom-nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .bottom-nav-icon {
-  width: 20px;
-  height: 20px;
+  position: relative; /* au-dessus du halo */
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 0.15s ease;
 }
 
-/* Page affichée (NavLink ajoute aria-current="page") : à l'encre, un peu plus appuyée */
-.bottom-nav a[aria-current="page"] {
-  font-weight: 800;
-  color: var(--ink);
+/* Page affichée : icône pleine (formes remplies, traits plus épais) */
+.bottom-nav a[aria-current="page"] .bottom-nav-icon {
+  fill: currentColor;
+  stroke-width: 2.2;
+}
+
+/* Halo doré autour de l'icône de la page affichée : une lueur ronde derrière
+   l'icône, et une légère lueur sur l'icône elle-même */
+.bottom-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--gold) 38%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 14%, transparent) 55%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .bottom-nav a[aria-current="page"] .bottom-nav-icon {
-  stroke-width: 2.4;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 55%, transparent));
+}
+
+/* Petit enfoncement au toucher */
+.bottom-nav a:active .bottom-nav-icon {
+  transform: scale(0.9);
 }
 
 .bottom-nav a:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: -4px;
+  outline-offset: -6px;
 }
 
-@media (hover: hover) {
-  .bottom-nav a:hover {
-    color: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-icon {
+    transition: none;
   }
 }
 
@@ -3531,7 +3563,7 @@ button:focus-visible,
 /* ===== Page Compte : réglages d'affichage (langue et thème) =====
    Mêmes boutons que dans l'en-tête du guide, mais à l'encre sur le fond clair */
 .account-display {
-  margin: 0 0 20px;
+  margin: 18px 0 20px;
   padding: 0 0 8px;
   border-bottom: 1px solid var(--line-soft);
 }
@@ -3582,6 +3614,17 @@ button:focus-visible,
   padding: 0 4px;
   border: none;
   border-radius: 999px;
+}
+
+/* Le texte « Mode sombre » répète l'étiquette « Thème » : caché à l'écran,
+   mais toujours lu par les lecteurs d'écran (même sur ordinateur) */
+.account-display .theme-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .account-display .theme-toggle-track {
@@ -5179,10 +5222,12 @@ button:focus-visible,
   max-width: 460px;
 }
 
-/* Lien « Retour » sur sa propre ligne, au-dessus du titre */
-.account-page .legal-back {
+/* Lien « Retour » sur sa propre ligne, au-dessus du titre, avec un espace avant
+   le titre (pages À propos, Mentions légales, RGPD et Compte) */
+.legal-page .legal-back {
   display: flex;
   gap: 4px; /* espace après la flèche (supprimé par flex sinon) */
+  margin-bottom: 16px;
 }
 
 .account-intro {

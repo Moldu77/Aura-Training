@@ -34,7 +34,6 @@
   --on-ink: #fff; /* texte posé sur un fond d'encre */
   --header-bg: #16130f; /* l'en-tête reste noir dans les deux thèmes */
   --tone-bg: #ece4d0; /* fond des bandeaux tramés */
-  --grid-line: rgba(22, 19, 15, 0.22); /* grille de l'hexagone */
   --text: var(--ink);
   --text-muted: #5f594f;
   --line-soft: rgba(22, 19, 15, 0.16);
@@ -84,7 +83,6 @@
   --ink: #ece4d2; /* « l'encre » devient claire : traits et cadres blancs */
   --on-ink: #16130f;
   --tone-bg: #2a2621;
-  --grid-line: rgba(236, 228, 210, 0.2);
   --text-muted: #b1a996;
   --line-soft: rgba(236, 228, 210, 0.14);
   --gold: #e3c46b;
@@ -201,151 +199,6 @@ body.modal-open {
   border-bottom: 4px solid var(--ink);
 }
 
-/* Menu des pages (Dashboard, Training, Compte).
-   Téléphone : replié derrière le bouton hamburger (.menu-toggle), et déplié
-   en colonne sous les réglages, sur toute la largeur.
-   Ordinateur (720 px et plus) : toujours affiché, en ligne sous le titre. */
-.main-menu {
-  display: none;
-  order: 3; /* sous la ligne langue / thème / hamburger */
-  width: 100%;
-  max-width: 360px;
-}
-
-.main-menu.is-open {
-  display: block;
-}
-
-.site-header ul {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-header a {
-  /* 44 px de haut : confortable au doigt */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  color: #fff;
-  text-decoration: none;
-  border: 2px solid transparent;
-}
-
-/* Bouton hamburger : trois traits, qui deviennent une croix quand le menu est ouvert */
-.menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 40px;
-  padding: 0;
-  color: #fff;
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.menu-icon,
-.menu-icon::before,
-.menu-icon::after {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: currentColor;
-  border-radius: 1px;
-  transition: transform 0.2s ease;
-}
-
-.menu-icon {
-  position: relative;
-}
-
-.menu-icon::before,
-.menu-icon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-
-.menu-icon::before {
-  top: -6px;
-}
-
-.menu-icon::after {
-  top: 6px;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon {
-  background: transparent;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon::before {
-  transform: translateY(6px) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon::after {
-  transform: translateY(-6px) rotate(-45deg);
-}
-
-.menu-toggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-icon::before,
-  .menu-icon::after {
-    transition: none;
-  }
-}
-
-@media (min-width: 720px) {
-  .menu-toggle {
-    display: none;
-  }
-
-  .main-menu {
-    display: block;
-    order: 0;
-    width: auto;
-    max-width: none;
-  }
-
-  .site-header ul {
-    flex-direction: row;
-    gap: 8px;
-  }
-}
-
-/* Page affichée (NavLink ajoute aria-current="page") : case pleine */
-.site-header a[aria-current="page"],
-.site-header a:focus-visible {
-  color: var(--ink);
-  background: var(--panel-bg);
-  border-color: var(--ink);
-  outline: none;
-}
-
-@media (hover: hover) {
-  .site-header a:hover {
-    color: var(--ink);
-    background: var(--panel-bg);
-    border-color: var(--ink);
-    outline: none;
-  }
-}
-
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -356,10 +209,6 @@ body.modal-open {
   font-size: 0.8rem;
   color: var(--text-muted);
   border-top: 3px solid var(--ink);
-}
-
-.site-footer p {
-  margin: 0;
 }
 
 /* Cache visuellement un élément, mais le garde lisible pour les lecteurs d'écran */
@@ -2540,38 +2389,14 @@ button:focus-visible,
   --gauge-color: #c99a2e;
 }
 
-/* ===== Type d'aura (Nen) ===== */
-.nen-type {
-  margin-top: 14px;
-  text-align: center;
-}
-
-.nen-type-label {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.nen-type-name {
-  margin: 4px 0 2px;
-  font-family: var(--font-title);
-  font-size: 1.45rem;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-}
-
-.nen-type-hint {
-  margin: 4px 0 0;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-
+/* ===== Rang et Force (bloc des stats) ===== */
 .nen-aura {
-  display: inline-block;
-  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 14px auto 4px;
   padding: 3px 12px;
   font-size: 0.8rem;
   font-weight: 800;
@@ -2581,157 +2406,19 @@ button:focus-visible,
   border-radius: var(--radius);
 }
 
-.nen-chart {
-  position: relative;
-  margin: 8px 0 0;
-}
-
-.nen-chart svg {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  height: auto;
-  margin: 0 auto;
-  overflow: hidden; /* rien ne dépasse de la carte */
-}
-
-/* Grille au crayon, forme dorée cernée d'encre */
-.nen-grid {
-  fill: none;
-  stroke: var(--grid-line);
-  stroke-width: 1;
-}
-
-.nen-shape {
-  fill: rgba(201, 154, 46, 0.35);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
-.nen-dot {
-  fill: var(--ink);
-  stroke: var(--panel-bg);
-  stroke-width: 2;
-}
-
-.nen-hit {
-  fill: transparent;
-  cursor: help;
-}
-
-.nen-label {
-  font-size: 12.5px;
-  fill: var(--text-muted);
-}
-
-.nen-label.is-user-type {
-  font-weight: 700;
-  fill: var(--text);
-}
-
-/* Info-bulle en forme de bulle de dialogue */
-.nen-tooltip {
-  position: absolute;
-  z-index: 2;
-  width: max-content;
-  max-width: min(220px, 90%);
-  padding: 8px 12px;
-  font-size: 0.75rem;
-  color: var(--ink);
-  text-align: left;
-  pointer-events: none;
-  background: var(--field-bg);
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  transform: translate(-50%, calc(-100% - 14px));
-}
-
-/* Petite pointe de la bulle */
-.nen-tooltip::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -9px;
-  width: 14px;
-  height: 14px;
-  background: var(--field-bg);
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  transform: translateX(-50%) rotate(45deg);
-}
-
-/* Téléphone : tableau des 6 types replié sous l'hexagone */
-.nen-details {
-  margin-top: 8px;
-  text-align: left;
-}
-
-.nen-details summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-/* Flèche qui montre que la partie s'ouvre (display: flex retire celle du navigateur) */
-.nen-details summary::before {
-  content: "▸";
-  margin-right: 8px;
-}
-
-.nen-details[open] summary::before {
-  content: "▾";
-}
-
 /* Onglets des stats (téléphone) : sous le titre du bloc */
 .stats-tabs {
   margin: 14px 0 0;
 }
 
-/* Partie « Piliers » ou « Mouvements » juste sous les onglets : moins d'espace */
+/* Partie « Mouvements » juste sous les onglets : moins d'espace */
 .stats-tabs + h3 {
   margin-top: 20px;
 }
 
-.nen-type-list {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.875rem;
-  text-align: left;
-}
-
-.nen-type-list li {
-  display: grid;
-  grid-template-columns: 1fr 48px 72px;
-  gap: 6px;
-  padding: 7px 8px;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--line-soft);
-}
-
-/* Type de l'utilisateur : surligné à l'encre */
-.nen-type-list li.is-user-type {
-  font-weight: 800;
-  color: var(--on-ink);
-  background: var(--ink);
-  border-radius: var(--radius);
-}
-
-.nen-list-score,
-.nen-list-affinity {
-  text-align: right;
-}
-
-/* Bouton tout en bas des stats, qui ouvre la modale d'explication du Nen */
-/* « Ten, Zetsu et Ren : lissés sur 4 semaines » sous le titre des principes */
+/* « Régularité et Maîtrise : sur les 4 dernières semaines… » sous les jauges */
 .gauge-note {
-  margin: -4px 0 16px;
+  margin: 4px 0 16px;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -3762,6 +3449,166 @@ button:focus-visible,
   }
   .site-footer {
     padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ===== Barre de navigation du bas (Dashboard, Training, Compte) =====
+   Fixée en bas de l'écran : elle reste visible pendant le défilement, à portée du
+   pouce. Volontairement discrète (fine, couleur du papier, translucide) pour ne pas
+   gêner pendant la séance. Cachée pendant le guide de bienvenue. */
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8; /* sous les modales (10) */
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* barre de l'iPhone */
+  background: color-mix(in srgb, var(--panel-bg) 88%, transparent);
+  border-top: 1px solid var(--line-soft);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.bottom-nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.bottom-nav-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page affichée (NavLink ajoute aria-current="page") : à l'encre, un peu plus appuyée */
+.bottom-nav a[aria-current="page"] {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.bottom-nav a[aria-current="page"] .bottom-nav-icon {
+  stroke-width: 2.4;
+}
+
+.bottom-nav a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .bottom-nav a:hover {
+    color: var(--ink);
+  }
+}
+
+/* Le pied de page laisse la place à la barre, pour que ses liens restent touchables */
+.bottom-nav + .site-footer {
+  padding-bottom: calc(32px + 52px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ===== Page Compte : réglages d'affichage (langue et thème) =====
+   Mêmes boutons que dans l'en-tête du guide, mais à l'encre sur le fond clair */
+.account-display {
+  margin: 0 0 20px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Petit titre gris, comme une étiquette */
+.account-display h3 {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.account-display-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.account-display .language-switch {
+  align-items: normal;
+  border: 1px solid var(--line-soft);
+}
+
+.account-display .language-switch button {
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.account-display .language-switch button + button {
+  border-left: 1px solid var(--line-soft);
+}
+
+.account-display .language-switch button[aria-pressed="true"] {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.account-display .theme-toggle {
+  min-height: 34px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 999px;
+}
+
+.account-display .theme-toggle-track {
+  width: 36px;
+  height: 20px;
+  background: var(--line-soft);
+}
+
+.account-display .theme-toggle-thumb {
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
+  color: var(--panel-bg);
+  background: var(--text-muted);
+}
+
+.account-display .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
+  transform: translateX(16px);
+}
+
+@media (hover: hover) {
+  .account-display .language-switch button[aria-pressed="false"]:hover {
+    background: var(--line-soft);
+  }
+
+  .account-display .theme-toggle:hover {
+    background: transparent;
   }
 }
 

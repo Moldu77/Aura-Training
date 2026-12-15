@@ -11,7 +11,7 @@ import { getAdminKey, getTitleKey } from "../utils/nenCalculator.js";
 
 // Les 3 modèles de sticker : compact, carte Licence, jauge d'Aura Nen
 const TEMPLATES = ["compact", "license", "aura"];
-const PRINCIPLES = ["ten", "zetsu", "ren", "hatsu"];
+const SECOND_STATS = ["regularity", "mastery"];
 // Boutons des réseaux :
 // - téléphone : feuille de partage du système (on y choisit l'appli)
 // - ordinateur : l'image est enregistrée et le site du réseau s'ouvre dans un onglet
@@ -324,14 +324,14 @@ export default function StoryShareModal({
                     <span className="stk-hybrid-tag">{t("story.hybrid")}</span>
                     {hybridBlock}
                     <p className="stk-hybrid-foot">
-                      {t("story.aura")} {stats.aura}% · {rpeText}
+                      {t("story.aura")} {stats.force}% · {rpeText}
                     </p>
                   </>
                 ) : (
                   <div className="stk-stats">
                     {highlightBlocks}
                     <div>
-                      <strong>{stats.aura}%</strong>
+                      <strong>{stats.force}%</strong>
                       <span>{t("story.aura")}</span>
                     </div>
                   </div>
@@ -414,15 +414,14 @@ export default function StoryShareModal({
                   id={isAdmin ? "admin" : emblemId}
                   className="stk-emblem stk-emblem-big"
                 />
-                <span className="stk-aura-score">{stats.aura}%</span>
+                <span className="stk-aura-score">{stats.force}%</span>
                 <span className="stk-aura-label">
                   {t("story.auraLevel", { rank: stats.rank })}
                 </span>
                 <div className="stk-aura-principles">
-                  {PRINCIPLES.map((id) => (
+                  {SECOND_STATS.map((id) => (
                     <span key={id}>
-                      {t("stats.principleNames." + id).toUpperCase()}{" "}
-                      {stats.principles[id]}%
+                      {t("stats.names." + id).toUpperCase()} {stats[id]}%
                     </span>
                   ))}
                 </div>

@@ -23,9 +23,7 @@ export function createDefaultProfile() {
     photo: "",
     records: { muscleUp: 15, pullUp: 40, dip: 70, squat: 150 },
     goals: {}, // vide = on utilise les objectifs par défaut de DISCIPLINES
-    sessionsGoal: 5, // objectif de séances par semaine (Ten)
-    distanceGoal: 30, // objectif de course par semaine en km (Émission), 0 = pas de course
-    repsGoal: 150, // objectif de reps par semaine (Émission quand distanceGoal = 0)
+    sessionsGoal: 5, // objectif de séances par semaine (Régularité)
   };
 }
 
@@ -44,8 +42,9 @@ export function createBlankProfile() {
   };
 }
 
-// Progression du Hunter : défis, titres et emblèmes débloqués (gardés pour toujours),
-// titre et emblème choisis par l'utilisateur (null = automatique : ceux du moment)
+// Progression du Hunter : défis réussis (gardés pour toujours), titre et emblème choisis
+// (unlockedTitles / unlockedEmblems : anciennes listes, plus utilisées : titres et
+// emblèmes sont recalculés avec les stats du moment) par l'utilisateur (null = automatique : ceux du moment)
 export function createDefaultHunterProgress() {
   return {
     unlockedChallenges: [],

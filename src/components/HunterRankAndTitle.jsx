@@ -18,7 +18,7 @@ export default function HunterRankAndTitle({
   emblem = rank,
   title,
   stars = 0,
-  auraLevel,
+  force,
   isAdmin = false,
   onSecretGesture,
   sex, // "female" : textes du statut secret au féminin
@@ -79,9 +79,9 @@ export default function HunterRankAndTitle({
         {shownSpecialty && (
           <span className="hunter-specialty-sub">{shownSpecialty}</span>
         )}
-        {auraLevel !== undefined && (
+        {force !== undefined && (
           <span className="hunter-aura-level">
-            {t("profileCard.auraLevel", { n: auraLevel })}
+            {t("profileCard.force", { n: force })}
           </span>
         )}
       </div>

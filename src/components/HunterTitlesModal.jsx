@@ -33,8 +33,14 @@ export default function HunterTitlesModal({
   sex, // sexe du profil : noms des titres au féminin pour "female"
 }) {
   const { t } = useTranslation();
-  const choice = selectedTitle ?? "auto";
-  const emblemChoice = selectedEmblem ?? "auto";
+  // Un choix reverrouillé (condition plus remplie) revient sur « Automatique »
+  // (le choix reste enregistré et revient si la condition est de nouveau remplie)
+  const choice = unlockedTitles.includes(selectedTitle)
+    ? selectedTitle
+    : "auto";
+  const emblemChoice = unlockedEmblems.includes(selectedEmblem)
+    ? selectedEmblem
+    : "auto";
   // « Automatique » montre la Couronne des Douze dès qu'elle est débloquée
   const hasLegend = unlockedEmblems.includes(LEGEND_EMBLEM);
   const autoEmblem = hasLegend ? LEGEND_EMBLEM : currentRank;

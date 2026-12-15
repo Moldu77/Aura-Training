@@ -174,14 +174,7 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
     if (!draft.discipline) {
       return "discipline";
     }
-    const numbers = [
-      draft.age,
-      draft.height,
-      draft.weight,
-      draft.sessionsGoal,
-      draft.distanceGoal,
-      draft.repsGoal,
-    ];
+    const numbers = [draft.age, draft.height, draft.weight, draft.sessionsGoal];
     if (numbers.some((value) => value !== "" && Number(value) < 0)) {
       return "negative";
     }
@@ -230,12 +223,6 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
       records: withDot(draft.records),
       pseudo: String(draft.pseudo ?? "").trim(),
       sessionsGoal: toNumber(draft.sessionsGoal) || 5,
-      // 0 = pas de course : l'Émission se calcule alors avec l'objectif de reps
-      distanceGoal:
-        String(draft.distanceGoal ?? "").trim() === ""
-          ? 30
-          : toNumber(draft.distanceGoal),
-      repsGoal: toNumber(draft.repsGoal) || 150,
     });
   }
 
@@ -443,26 +430,6 @@ export function ProfileForm({ profile, onSave, submitLabel }) {
         step="1"
         value={draft.sessionsGoal}
         onChange={(event) => update("sessionsGoal", event.target.value)}
-      />
-
-      <label htmlFor="distance-goal">{t("profileModal.distanceGoal")}</label>
-      <input
-        type="number"
-        id="distance-goal"
-        min="0"
-        step="0.5"
-        value={draft.distanceGoal}
-        onChange={(event) => update("distanceGoal", event.target.value)}
-      />
-
-      <label htmlFor="reps-goal">{t("profileModal.repsGoal")}</label>
-      <input
-        type="number"
-        id="reps-goal"
-        min="1"
-        step="10"
-        value={draft.repsGoal ?? ""}
-        onChange={(event) => update("repsGoal", event.target.value)}
       />
 
       <p className="form-error" role="alert">

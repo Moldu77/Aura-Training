@@ -87,17 +87,6 @@ export const RUN_FIELDS = [
 // Cases « série faite » : au plus 20 cases par exercice (au-delà, la ligne devient illisible)
 export const MAX_SET_BOXES = 20;
 
-// Les 6 types de Nen dans l'ordre de l'hexagone (sens des aiguilles d'une montre,
-// en partant du haut). Noms et « test du verre d'eau » : clés nenTypes.<id> dans src/i18n.
-export const NEN_TYPES = [
-  { id: "enhancement" },
-  { id: "transmutation" },
-  { id: "conjuration" },
-  { id: "specialization" },
-  { id: "manipulation" },
-  { id: "emission" },
-];
-
 // Les titres de Hunter, du plus bas au plus haut (noms : clés titles.main.<id>).
 // Un titre atteint une fois reste débloqué : l'utilisateur peut le choisir.
 export const HUNTER_TITLES = [
@@ -120,18 +109,22 @@ export const ALL_EMBLEMS = [...HUNTER_EMBLEMS, LEGEND_EMBLEM];
 // Les 12 défis de l'Association des Hunters, détectés automatiquement
 // (règles dans utils/nenCalculator.js, noms et descriptions : clés challenges.<id> dans src/i18n)
 export const CHALLENGES = [
+  // Régularité
   "week_perfect",
   "streak_4w",
+  "iron_will",
+  // Maîtrise
   "zetsu_master",
   "precision_100",
-  "limit_breaker",
-  "progressive_overload",
-  "greed_island",
-  "vow_condition",
+  "absolute_control",
+  // Force
   "new_pr",
+  "progressive_overload",
   "nen_versatility",
   "hatsu_awakening",
+  // Effort
   "chimera_force",
+  "runner_10k",
 ];
 
 // Mots-clés pour reconnaître les mouvements principaux dans les noms d'exercices

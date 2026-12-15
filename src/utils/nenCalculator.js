@@ -1,20 +1,27 @@
-/* Calcul du Nen, du rang, des titres de Hunter, des étoiles et des défis.
+/* Calcul des stats, du rang, des titres, des étoiles et des défis.
    Fonctions pures (aucun accès au localStorage ni à React) : faciles à tester.
 
-   Adaptation de la spec au modèle de données de l'app :
+   Trois stats :
+   - Force : moyenne des jauges des mouvements principaux (PR comparés aux
+     classements mondiaux de la catégorie). Elle seule donne le RANG (E à S) :
+     il ne baisse pas quand on rate une semaine, et il est comparable entre
+     utilisateurs (futur classement).
+   - Régularité : séances « Fait » ÷ objectif de séances, en moyenne sur les
+     4 dernières semaines actives (une course faite compte comme une séance).
+   - Maîtrise : exercices réussis ÷ exercices des séances « Fait », sur les mêmes
+     4 semaines. Réussi = toutes les séries cochées, charge prévue atteinte et
+     RPE réel pas au-dessus du RPE prévu. Les courses n'y comptent pas.
+
+   Modèle de données :
    - une « série » = une case cochée d'un exercice (setsDone). Chaque série reprend les
      valeurs de son exercice : reps prévues (reps) et réelles (actualReps), charge prévue
-     (load) et réelle (actualLoad),
-     RPE prévu (rpe) et réel (actualRpe). Une valeur réelle vide = la valeur prévue.
-   - un exercice sans nombre de séries (ex. footing « 5 km ») compte pour 1 série cochée
-     quand le jour est coché « Fait ».
+     (load) et réelle (actualLoad), RPE prévu (rpe) et réel (actualRpe).
+     Une valeur réelle vide = la valeur prévue.
    - séance « clôturée » = jour avec des exercices et la case « Fait » cochée.
-   - objectifs du profil : sessionsGoal (séances / semaine), distanceGoal (km / semaine,
-     0 = pas de course), repsGoal (reps / semaine, utilisé si distanceGoal = 0).
    - mouvements principaux : ceux de la discipline, PR = records. Leur jauge compare le
      PR aux références mondiales (src/utils/references.js) selon le sexe et le poids ;
      sans référence (sexe ou poids pas indiqué, développé militaire), PR ÷ objectif fixe
-     de DISCIPLINES. L'utilisateur ne saisit plus d'objectif (profile.goals est ignoré). */
+     de DISCIPLINES. */
 
 import {
   ALL_EMBLEMS,
@@ -23,7 +30,6 @@ import {
   DISCIPLINES,
   HUNTER_EMBLEMS,
   HUNTER_TITLES,
-  NEN_TYPES,
 } from "../config.js";
 import {
   getDiscipline,
@@ -37,14 +43,10 @@ import { countReps, countSetsDone, getSetCount } from "./planning.js";
 import { getReference, getReferenceScore } from "./references.js";
 import { getRunDistance, getRunPace, isRun } from "./run.js";
 
-const SPECIALIZATION = NEN_TYPES.findIndex(
-  (type) => type.id === "specialization",
-);
-const DEFAULT_RPE = 8; // RPE prévu utilisé quand la case est vide (Zetsu)
-// Contrôle : nombre d'écarts de RPE tolérés par semaine avant que le score baisse
-export const RPE_FREE_MISSES = 3;
-const DEFAULT_REPS_GOAL = 150;
-const SMOOTHING_WEEKS = 4; // semaine actuelle + 3 précédentes
+// Régularité et Maîtrise : calculées sur les 4 dernières semaines actives
+// (au moins une séance prévue), semaine affichée comprise
+export const STATS_WEEKS = 4;
+const DEFAULT_SESSIONS_GOAL = 5;
 
 /* ===== Petits outils ===== */
 
@@ -104,30 +106,6 @@ function getCheckedSets(exercise, dayDone) {
   return Array.from({ length: count }, () => set);
 }
 
-// RPE respecté : le RPE réel est dans la fourchette du RPE prévu
-// ("8" -> 7,5 à 8,5 ; "6-7" -> 6 à 7). Un RPE réel vide = le RPE prévu, donc respecté.
-function respectsRpe(exercise) {
-  const range = readRpeRange(exercise.rpe ?? "");
-  const actual = readRpe(exercise.actualRpe ?? "");
-  return (
-    !range || actual === null || (actual >= range.min && actual <= range.max)
-  );
-}
-
-// Score de Contrôle (0 à 100) selon le nombre d'exercices où le RPE n'a pas été respecté :
-// jusqu'à 3 écarts dans la semaine, rien ne change (100 %). À partir du 4e, la baisse
-// double à chaque écart : -5, -10, -20, -40, -80… (95, 90, 80, 60, 20, puis 0 %).
-// Aucun exercice fait avec un RPE prévu = rien à contrôler = 0.
-export function getControlScore(checkedExercises, misses) {
-  if (!checkedExercises) {
-    return 0;
-  }
-  if (misses <= RPE_FREE_MISSES) {
-    return 100;
-  }
-  return Math.max(0, 100 - 5 * 2 ** (misses - RPE_FREE_MISSES - 1));
-}
-
 // Toutes les séries cochées d'un jour (aussi utilisé par le résumé de séance à partager)
 export function getDaySets(day) {
   return day.exercises.flatMap((exercise) =>
@@ -135,101 +113,60 @@ export function getDaySets(day) {
   );
 }
 
-// Série « maîtrisée » (Zetsu) : RPE réel <= RPE prévu + 0,5
-function isMastered(set) {
-  const planned = set.plannedRpe ?? DEFAULT_RPE;
-  const actual = set.actualRpe ?? planned;
-  return actual <= planned + 0.5;
+// RPE pas dépassé : RPE réel au plus égal au haut de la fourchette prévue
+// ("8" -> 8,5 ; "6-7" -> 7). RPE réel vide, ou pas de RPE prévu = pas dépassé.
+function rpeNotExceeded(exercise) {
+  const range = readRpeRange(exercise.rpe ?? "");
+  const actual = readRpe(exercise.actualRpe ?? "");
+  return !range || actual === null || actual <= range.max;
+}
+
+// Exercice réussi (Maîtrise) : toutes les séries cochées, charge prévue atteinte
+// (charge réelle vide = charge prévue) et RPE prévu pas dépassé
+export function isExerciseSucceeded(exercise) {
+  const count = getSetCount(exercise);
+  return (
+    count > 0 &&
+    countSetsDone(exercise) === count &&
+    (!isFilled(exercise.actualLoad) ||
+      toNumber(exercise.actualLoad) >= toNumber(exercise.load)) &&
+    rpeNotExceeded(exercise)
+  );
 }
 
 /* ===== Analyse d'une semaine ===== */
 
 // Tout ce qu'il faut savoir sur une semaine, en un seul passage
-export function analyzeWeek(week, profile, lifts) {
+export function analyzeWeek(week, profile) {
   const sets = week.days.flatMap(getDaySets);
   const plannedSessions = week.days.filter(
     (day) => day.exercises.length > 0,
   ).length;
-  const doneSessions = week.days.filter(isClosedSession).length;
+  const closedDays = week.days.filter(isClosedSession);
+  const doneSessions = closedDays.length;
 
-  // Zetsu : séries maîtrisées ÷ séries cochées (null = aucune série cochée)
-  const mastered = sets.filter(isMastered).length;
-
-  // Ren : charge réelle max ÷ PR pour chaque mouvement principal fait dans la semaine,
-  // et RPE réel moyen ÷ 10. On garde le plus haut des deux.
-  const heaviest = {};
-  sets.forEach((set) => {
-    if (set.movementId) {
-      heaviest[set.movementId] = Math.max(
-        heaviest[set.movementId] ?? 0,
-        set.actualLoad,
-      );
-    }
-  });
-  const loadRatios = lifts
-    .filter((lift) => lift.record > 0 && lift.movement.id in heaviest)
-    .map((lift) => heaviest[lift.movement.id] / lift.record);
-  const rpes = sets.map((set) => set.actualRpe).filter((rpe) => rpe !== null);
-  const loadRatio = average(loadRatios);
-  const rpeRatio = average(rpes) / 10;
-
-  // Matérialisation : exercices dont toutes les séries prévues sont cochées,
-  // avec une charge réelle au moins égale à la charge prévue
-  const plannedExercises = week.days.flatMap((day) =>
-    day.exercises.filter((exercise) => getSetCount(exercise) > 0),
-  );
-  const fulfilled = plannedExercises.filter(
-    (exercise) =>
-      countSetsDone(exercise) === getSetCount(exercise) &&
-      (!isFilled(exercise.actualLoad) ||
-        toNumber(exercise.actualLoad) >= toNumber(exercise.load)),
-  ).length;
-
-  // Manipulation (Contrôle) : exercices faits (au moins une série cochée) qui ont un
-  // RPE prévu, et combien d'entre eux n'ont pas respecté ce RPE
-  const rpeExercises = week.days.flatMap((day) =>
+  // Maîtrise : exercices de musculation des séances « Fait » (pas les courses)
+  const attempted = closedDays.flatMap((day) =>
     day.exercises.filter(
-      (exercise) =>
-        readRpeRange(exercise.rpe ?? "") !== null &&
-        getCheckedSets(exercise, Boolean(day.done)).length > 0,
+      (exercise) => !isRun(exercise) && getSetCount(exercise) > 0,
     ),
   );
-  const rpeMisses = rpeExercises.filter(
-    (exercise) => !respectsRpe(exercise),
-  ).length;
+  const succeeded = attempted.filter(isExerciseSucceeded).length;
 
   return {
     sets,
     plannedSessions,
     doneSessions,
     isComplete: plannedSessions > 0 && doneSessions === plannedSessions,
-    ten: toPercent(doneSessions, toNumber(profile.sessionsGoal) || 5),
-    zetsu: sets.length ? toPercent(mastered, sets.length) : null,
-    mastered,
-    ren: Math.min(100, Math.round(Math.max(loadRatio, rpeRatio) * 100)),
-    loadRatio,
-    rpeRatio,
-    distance: sets.reduce((total, set) => total + set.distance, 0),
-    reps: sets.reduce((total, set) => total + set.reps, 0),
-    names: new Set(sets.map((set) => set.name).filter(Boolean)),
-    plannedExercises: plannedExercises.length,
-    fulfilled,
-    rpeExercises: rpeExercises.length,
-    rpeMisses,
+    regularity: toPercent(
+      doneSessions,
+      toNumber(profile.sessionsGoal) || DEFAULT_SESSIONS_GOAL,
+    ),
+    attempted: attempted.length,
+    succeeded,
+    // null = aucun exercice dans une séance « Fait » cette semaine
+    mastery: attempted.length ? toPercent(succeeded, attempted.length) : null,
   };
-}
-
-// Lissage : semaine actuelle × 0,4 + moyenne des semaines précédentes × 0,6.
-// Les valeurs null (pas de donnée) sont ignorées. Sans semaine précédente : la semaine actuelle.
-export function smooth(current, previous) {
-  const known = previous.filter((value) => value !== null);
-  if (current === null) {
-    return known.length ? Math.round(average(known)) : 0;
-  }
-  if (known.length === 0) {
-    return current;
-  }
-  return Math.round(current * 0.4 + average(known) * 0.6);
 }
 
 // Jauges des mouvements principaux. Avec une référence : score d'après les seuils
@@ -260,29 +197,36 @@ export function getLifts(profile) {
 
 /* ===== Titres et étoiles ===== */
 
-export function getMainTitle({ rank, aura, principles, completeWeeks }) {
-  if ((rank === "A" || rank === "S") && principles.hatsu >= 90) {
-    return "floorMaster";
-  }
-  if (aura >= 75 && principles.ren >= 70 && principles.hatsu >= 70) {
-    return "nenMaster";
-  }
-  if (principles.ten >= 50 && principles.zetsu >= 50) {
-    return "licensed";
-  }
-  if (completeWeeks >= 2) {
-    return "provisional";
-  }
-  return "candidate";
+// Un mouvement principal au niveau S de sa référence (ou à son objectif fixe)
+const reachesTop = (lift) => lift.goal > 0 && lift.record >= lift.goal;
+
+// Condition de chaque titre, testée avec les stats du moment
+const TITLE_CONDITIONS = {
+  candidate: () => true,
+  provisional: ({ completeWeeks }) => completeWeeks >= 2,
+  licensed: ({ regularity, mastery }) => regularity >= 50 && mastery >= 50,
+  nenMaster: ({ rank, regularity, mastery }) =>
+    ["B", "A", "S"].includes(rank) && regularity >= 70 && mastery >= 70,
+  floorMaster: ({ rank, lifts }) =>
+    (rank === "A" || rank === "S") && lifts.some(reachesTop),
+};
+
+// Titres disponibles : ceux dont la condition est remplie MAINTENANT (dans l'ordre
+// de HUNTER_TITLES). Un titre dont la condition n'est plus remplie se reverrouille.
+export function getQualifiedTitles(values) {
+  return HUNTER_TITLES.filter((id) => TITLE_CONDITIONS[id](values));
 }
 
-export function getStars({ lifts, rank, principles, completeWeeks, unlocked }) {
-  const reached = lifts.filter(
-    (lift) => lift.goal > 0 && lift.record >= lift.goal,
-  );
+// Titre actuel : le plus haut des titres disponibles
+export function getMainTitle(values) {
+  return getQualifiedTitles(values).at(-1);
+}
+
+export function getStars({ lifts, rank, regularity, completeWeeks, unlocked }) {
+  const reached = lifts.filter(reachesTop);
   const one = reached.length >= 1 && ["C", "B", "A", "S"].includes(rank);
   const two =
-    one && principles.ten >= 80 && completeWeeks >= 8 && unlocked.length >= 3;
+    one && regularity >= 80 && completeWeeks >= 8 && unlocked.length >= 3;
   const three =
     two && lifts.length > 0 && reached.length === lifts.length && rank === "S";
   return three ? 3 : two ? 2 : one ? 1 : 0;
@@ -290,7 +234,8 @@ export function getStars({ lifts, rank, principles, completeWeeks, unlocked }) {
 
 /* ===== Calcul principal ===== */
 
-// Stats Nen de la semaine affichée (currentWeek), lissées sur les semaines précédentes.
+// Stats de la semaine affichée (currentWeek) : Force et rang d'après les PR,
+// Régularité et Maîtrise sur les 4 dernières semaines actives jusqu'à celle-ci.
 // Sans currentWeek : la dernière semaine.
 export function calculateNenStats(
   weeks,
@@ -299,84 +244,50 @@ export function calculateNenStats(
   currentWeek = weeks.length - 1,
 ) {
   const lifts = getLifts(profile);
-  const analyses = weeks.map((week) => analyzeWeek(week, profile, lifts));
-  const current = analyses[currentWeek];
+  const analyses = weeks.map((week) => analyzeWeek(week, profile));
 
-  // Les 3 dernières semaines « actives » (au moins une séance prévue) avant celle-ci
-  const previous = analyses
-    .slice(0, currentWeek)
-    .filter((analysis) => analysis.plannedSessions > 0)
-    .slice(-(SMOOTHING_WEEKS - 1));
-
-  // --- Les 4 principes
+  // --- Force et rang : les PR seulement
+  const force = lifts.length
+    ? Math.round(average(lifts.map((lift) => lift.percent)))
+    : 0;
+  const rank = getRank(force);
   const best = lifts.reduce(
     (top, lift) => (!top || lift.percent > top.percent ? lift : top),
     null,
   );
-  const principles = {
-    ten: smooth(
-      current.ten,
-      previous.map((week) => week.ten),
-    ),
-    zetsu: smooth(
-      current.zetsu,
-      previous.map((week) => week.zetsu),
-    ),
-    ren: smooth(
-      current.ren,
-      previous.map((week) => week.ren),
-    ),
-    hatsu: best ? best.percent : 0,
-  };
-  const aura = Math.round(
-    (principles.ten + principles.zetsu + principles.ren + principles.hatsu) / 4,
-  );
-  const rank = getRank(aura);
 
-  // --- Les 6 types d'aura
-  const distanceGoal = toNumber(profile.distanceGoal);
-  const repsGoal = toNumber(profile.repsGoal) || DEFAULT_REPS_GOAL;
-  // Transformation : exercices différents cochés sur les 2 dernières semaines
-  const lastTwo = analyses.slice(Math.max(0, currentWeek - 1), currentWeek + 1);
-  const names = new Set(lastTwo.flatMap((week) => [...week.names]));
-  const scores = {
-    enhancement: lifts.length
-      ? Math.round(average(lifts.map((lift) => lift.percent)))
-      : 0,
-    transmutation: toPercent(names.size, 20),
-    conjuration: toPercent(current.fulfilled, current.plannedExercises),
-    manipulation: getControlScore(current.rpeExercises, current.rpeMisses),
-    emission:
-      distanceGoal > 0
-        ? toPercent(current.distance, distanceGoal)
-        : toPercent(current.reps, repsGoal),
-  };
-  scores.specialization = Math.min(...Object.values(scores));
-
-  // Type dominant : Spécialisation si les 5 autres sont à 80 % ou plus,
-  // sinon le meilleur score (en cas d'égalité, l'ordre de l'hexagone décide)
-  let typeIndex = 0;
-  if (scores.specialization >= 80) {
-    typeIndex = SPECIALIZATION;
-  } else {
-    NEN_TYPES.forEach((type, index) => {
-      if (
-        index !== SPECIALIZATION &&
-        scores[type.id] > scores[NEN_TYPES[typeIndex].id]
-      ) {
-        typeIndex = index;
-      }
-    });
-  }
+  // --- Régularité et Maîtrise : les 4 dernières semaines actives
+  const recent = analyses
+    .slice(0, currentWeek + 1)
+    .filter((analysis) => analysis.plannedSessions > 0)
+    .slice(-STATS_WEEKS);
+  const sum = (field) =>
+    recent.reduce((total, analysis) => total + analysis[field], 0);
+  const sessionsGoal = toNumber(profile.sessionsGoal) || DEFAULT_SESSIONS_GOAL;
+  const regularity = recent.length
+    ? Math.round(average(recent.map((analysis) => analysis.regularity)))
+    : 0;
+  const attempted = sum("attempted");
+  const succeeded = sum("succeeded");
+  const mastery = toPercent(succeeded, attempted);
 
   // --- Titre, étoiles, spécialité
   const completeWeeks = analyses.filter((week) => week.isComplete).length;
+  const qualified = getQualifiedTitles({
+    rank,
+    regularity,
+    mastery,
+    completeWeeks,
+    lifts,
+  });
   const title = {
-    main: getMainTitle({ rank, aura, principles, completeWeeks }),
+    main: qualified.at(-1),
+    // Titres disponibles maintenant (choix dans « Titres, emblèmes et défis »)
+    qualified,
     stars: getStars({
       lifts,
       rank,
-      principles,
+      regularity,
       completeWeeks,
       unlocked: unlockedChallenges,
     }),
@@ -387,40 +298,26 @@ export function calculateNenStats(
 
   return {
     lifts,
-    scores,
-    typeIndex,
-    principles,
-    aura,
+    force,
     rank,
+    regularity,
+    mastery,
     title,
     unlockedChallenges,
     details: {
-      sessions: current.doneSessions,
-      sessionsGoal: toNumber(profile.sessionsGoal) || 5,
-      mastered: current.mastered,
-      checkedSets: current.sets.length,
-      loadPercent: Math.round(current.loadRatio * 100),
-      rpePercent: Math.round(current.rpeRatio * 100),
-      smoothedWeeks: previous.length + 1,
+      weeks: recent.length,
+      sessions: sum("doneSessions"),
+      sessionsTarget: sessionsGoal * recent.length,
+      attempted,
+      succeeded,
       completeWeeks,
       best,
     },
   };
 }
 
-/* ===== Titres débloqués et titre choisi ===== */
+/* ===== Titre choisi ===== */
 
-// Titres débloqués : ceux déjà débloqués + le titre atteint maintenant.
-// Renvoie une NOUVELLE liste, dans l'ordre de HUNTER_TITLES.
-export function checkUnlockedTitles(currentTitle, unlockedTitles = []) {
-  return HUNTER_TITLES.filter(
-    (id, index) =>
-      index === 0 || id === currentTitle || unlockedTitles.includes(id),
-  );
-}
-
-// Titre affiché sur la licence : celui choisi par l'utilisateur s'il est débloqué,
-// sinon (choix « automatique ») le titre atteint maintenant
 // Clé de traduction du nom d'un titre, accordé au sexe du profil :
 // « Traqueuse Certifiée » pour une femme, « Traqueur Certifié » sinon
 export function getTitleKey(titleId, sex) {
@@ -432,6 +329,8 @@ export function getAdminKey(field, sex) {
   return "titles.admin." + field + (sex === "female" ? "Female" : "");
 }
 
+// Titre affiché sur la licence : celui choisi s'il est disponible maintenant,
+// sinon (choix « automatique » ou titre reverrouillé) le titre actuel
 export function getDisplayedTitle(currentTitle, unlockedTitles, selectedTitle) {
   return selectedTitle && unlockedTitles.includes(selectedTitle)
     ? selectedTitle
@@ -445,24 +344,19 @@ export function hasAllChallenges(unlockedChallenges = []) {
   return CHALLENGES.every((id) => unlockedChallenges.includes(id));
 }
 
-// Emblèmes débloqués : ceux déjà débloqués + celui du rang actuel et tous ceux
-// d'en dessous + la Couronne des Douze si les 12 défis sont réussis.
-// Renvoie une NOUVELLE liste, dans l'ordre de ALL_EMBLEMS.
-export function checkUnlockedEmblems(
-  currentRank,
-  unlockedEmblems = [],
-  unlockedChallenges = [],
-) {
+// Emblèmes disponibles MAINTENANT : celui du rang actuel et tous ceux d'en dessous,
+// + la Couronne des Douze si les 12 défis sont réussis. Si le rang baisse, les
+// emblèmes au-dessus se reverrouillent. Liste dans l'ordre de ALL_EMBLEMS.
+export function getUnlockedEmblems(currentRank, unlockedChallenges = []) {
   const reached = HUNTER_EMBLEMS.indexOf(currentRank);
   return ALL_EMBLEMS.filter((id) => {
-    if (unlockedEmblems.includes(id)) return true;
     if (id === LEGEND_EMBLEM) return hasAllChallenges(unlockedChallenges);
     return HUNTER_EMBLEMS.indexOf(id) <= reached;
   });
 }
 
-// Emblème affiché sur la licence : celui choisi s'il est débloqué. Sinon (choix
-// « automatique ») : la Couronne des Douze si elle est débloquée (la plus haute
+// Emblème affiché sur la licence : celui choisi s'il est disponible maintenant.
+// Sinon (choix « automatique » ou emblème reverrouillé) : la Couronne des Douze si elle est débloquée (la plus haute
 // distinction), ou celui du rang actuel.
 export function getDisplayedEmblem(
   currentRank,
@@ -486,23 +380,21 @@ function tonnage(sets) {
   );
 }
 
-// Séance « précise » : chaque exercice a toutes ses séries cochées, une charge réelle
-// égale à la charge prévue et un RPE réel au plus égal au RPE prévu (valeurs réelles écrites)
+// Séance « précise » : chaque exercice de musculation est réussi (même règle que la
+// Maîtrise : toutes les séries cochées, charge prévue atteinte, RPE prévu pas dépassé)
 function isPreciseSession(day) {
-  const planned = day.exercises.filter((exercise) => getSetCount(exercise) > 0);
-  return (
-    planned.length > 0 &&
-    planned.every((exercise) => {
-      const plannedRpe = readRpe(exercise.rpe ?? "");
-      const actualRpe = readRpe(exercise.actualRpe ?? "");
-      return (
-        countSetsDone(exercise) === getSetCount(exercise) &&
-        isFilled(exercise.actualLoad) &&
-        toNumber(exercise.actualLoad) === toNumber(exercise.load) &&
-        (plannedRpe === null || (actualRpe !== null && actualRpe <= plannedRpe))
-      );
-    })
+  const lifts = day.exercises.filter(
+    (exercise) => !isRun(exercise) && getSetCount(exercise) > 0,
   );
+  return lifts.length > 0 && lifts.every(isExerciseSucceeded);
+}
+
+// Fenêtres de 4 semaines actives consécutives (au moins une séance prévue)
+function fourWeekWindows(analyses) {
+  const active = analyses.filter((analysis) => analysis.plannedSessions > 0);
+  return active
+    .slice(STATS_WEEKS - 1)
+    .map((_, index) => active.slice(index, index + STATS_WEEKS));
 }
 
 // Charge réelle max de chaque exercice (par nom) sur les séances clôturées d'une semaine
@@ -531,7 +423,7 @@ export function findCompletedChallenges(
   previousProfile = null,
 ) {
   const lifts = getLifts(profile);
-  const analyses = weeks.map((week) => analyzeWeek(week, profile, lifts));
+  const analyses = weeks.map((week) => analyzeWeek(week, profile));
   const closedDays = weeks.flatMap((week) => week.days.filter(isClosedSession));
   const done = new Set();
 
@@ -545,28 +437,41 @@ export function findCompletedChallenges(
     if (streak >= 4) done.add("streak_4w");
   });
 
-  // 3. Zetsu >= 90 % sur une semaine d'au moins 3 séances « Fait »
-  if (analyses.some((week) => week.doneSessions >= 3 && week.zetsu >= 90)) {
+  // 3. et 6. Sur 4 semaines actives d'affilée : Régularité moyenne >= 90 %,
+  // Maîtrise >= 80 % (exercices réussis ÷ exercices des séances « Fait »)
+  fourWeekWindows(analyses).forEach((window) => {
+    if (average(window.map((week) => week.regularity)) >= 90) {
+      done.add("iron_will");
+    }
+    const attempted = window.reduce((sum, week) => sum + week.attempted, 0);
+    const succeeded = window.reduce((sum, week) => sum + week.succeeded, 0);
+    if (attempted > 0 && toPercent(succeeded, attempted) >= 80) {
+      done.add("absolute_control");
+    }
+  });
+
+  // 4. Maîtrise >= 90 % sur une semaine d'au moins 3 séances « Fait »
+  if (analyses.some((week) => week.doneSessions >= 3 && week.mastery >= 90)) {
     done.add("zetsu_master");
   }
 
-  // 4. Une séance clôturée parfaitement précise
+  // 5. Une séance « Fait » où tous les exercices de musculation sont réussis
   if (closedDays.some(isPreciseSession)) done.add("precision_100");
 
   closedDays.forEach((day) => {
-    const sets = getDaySets(day);
-    const rpes = sets.map((set) => set.actualRpe).filter((rpe) => rpe !== null);
-    // 5. Une série à RPE 9,5 ou plus
-    if (rpes.some((rpe) => rpe >= 9.5)) done.add("limit_breaker");
-    // 7. Une séance d'au moins 20 séries cochées
-    if (sets.length >= 20) done.add("greed_island");
-    // 8. Une séance clôturée avec un RPE moyen >= 8,5
-    if (rpes.length && average(rpes) >= 8.5) done.add("vow_condition");
-    // 12. Une séance de 10 000 kg ou plus
-    if (tonnage(sets) >= 10000) done.add("chimera_force");
+    // 11. Une séance de 10 000 kg ou plus
+    if (tonnage(getDaySets(day)) >= 10000) done.add("chimera_force");
+    // 12. Une course de 10 km ou plus (distance réelle, sinon prévue)
+    if (
+      day.exercises.some(
+        (exercise) => isRun(exercise) && getRunDistance(exercise) >= 10,
+      )
+    ) {
+      done.add("runner_10k");
+    }
   });
 
-  // 6. Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente
+  // 8. Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente
   for (let index = 1; index < weeks.length; index++) {
     const before = heaviestByName(weeks[index - 1]);
     const now = heaviestByName(weeks[index]);
@@ -579,7 +484,7 @@ export function findCompletedChallenges(
     }
   }
 
-  // 9. Un PR battu (comparaison avec le profil avant modification)
+  // 7. Un PR battu (comparaison avec le profil avant modification)
   if (
     previousProfile &&
     previousProfile.discipline === profile.discipline &&
@@ -594,12 +499,12 @@ export function findCompletedChallenges(
     done.add("new_pr");
   }
 
-  // 10. Au moins 3 mouvements principaux au rang A (75 %)
+  // 9. Au moins 3 mouvements principaux au rang A (75 %)
   if (lifts.filter((lift) => lift.percent >= 75).length >= 3) {
     done.add("nen_versatility");
   }
 
-  // 11. Un mouvement principal au niveau S de la référence (ou à son objectif)
+  // 10. Un mouvement principal au niveau S de la référence (ou à son objectif)
   if (lifts.some((lift) => lift.goal > 0 && lift.record >= lift.goal)) {
     done.add("hatsu_awakening");
   }

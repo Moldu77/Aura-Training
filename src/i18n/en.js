@@ -13,11 +13,16 @@ const en = {
     training: "Training",
     account: "Account",
     login: "Log in",
-    menu: "Menu",
   },
   // Account (optional): log in, sign up, forgotten password
   account: {
     title: "My account",
+    // Display settings (top of the Account page)
+    display: {
+      title: "Display",
+      language: "Language",
+      theme: "Theme",
+    },
     intro:
       "An account is optional: without one, the app works as before and everything stays saved on this device.",
     modeLabel: "Log in or create an account",
@@ -140,8 +145,6 @@ const en = {
   app: {
     storageFull:
       "Storage is full: your profile could not be saved. Try a smaller picture.",
-    footer:
-      "Aura Training · V2 (React) · Data saved on this device (localStorage)",
     reset: "Reset all data",
     confirmReset:
       "Delete your profile and all your sessions from this browser?",
@@ -177,14 +180,15 @@ const en = {
   about: {
     title: "About",
     intro:
-      "Aura Training is a free training log for streetlifting, powerlifting and bodybuilding, inspired by hunter licenses and Nen.",
+      "Aura Training is a free training log for streetlifting, powerlifting and bodybuilding, inspired by hunter licenses and manga aura.",
     creatorTitle: "The creator",
     creatorText:
       "This emblem and title are reserved for the creator of Aura Training: they can't be unlocked with challenges.",
     projectTitle: "The project",
     project: [
       "Aura Training is a personal, ad-free and non-commercial project. It is designed for phones first and can be installed like an app.",
-      "Your data (profile, planning, photo) stays in your browser. An account is optional and only keeps your email and encrypted password.",
+      "Your stats: your Strength (your PRs compared with the world rankings of your class) gives your rank, from E to S. Your Consistency (sessions done) and Mastery (exercises completed) are calculated over your last 4 weeks. Your titles and emblems follow your current stats, and your completed challenges stay yours.",
+      "Without an account, your data (profile, planning, photo) stays in your browser. An account is optional: it keeps your email, your encrypted password and a copy of your data so you can find it on all your devices.",
     ],
     contactTitle: "An idea, a bug?",
     contact:
@@ -258,7 +262,7 @@ const en = {
           title: "Data used by the app",
           paragraphs: [
             "Profile: nickname, age, height, weight, sex, discipline, photo and records (PRs).",
-            "Training: schedule, sessions, loads, RPE, runs, unlocked challenges and titles.",
+            "Training: schedule, sessions, loads, RPE, runs, completed challenges, chosen title and emblem.",
             "Settings: language, theme, displayed day, Google Sheets link and automatic import option.",
             "Sex and weight are only used to pick your class when computing your ranks (see the ⓘ button in the profile). Nothing is sent anywhere.",
           ],
@@ -279,7 +283,7 @@ const en = {
             'Temporary data: the encrypted fingerprint of a "Forgot your password?" link (erased once used or after 1 hour) and the one-time Face ID codes (erased after 5 minutes).',
             "Security: to block hacking attempts, the server counts login attempts per IP address. This counter stays in memory for 15 minutes at most and is not saved in the database.",
             'Your email is only used to log you in and to send you the "Forgot your password?" link. No newsletter, no ads.',
-            "Sync: so you can find your data on all your devices, the server keeps a copy of your profile, your photo, your planning, your progress (challenges, titles, emblems) and your settings (theme, language, Google Sheets link and automatic import). The photo is re-encoded by the server, without its metadata (GPS location, phone model).",
+            "Sync: so you can find your data on all your devices, the server keeps a copy of your profile, your photo, your planning, your progress (completed challenges, chosen title and emblem) and your settings (theme, language, Google Sheets link and automatic import). The photo is re-encoded by the server, without its metadata (GPS location, phone model).",
             "Sync only works while you are logged in: once logged out, nothing is sent anymore, and your data stays on this device.",
             "Legal basis: providing the service you ask for by creating an account (article 6.1.b of the GDPR). On your device, the login is kept in local storage for 30 days at most.",
           ],
@@ -360,7 +364,7 @@ const en = {
       sessions: { one: "{n} session done", other: "{n} sessions done" },
       keepRemote: "Keep the account's",
       keepLocal: "Keep this device's",
-      note: "Either way, unlocked challenges, titles and emblems are added together: nothing is lost.",
+      note: "Either way, completed challenges are added together: nothing is lost.",
     },
   },
   // Welcome modal (first time the app is opened)
@@ -401,7 +405,7 @@ const en = {
           "Your training log, character-sheet style: streetlifting, powerlifting or bodybuilding, and running.",
           "Your license gathers your photo, info, records and rank.",
           "Your data stays on your device. An account is optional: sign in with one touch using Face ID or your fingerprint. It also keeps your data on all your devices. Coming soon: the ranking and monthly challenges.",
-          "On a phone, the ☰ menu at the top of the screen leads to the Training and Dashboard pages, and to your account login.",
+          "The bar at the bottom of the screen leads to the Dashboard and Training pages, and to your account, where you also set the language and dark mode.",
         ],
       },
       planning: {
@@ -416,9 +420,9 @@ const en = {
       hunter: {
         title: "3. Rank up (Dashboard page)",
         points: [
-          "Your sessions compute your aura stats (Flow, Stillness, Surge, Signature) and your type.",
-          "Your PRs are compared with the world rankings of your class: your rank goes from E to S.",
-          "Your progress unlocks titles, emblems and 12 challenges: what you earn stays yours.",
+          "Your Strength compares your PRs with the world rankings of your class: it gives your rank, from E to S.",
+          "Your Consistency (sessions done) and Mastery (exercises completed) are calculated over your last 4 weeks.",
+          "Your titles and emblems follow your current stats: they lock again if your stats drop. Your 12 completed challenges stay yours.",
           "Last step: create your profile card!",
         ],
       },
@@ -465,39 +469,6 @@ const en = {
   },
 
   // name = nom affiché, alt = l'autre nom (entre parenthèses ou après le point)
-  nenTypes: {
-    enhancement: {
-      name: "Might",
-      alt: "Puissance",
-      divination: "Raw power: your loads lead the way.",
-    },
-    transmutation: {
-      name: "Versatility",
-      alt: "Polyvalence",
-      divination: "You train with lots of different exercises.",
-    },
-    conjuration: {
-      name: "Discipline",
-      alt: "Discipline",
-      divination: "You do everything planned, at the planned load.",
-    },
-    specialization: {
-      name: "Transcendence",
-      alt: "Transcendance",
-      divination: "Something unique: you are strong everywhere.",
-    },
-    manipulation: {
-      name: "Control",
-      alt: "Contrôle",
-      divination:
-        "You stick to the planned RPE: your effort matches the program.",
-    },
-    emission: {
-      name: "Stamina",
-      alt: "Endurance",
-      divination: "Your aura reaches far, like your runs.",
-    },
-  },
 
   profileCard: {
     title: "Tracker profile",
@@ -510,7 +481,7 @@ const en = {
     photo: "Profile photo",
     badge: "Discipline: {name}",
     rank: "Tracker rank",
-    auraLevel: "Aura level {n}",
+    force: "Strength {n}%",
     records: "Personal records",
     edit: "Edit profile",
     titles: "Titles, emblems & challenges",
@@ -580,9 +551,7 @@ const en = {
     hintBest: "Enter your best lift for each movement.",
     pr: "PR",
     prAria: "{movement} PR",
-    sessionsGoal: "Sessions per week goal (Flow)",
-    distanceGoal: "Weekly running distance goal, km (Stamina, 0 = no running)",
-    repsGoal: "Weekly reps goal (Stamina when there is no running)",
+    sessionsGoal: "Sessions per week goal (Consistency)",
     save: "Save",
     errors: {
       sex: "Enter your sex (it picks the reference rankings).",
@@ -820,40 +789,33 @@ const en = {
 
   stats: {
     title: "Tracker stats",
-    auraType: "Aura type",
     // Stats block tabs on phones
     tabs: {
       label: "Stats sections",
-      aura: "Aura",
-      pillars: "Pillars",
+      stats: "Stats",
       lifts: "Lifts",
     },
-    typesDetail: "All 6 types in detail",
-    auraLevel: "Aura level {n} · rank {rank}",
-    efficiency: "eff. {n}%",
-    principles: "The 4 Pillars of Aura",
-    // Names of the 4 pillars (gauges, "Aura Gauge" sticker)
-    principleNames: {
-      ten: "Flow",
-      zetsu: "Stillness",
-      ren: "Surge",
-      hatsu: "Signature",
+    rankLine: "Strength {n}% · rank {rank}",
+    // Names of the 3 stats (gauges, "Aura Gauge" sticker)
+    names: {
+      force: "Strength",
+      regularity: "Consistency",
+      mastery: "Mastery",
     },
-    smoothed: {
-      one: "Flow, Stillness and Surge: shown week only (no history yet).",
+    window: {
+      one: "Consistency and Mastery: over the shown week (no history yet).",
       other:
-        "Flow, Stillness and Surge: smoothed over {n} weeks (40% this week, 60% the previous ones).",
+        "Consistency and Mastery: over the last {n} active weeks, shown week included.",
     },
-    tenDetail: "{done} session(s) done / {goal}",
-    zetsuDetail: "{mastered}/{total} sets under control",
-    renDetail: "load {load}% of PR · RPE {rpe}%",
+    noWindow: "Consistency and Mastery: no week with planned sessions yet.",
+    forceDetail: "Average of your main lifts",
+    regularityDetail: "{done} session(s) done / {goal}",
+    masteryDetail: "{succeeded}/{attempted} exercises completed",
     mainLifts: "Main lifts",
     prGoal: "(PR / S level of your class)",
     refClass: "ref. {weightClass} kg",
-    help: "How is the aura calculated?",
+    help: "How are the stats calculated?",
     gaugeValue: "{n}%, rank {rank}",
-    hexagon: "Aura hexagon",
-    tooltip: "{name} ({alt}): {score}% · efficiency {efficiency}%",
   },
 
   titles: {
@@ -886,9 +848,9 @@ const en = {
     conditions: {
       candidate: "To start with.",
       provisional: 'At least 2 complete weeks (every session "Done").',
-      licensed: "Flow ≥ 50 and Stillness ≥ 50.",
-      nenMaster: "Aura level ≥ 75, Surge ≥ 70 and Signature ≥ 70.",
-      floorMaster: "Rank A or S and Signature ≥ 90.",
+      licensed: "Consistency ≥ 50 and Mastery ≥ 50.",
+      nenMaster: "Rank B or higher, Consistency ≥ 70 and Mastery ≥ 70.",
+      floorMaster: "Rank A or S and one main lift at S level.",
     },
   },
 
@@ -896,13 +858,13 @@ const en = {
     title: "Titles, emblems & challenges",
     titlesLegend: "Your Tracker title",
     titlesHint:
-      "Choose the title shown on your license. A title reached once stays unlocked, even if your stats drop.",
+      "Choose the title shown on your license. A title is only available while its condition is met: if your stats drop, it locks again.",
     auto: "Automatic",
     autoDesc: "Your best title right now: {title}.",
     current: "current",
     emblemsLegend: "Your emblem",
     emblemsHint:
-      "Choose the emblem shown on your license. Each rank you reach unlocks its emblem (and the ones below), forever.",
+      "Choose the emblem shown on your license. Your current rank unlocks its emblem (and the ones below), as long as you keep it.",
     autoEmblemDesc: "The one of your current rank: {rank}.",
     autoLegendDesc: "The Crown of the Twelve, all 12 challenges completed.",
     adminEmblem: "Shown on your license while the Architect status is on.",
@@ -928,9 +890,9 @@ const en = {
     button: "How to unlock emblems",
     title: "How do you get an emblem?",
     ranks:
-      "Rank emblems (E to S): your rank depends on your level, computed from your stats. Reaching a rank unlocks its emblem and all the ones below. E is given from the start.",
+      "Rank emblems (E to S): your rank depends on your Strength, that is your PRs. Reaching a rank unlocks its emblem and all the ones below. E is given from the start.",
     forever:
-      "An unlocked emblem stays unlocked forever, even if your rank drops later.",
+      "An emblem is only available while its condition is met: if your rank drops, the emblems above lock again.",
     legend:
       "Crown of the Twelve: the special emblem, only for those who complete the 12 Order challenges (list below).",
     auto: '"Automatic" shows the emblem of your current rank, or the Crown of the Twelve as soon as it is unlocked.',
@@ -952,122 +914,92 @@ const en = {
       name: "Arena Ascension",
       text: '4 weeks in a row with at least 3 "Done" sessions.',
     },
+    iron_will: {
+      name: "Iron Will",
+      text: "Consistency of 90% or more over 4 active weeks in a row.",
+    },
     zetsu_master: {
-      name: "Master of Stillness",
-      text: 'Stillness at 90% or more over a week with at least 3 "Done" sessions.',
+      name: "Master of Technique",
+      text: 'Mastery at 90% or more over a week with at least 3 "Done" sessions.',
     },
     precision_100: {
       name: "Surgical Precision",
-      text: 'A "Done" session where every exercise has its actual load equal to the planned load and an actual RPE no higher than planned.',
+      text: 'A "Done" session where every strength exercise is completed: all sets ticked, planned load reached and planned RPE not exceeded.',
     },
-    limit_breaker: {
-      name: "Limit Breaker",
-      text: 'A set at RPE 9.5 or more in a "Done" session.',
+    absolute_control: {
+      name: "Absolute Control",
+      text: "Mastery of 80% or more over 4 active weeks in a row.",
+    },
+    new_pr: {
+      name: "New Personal Record",
+      text: 'Beat an old PR on a main lift (in "Edit profile").',
     },
     progressive_overload: {
       name: "Progressive Overload",
       text: "Actual load up on 3 exercises compared with the previous week.",
-    },
-    greed_island: {
-      name: "Training Grounds",
-      text: 'A "Done" session with at least 20 ticked sets.',
-    },
-    vow_condition: {
-      name: "Oath of Strength",
-      text: 'A "Done" session with an average actual RPE of 8.5 or more.',
-    },
-    new_pr: {
-      name: "New Personal Record",
-      text: 'Beat a previous PR on a main lift (in "Edit profile").',
     },
     nen_versatility: {
       name: "Aura Versatility",
       text: "At least 3 main lifts at rank A (75%).",
     },
     hatsu_awakening: {
-      name: "Signature Awakening",
+      name: "World Summit",
       text: "One main lift at S level: the world top 10 of your class.",
     },
     chimera_force: {
       name: "Titan Force",
       text: '10,000 kg lifted (reps × actual load) in a single "Done" session.',
     },
+    runner_10k: {
+      name: "Runner of the Order",
+      text: 'A run of 10 km or more in a "Done" session.',
+    },
   },
 
   // Modale « How is the aura calculated? » : term en gras, puis le texte
   nenHelp: {
-    title: "How is the aura calculated?",
+    title: "How are the stats calculated?",
     dataText:
-      'Calculations use the ticked sets. Empty "actual" reps, load or RPE count as the ' +
-      'planned value. A session is "closed" when its day is ticked "Done".',
-    typeTitle: "Aura type",
-    typeText:
-      "Each aura type matches a quality of your training. Your type is the highest one. " +
-      "As on the aura hexagon, you are 100% efficient in your type, 80% in the two " +
-      "neighbours, 60% in the next two and 40% in the opposite one. Transcendence " +
-      "stays at 0% unless it is your type.",
-    types: [
+      'Calculations use your PRs (in "Edit profile") and your sessions. A session counts ' +
+      'when its day is ticked "Done". Empty "actual" load or RPE count as the planned value.',
+    statsTitle: "The 3 stats",
+    statsText:
+      "Consistency and Mastery are calculated over the last 4 active weeks (with at least one " +
+      "planned session), shown week included: one missed week doesn't drop everything to 0.",
+    stats: [
       {
-        term: "Might",
-        text: ": average of your main lift gauges (PR compared with the world rankings of your class).",
+        term: "Strength",
+        text: ": average of your main lift gauges. Each gauge compares your PR with the world rankings of your class (sex and bodyweight); without a reference, your PR ÷ a fixed goal.",
       },
       {
-        term: "Stamina",
-        text: ": distance run this week ÷ your running goal. With a running goal of 0: ticked reps this week ÷ your reps goal (150 by default).",
+        term: "Consistency",
+        text: ': "Done" sessions ÷ your weekly sessions goal (average over the weeks). A run done counts as a session.',
       },
       {
-        term: "Versatility",
-        text: " (variety): how many different exercises you did over the last 2 weeks (at least one ticked set). An exercise repeated several times counts once. 20 different exercises = 100%, 10 = 50%.",
-      },
-      {
-        term: "Discipline",
-        text: " (sticking to your program): an exercise counts as done when all its planned sets are ticked and you lifted at least the planned load (empty actual load = planned load). Score = exercises done ÷ exercises planned this week. Example: 8 done out of 10 = 80%.",
-      },
-      {
-        term: "Control",
-        text: ' (sticking to the planned RPE): RPE rates how hard an exercise was, from 1 to 10 (10 = not one more rep possible). For each exercise done with a planned RPE, your actual RPE is compared to it. It is respected when it is within the planned range ("6-7" = 6 to 7) or within half a point ("8" = 7.5 to 8.5). Empty actual RPE = respected. Up to 3 misses in the week, you stay at 100%. From the 4th, the drop doubles with each miss: 4 misses = 95%, 5 = 90%, 6 = 80%, 7 = 60%, 8 = 20%, 9 or more = 0%. No exercise done with a planned RPE = 0%.',
-      },
-      {
-        term: "Transcendence",
-        text: ": your lowest score among the other five. It only becomes your type if all five reach 80%.",
+        term: "Mastery",
+        text: ': share of completed exercises in your "Done" sessions. An exercise is completed when all its sets are ticked, the actual load reaches the planned load and the actual RPE is not above the planned RPE ("6-7": 7 at most, "8": 8.5 at most). Runs don\'t count.',
       },
     ],
-    principlesTitle: "The 4 Pillars of Aura",
-    smoothingText:
-      "Flow, Stillness and Surge are smoothed so they don't drop to 0 every Monday: 40% for the " +
-      "shown week + 60% for the average of the 3 previous active weeks (or those that exist).",
-    principles: [
-      {
-        term: "Flow",
-        text: ' (keeping your aura, consistency): "Done" sessions ÷ your weekly sessions goal.',
-      },
-      {
-        term: "Stillness",
-        text: ' (holding your aura, fatigue management): share of ticked sets "under control", i.e. with an actual RPE no higher than the planned RPE + 0.5 (empty planned RPE = 8). No ticked set = 0.',
-      },
-      {
-        term: "Surge",
-        text: " (releasing your aura, intensity): the higher of max actual load ÷ PR (average of the main lifts done) and average actual RPE ÷ 10.",
-      },
-      {
-        term: "Signature",
-        text: " (personal ability): the gauge of your best lift, your signature technique.",
-      },
-    ],
-    rankTitle: "Aura level and rank",
+    rankTitle: "Rank",
     rankText:
-      "The aura level is the average of the four pillars. It gives your rank: S from " +
-      "90, A from 75, B from 60, C from 40, D from 20, E below.",
+      "Your rank comes from your Strength only: S from 90, A from 75, B from 60, C from 40, " +
+      "D from 20, E below. It doesn't drop when you miss a week: it goes up when your PRs do.",
     titlesTitle: "Tracker title",
     titlesText:
-      'Shown on your license with your stars. By default, it is the first title whose conditions you meet. A title you reach stays unlocked, and you can pick the one to show in "Titles, emblems & challenges":',
+      'Shown on your license with your stars. By default, it is the first title whose conditions you meet. A title is only available while its condition is met (otherwise it locks again), and you can pick the one to show in "Titles, emblems & challenges":',
     titles: [
-      { term: "Arena Sovereign", text: ": rank A or S and Signature ≥ 90." },
+      {
+        term: "Arena Sovereign",
+        text: ": rank A or S and one main lift at S level.",
+      },
       {
         term: "Aura Master",
-        text: ": aura level ≥ 75, Surge ≥ 70 and Signature ≥ 70.",
+        text: ": rank B or higher, Consistency ≥ 70 and Mastery ≥ 70.",
       },
-      { term: "Certified Tracker", text: ": Flow ≥ 50 and Stillness ≥ 50." },
+      {
+        term: "Certified Tracker",
+        text: ": Consistency ≥ 50 and Mastery ≥ 50.",
+      },
       {
         term: "Iron Initiate",
         text: ': at least 2 complete weeks (every session "Done").',
@@ -1079,7 +1011,7 @@ const en = {
       { term: "★", text: ": one main lift at S level and rank C or higher." },
       {
         term: "★★",
-        text: ": ★, Flow ≥ 80, 8 complete weeks and 3 unlocked challenges.",
+        text: ": ★, Consistency ≥ 80, 8 complete weeks and 3 unlocked challenges.",
       },
       {
         term: "★★★",
@@ -1088,7 +1020,8 @@ const en = {
     ],
     emblemsTitle: "Rank emblems",
     emblemsText:
-      "Each rank you reach unlocks its emblem (and the ones below), forever. The higher " +
+      "Your current rank unlocks its emblem (and the ones below); if your rank drops, " +
+      "the emblems above lock again. The higher " +
       "the rank, the richer and more animated the emblem. Pick the one shown on your " +
       'license in "Titles, emblems & challenges". Animations stop if your phone asks ' +
       "for reduced motion.",
@@ -1131,12 +1064,12 @@ const en = {
     pr: "★ PR",
     volume: "Volume",
     sets: "Sets",
-    aura: "Aura",
+    aura: "Strength",
     intensity: "Intensity",
     rpe: "RPE {n}",
     bodyweight: "BW",
     more: { one: "+ {n} more exercise", other: "+ {n} more exercises" },
-    auraLevel: "Aura · Rank {rank}",
+    auraLevel: "Strength · Rank {rank}",
     summary: "{result} · {n} sets",
     distance: "Distance",
     pace: "Pace /km",

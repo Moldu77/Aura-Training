@@ -11,11 +11,16 @@ const fr = {
     training: "Training",
     account: "Compte",
     login: "Connexion",
-    menu: "Menu",
   },
   // Compte (facultatif) : connexion, inscription, mot de passe oublié
   account: {
     title: "Mon compte",
+    // Réglages d'affichage (en haut de la page Compte)
+    display: {
+      title: "Affichage",
+      language: "Langue",
+      theme: "Thème",
+    },
     intro:
       "Le compte est facultatif : sans compte, l'app marche comme avant et tout reste enregistré sur cet appareil.",
     modeLabel: "Se connecter ou créer un compte",
@@ -142,8 +147,6 @@ const fr = {
   app: {
     storageFull:
       "Stockage plein : ton profil n'a pas pu être enregistré. Essaie une photo plus légère.",
-    footer:
-      "Aura Training · V2 (React) · Données enregistrées sur cet appareil (localStorage)",
     reset: "Effacer toutes les données",
     confirmReset:
       "Supprimer ton profil et toutes tes séances de ce navigateur ?",
@@ -179,14 +182,15 @@ const fr = {
   about: {
     title: "À propos",
     intro:
-      "Aura Training est un carnet d'entraînement gratuit pour le streetlifting, le powerlifting et le bodybuilding, inspiré des fiches de chasseur et du Nen.",
+      "Aura Training est un carnet d'entraînement gratuit pour le streetlifting, le powerlifting et le bodybuilding, inspiré des fiches de chasseur et de l'aura des mangas.",
     creatorTitle: "Le créateur",
     creatorText:
       "Cet emblème et ce titre sont réservés au créateur d'Aura Training : ils ne peuvent pas être débloqués avec les défis.",
     projectTitle: "Le projet",
     project: [
       "Aura Training est un projet personnel, sans publicité et non commercial. Il est conçu d'abord pour le téléphone et s'installe comme une application.",
-      "Tes données (profil, planning, photo) restent dans ton navigateur. Le compte est facultatif et ne garde que ton email et ton mot de passe chiffré.",
+      "Tes stats : ta Force (tes PR comparés aux classements mondiaux de ta catégorie) donne ton rang, de E à S. Ta Régularité (séances faites) et ta Maîtrise (exercices réussis) se calculent sur tes 4 dernières semaines. Tes titres et emblèmes suivent tes stats du moment, et tes défis réussis restent à toi.",
+      "Sans compte, tes données (profil, planning, photo) restent dans ton navigateur. Le compte est facultatif : il garde ton email, ton mot de passe chiffré et une copie de tes données pour les retrouver sur tous tes appareils.",
     ],
     contactTitle: "Une idée, un bug ?",
     contact:
@@ -260,7 +264,7 @@ const fr = {
           title: "Données utilisées par l'app",
           paragraphs: [
             "Profil : pseudo, âge, taille, poids, sexe, discipline, photo et records (PR).",
-            "Entraînement : planning, séances, charges, RPE, courses, défis et titres débloqués.",
+            "Entraînement : planning, séances, charges, RPE, courses, défis réussis, titre et emblème choisis.",
             "Réglages : langue, thème, jour affiché, lien du tableur Google Sheets et option d'import automatique.",
             "Le sexe et le poids servent uniquement à choisir ta catégorie pour calculer tes rangs (voir le bouton ⓘ du profil). Rien n'est envoyé ailleurs.",
           ],
@@ -281,7 +285,7 @@ const fr = {
             "Données temporaires : l'empreinte chiffrée d'un lien « Mot de passe oublié » (effacée après usage ou au bout d'1 heure) et les codes à usage unique de Face ID (effacés au bout de 5 minutes).",
             "Sécurité : pour bloquer les tentatives de piratage, le serveur compte les essais de connexion par adresse IP. Ce compteur reste en mémoire 15 minutes au plus et n'est pas enregistré dans la base de données.",
             "Ton email sert uniquement à te connecter et à t'envoyer le lien « Mot de passe oublié ». Aucune newsletter, aucune publicité.",
-            "Synchronisation : pour que tu retrouves tes données sur tous tes appareils, le serveur garde une copie de ton profil, de ta photo, de ton planning, de ta progression (défis, titres, emblèmes) et de tes réglages (thème, langue, lien Google Sheets et import automatique). La photo est réencodée par le serveur, sans ses métadonnées (position GPS, modèle du téléphone).",
+            "Synchronisation : pour que tu retrouves tes données sur tous tes appareils, le serveur garde une copie de ton profil, de ta photo, de ton planning, de ta progression (défis réussis, titre et emblème choisis) et de tes réglages (thème, langue, lien Google Sheets et import automatique). La photo est réencodée par le serveur, sans ses métadonnées (position GPS, modèle du téléphone).",
             "La synchronisation ne fonctionne que si tu es connecté : déconnecté, plus rien n'est envoyé, et tes données restent sur cet appareil.",
             "Base légale : l'exécution du service que tu demandes en créant un compte (article 6.1.b du RGPD). Sur ton appareil, la connexion est gardée dans le stockage local pendant 30 jours au plus.",
           ],
@@ -366,7 +370,7 @@ const fr = {
       sessions: { one: "{n} séance faite", other: "{n} séances faites" },
       keepRemote: "Garder celles du compte",
       keepLocal: "Garder celles de cet appareil",
-      note: "Dans les deux cas, les défis, titres et emblèmes débloqués sont additionnés : rien n'est perdu.",
+      note: "Dans les deux cas, les défis réussis sont additionnés : rien n'est perdu.",
     },
   },
   // Modale de bienvenue (première ouverture de l'app)
@@ -407,7 +411,7 @@ const fr = {
           "Ton carnet d'entraînement façon fiche de personnage : streetlifting, powerlifting ou bodybuilding, et course à pied.",
           "Ta licence réunit ta photo, tes infos, tes records et ton rang.",
           "Tes données restent sur ton appareil. Le compte est facultatif : connexion en un geste avec Face ID ou ton empreinte. Il garde aussi tes données sur tous tes appareils. Bientôt : le classement et les défis mensuels.",
-          "Sur téléphone, le menu ☰ en haut de l'écran mène aux pages Training et Dashboard, et à la connexion à ton compte.",
+          "La barre en bas de l'écran mène aux pages Dashboard et Training, et à ton compte, où tu règles aussi la langue et le mode sombre.",
         ],
       },
       planning: {
@@ -422,9 +426,9 @@ const fr = {
       hunter: {
         title: "3. Monte en rang (page Dashboard)",
         points: [
-          "Tes séances calculent tes stats d'aura (Flux, Calme, Surge, Signature) et ton type.",
-          "Tes PR sont comparés aux classements mondiaux de ta catégorie : ton rang va de E à S.",
-          "Ta progression débloque des titres, des emblèmes et 12 défis : ce qui est gagné reste à toi.",
+          "Ta Force compare tes PR aux classements mondiaux de ta catégorie : elle donne ton rang, de E à S.",
+          "Ta Régularité (séances faites) et ta Maîtrise (exercices réussis) se calculent sur tes 4 dernières semaines.",
+          "Tes titres et emblèmes suivent tes stats du moment : ils se reverrouillent si elles baissent. Les 12 défis réussis, eux, restent à toi.",
           "Dernière étape : crée ta carte de profil !",
         ],
       },
@@ -470,39 +474,6 @@ const fr = {
     ohp: "Développé militaire",
   },
 
-  nenTypes: {
-    enhancement: {
-      name: "Puissance",
-      alt: "Might",
-      divination: "La force brute : tes charges mènent la danse.",
-    },
-    transmutation: {
-      name: "Polyvalence",
-      alt: "Versatility",
-      divination: "Tu touches à beaucoup d'exercices différents.",
-    },
-    conjuration: {
-      name: "Discipline",
-      alt: "Discipline",
-      divination: "Tu fais tout ce qui est prévu, à la charge prévue.",
-    },
-    specialization: {
-      name: "Transcendance",
-      alt: "Transcendence",
-      divination: "Quelque chose d'unique : tu es fort partout.",
-    },
-    manipulation: {
-      name: "Contrôle",
-      alt: "Control",
-      divination: "Tu respectes le RPE prévu : ton effort colle au programme.",
-    },
-    emission: {
-      name: "Endurance",
-      alt: "Stamina",
-      divination: "Ton aura va loin, comme tes footings.",
-    },
-  },
-
   profileCard: {
     title: "Profil du Traqueur",
     pseudo: "Pseudo",
@@ -514,7 +485,7 @@ const fr = {
     photo: "Photo de profil",
     badge: "Discipline : {name}",
     rank: "Rang de Traqueur",
-    auraLevel: "Niveau d'aura {n}",
+    force: "Force {n}%",
     records: "Records personnels",
     edit: "Modifier le profil",
     titles: "Titres, emblèmes et défis",
@@ -586,10 +557,7 @@ const fr = {
     hintBest: "Indique ta meilleure charge pour chaque mouvement.",
     pr: "PR",
     prAria: "PR en {movement}",
-    sessionsGoal: "Objectif de séances par semaine (Flux)",
-    distanceGoal:
-      "Objectif de course par semaine, km (Endurance, 0 = pas de course)",
-    repsGoal: "Objectif de reps par semaine (Endurance si pas de course)",
+    sessionsGoal: "Objectif de séances par semaine (Régularité)",
     save: "Enregistrer",
     errors: {
       pseudo: "Indique ton pseudo.",
@@ -828,40 +796,34 @@ const fr = {
 
   stats: {
     title: "Stats du Traqueur",
-    auraType: "Type d'aura",
     // Onglets du bloc sur téléphone
     tabs: {
       label: "Parties des stats",
-      aura: "Aura",
-      pillars: "Piliers",
+      stats: "Stats",
       lifts: "Mouvements",
     },
-    typesDetail: "Détail des 6 types",
-    auraLevel: "Niveau d'aura {n} · rang {rank}",
-    efficiency: "eff. {n}%",
-    principles: "Les 4 Piliers de l'Aura",
-    // Noms des 4 piliers (jauges, sticker « Jauge d'Aura »)
-    principleNames: {
-      ten: "Flux",
-      zetsu: "Calme",
-      ren: "Surge",
-      hatsu: "Signature",
+    rankLine: "Force {n}% · rang {rank}",
+    // Noms des 3 stats (jauges, sticker « Jauge d'Aura »)
+    names: {
+      force: "Force",
+      regularity: "Régularité",
+      mastery: "Maîtrise",
     },
-    smoothed: {
-      one: "Flux, Calme et Surge : semaine affichée seulement (pas encore d'historique).",
+    window: {
+      one: "Régularité et Maîtrise : sur la semaine affichée (pas encore d'historique).",
       other:
-        "Flux, Calme et Surge : lissés sur {n} semaines (40 % cette semaine, 60 % les précédentes).",
+        "Régularité et Maîtrise : sur les {n} dernières semaines actives, semaine affichée comprise.",
     },
-    tenDetail: "{done} séance(s) faite(s) / {goal}",
-    zetsuDetail: "{mastered}/{total} séries maîtrisées",
-    renDetail: "charge {load}% du PR · RPE {rpe}%",
+    noWindow:
+      "Régularité et Maîtrise : pas encore de semaine avec des séances prévues.",
+    forceDetail: "Moyenne de tes mouvements principaux",
+    regularityDetail: "{done} séance(s) faite(s) / {goal}",
+    masteryDetail: "{succeeded}/{attempted} exercices réussis",
     mainLifts: "Mouvements principaux",
     prGoal: "(PR / niveau S de ta catégorie)",
     refClass: "réf. {weightClass} kg",
-    help: "Comment l'aura est-elle calculée ?",
+    help: "Comment les stats sont-elles calculées ?",
     gaugeValue: "{n}%, rang {rank}",
-    hexagon: "Hexagone de l'aura",
-    tooltip: "{name} ({alt}) : {score}% · efficacité {efficiency}%",
   },
 
   titles: {
@@ -895,9 +857,9 @@ const fr = {
       candidate: "Au départ.",
       provisional:
         "Au moins 2 semaines complètes (toutes les séances « Fait »).",
-      licensed: "Flux ≥ 50 et Calme ≥ 50.",
-      nenMaster: "Niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70.",
-      floorMaster: "Rang A ou S et Signature ≥ 90.",
+      licensed: "Régularité ≥ 50 et Maîtrise ≥ 50.",
+      nenMaster: "Rang B ou plus, Régularité ≥ 70 et Maîtrise ≥ 70.",
+      floorMaster: "Rang A ou S et un mouvement principal au niveau S.",
     },
   },
 
@@ -905,13 +867,13 @@ const fr = {
     title: "Titres, emblèmes et défis",
     titlesLegend: "Ton titre de Traqueur",
     titlesHint:
-      "Choisis le titre affiché sur ta licence. Un titre atteint une fois reste débloqué, même si tes stats baissent.",
+      "Choisis le titre affiché sur ta licence. Un titre n'est disponible que tant que sa condition est remplie : si tes stats baissent, il se reverrouille.",
     auto: "Automatique",
     autoDesc: "Ton meilleur titre du moment : {title}.",
     current: "actuel",
     emblemsLegend: "Ton emblème",
     emblemsHint:
-      "Choisis l'emblème affiché sur ta licence. Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours.",
+      "Choisis l'emblème affiché sur ta licence. Ton rang actuel débloque son emblème (et ceux d'en dessous), tant que tu le gardes.",
     autoEmblemDesc: "Celui de ton rang actuel : {rank}.",
     autoLegendDesc: "La Couronne des Douze, tes 12 défis réussis.",
     adminEmblem:
@@ -938,9 +900,9 @@ const fr = {
     button: "Comment débloquer les emblèmes",
     title: "Comment obtenir un emblème ?",
     ranks:
-      "Emblèmes de rang (E à S) : ton rang dépend de ton niveau, calculé avec tes stats. Atteindre un rang débloque son emblème et tous ceux d'en dessous. Le E est offert dès le départ.",
+      "Emblèmes de rang (E à S) : ton rang dépend de ta Force, c'est-à-dire de tes PR. Atteindre un rang débloque son emblème et tous ceux d'en dessous. Le E est offert dès le départ.",
     forever:
-      "Un emblème débloqué le reste pour toujours, même si ton rang baisse ensuite.",
+      "Un emblème n'est disponible que tant que sa condition est remplie : si ton rang baisse, les emblèmes au-dessus se reverrouillent.",
     legend:
       "Couronne des Douze : l'emblème spécial, réservé à celles et ceux qui réussissent les 12 défis de l'Ordre (liste plus bas).",
     auto: "« Automatique » affiche l'emblème de ton rang actuel, ou la Couronne des Douze dès qu'elle est débloquée.",
@@ -962,127 +924,91 @@ const fr = {
       name: "Ascension de l'Arène",
       text: "4 semaines d'affilée avec au moins 3 séances « Fait ».",
     },
+    iron_will: {
+      name: "Volonté de Fer",
+      text: "Régularité de 90 % ou plus sur 4 semaines actives d'affilée.",
+    },
     zetsu_master: {
-      name: "Maître du Calme",
-      text: "Calme à 90 % ou plus sur une semaine d'au moins 3 séances « Fait ».",
+      name: "Maître de la Technique",
+      text: "Maîtrise à 90 % ou plus sur une semaine d'au moins 3 séances « Fait ».",
     },
     precision_100: {
       name: "Précision Chirurgicale",
-      text: "Une séance « Fait » où chaque exercice a sa charge réelle égale à la charge prévue et un RPE réel au plus égal au RPE prévu.",
+      text: "Une séance « Fait » où tous les exercices de musculation sont réussis : toutes les séries cochées, charge prévue atteinte et RPE prévu pas dépassé.",
     },
-    limit_breaker: {
-      name: "Briseur de Limites",
-      text: "Une série à RPE 9,5 ou plus dans une séance « Fait ».",
-    },
-    progressive_overload: {
-      name: "Surcharge Progressive",
-      text: "Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente.",
-    },
-    greed_island: {
-      name: "Camp d'Entraînement",
-      text: "Une séance « Fait » d'au moins 20 séries cochées.",
-    },
-    vow_condition: {
-      name: "Serment de Force",
-      text: "Une séance « Fait » avec un RPE réel moyen de 8,5 ou plus.",
+    absolute_control: {
+      name: "Contrôle Absolu",
+      text: "Maîtrise de 80 % ou plus sur 4 semaines actives d'affilée.",
     },
     new_pr: {
       name: "Nouveau Record (PR)",
       text: "Battre un ancien PR sur un mouvement principal (dans « Modifier le profil »).",
+    },
+    progressive_overload: {
+      name: "Surcharge Progressive",
+      text: "Charge réelle en hausse sur 3 exercices par rapport à la semaine précédente.",
     },
     nen_versatility: {
       name: "Polyvalence de l'Aura",
       text: "Au moins 3 mouvements principaux au rang A (75 %).",
     },
     hatsu_awakening: {
-      name: "Éveil de la Signature",
+      name: "Sommet Mondial",
       text: "Un mouvement principal au niveau S : le top 10 mondial de ta catégorie.",
     },
     chimera_force: {
       name: "Force des Titans",
       text: "10 000 kg soulevés (reps × charge réelle) sur une seule séance « Fait ».",
     },
+    runner_10k: {
+      name: "Coureur de l'Ordre",
+      text: "Une course de 10 km ou plus dans une séance « Fait ».",
+    },
   },
 
   nenHelp: {
-    title: "Comment l'aura est-elle calculée ?",
+    title: "Comment les stats sont-elles calculées ?",
     dataText:
-      "Les calculs utilisent les séries cochées. Des reps, une charge ou un RPE « réels » laissés vides " +
-      "comptent comme la valeur prévue. Une séance est « clôturée » quand le jour est coché « Fait ».",
-    typeTitle: "Type d'aura",
-    typeText:
-      "Chaque type d'aura correspond à une qualité de ton entraînement. Ton type est le plus " +
-      "élevé. Comme sur l'hexagone de l'aura, tu es efficace à 100 % dans ton type, 80 % " +
-      "dans les deux voisins, 60 % dans les deux suivants et 40 % dans l'opposé. La " +
-      "Transcendance reste à 0 % sauf si c'est ton type.",
-    types: [
+      "Les calculs utilisent tes PR (dans « Modifier le profil ») et tes séances. Une séance " +
+      "compte quand le jour est coché « Fait ». Une charge ou un RPE « réels » laissés vides " +
+      "comptent comme la valeur prévue.",
+    statsTitle: "Les 3 stats",
+    statsText:
+      "Régularité et Maîtrise se calculent sur les 4 dernières semaines actives (avec au moins " +
+      "une séance prévue), semaine affichée comprise : une semaine ratée ne fait pas tout retomber à 0.",
+    stats: [
       {
-        term: "Puissance",
-        text: " : moyenne des jauges de tes mouvements principaux (PR comparé aux classements mondiaux de ta catégorie).",
+        term: "Force",
+        text: " : moyenne des jauges de tes mouvements principaux. Chaque jauge compare ton PR aux classements mondiaux de ta catégorie (sexe et poids) ; sans référence, ton PR ÷ un objectif fixe.",
       },
       {
-        term: "Endurance",
-        text: " : distance courue dans la semaine ÷ ton objectif de course. Avec un objectif de course à 0 : reps cochées de la semaine ÷ ton objectif de reps (150 par défaut).",
+        term: "Régularité",
+        text: " : séances « Fait » ÷ ton objectif de séances par semaine (moyenne des semaines). Une course faite compte comme une séance.",
       },
       {
-        term: "Polyvalence",
-        text: " (la variété) : combien d'exercices différents tu as faits sur les 2 dernières semaines (au moins une série cochée). Un exercice refait plusieurs fois ne compte qu'une fois. 20 exercices différents = 100 %, 10 = 50 %.",
-      },
-      {
-        term: "Discipline",
-        text: " (suivre son programme) : un exercice est réussi quand toutes ses séries prévues sont cochées et que tu as soulevé au moins la charge prévue (charge réelle vide = charge prévue). Score = exercices réussis ÷ exercices prévus cette semaine. Exemple : 8 réussis sur 10 = 80 %.",
-      },
-      {
-        term: "Contrôle",
-        text: " (respecter le RPE prévu) : le RPE note la difficulté d'un exercice de 1 à 10 (10 = impossible de faire une rep de plus). Pour chaque exercice fait qui a un RPE prévu, on compare ton RPE réel au RPE prévu. Il est respecté s'il est dans la fourchette prévue (« 6-7 » = de 6 à 7) ou à un demi-point près (« 8 » = de 7,5 à 8,5). RPE réel vide = respecté. Jusqu'à 3 écarts dans la semaine, tu restes à 100 %. À partir du 4e, la baisse double à chaque écart : 4 écarts = 95 %, 5 = 90 %, 6 = 80 %, 7 = 60 %, 8 = 20 %, 9 ou plus = 0 %. Aucun exercice fait avec un RPE prévu = 0 %.",
-      },
-      {
-        term: "Transcendance",
-        text: " : ton score le plus bas parmi les cinq autres. Elle devient ton type seulement si les cinq atteignent 80 %.",
+        term: "Maîtrise",
+        text: " : part des exercices réussis dans tes séances « Fait ». Un exercice est réussi quand toutes ses séries sont cochées, que la charge réelle atteint la charge prévue et que le RPE réel ne dépasse pas le RPE prévu (« 6-7 » : 7 au plus, « 8 » : 8,5 au plus). Les courses ne comptent pas.",
       },
     ],
-    principlesTitle: "Les 4 Piliers de l'Aura",
-    smoothingText:
-      "Flux, Calme et Surge sont lissés pour ne pas retomber à 0 chaque lundi : 40 % pour la " +
-      "semaine affichée + 60 % pour la moyenne des 3 semaines actives d'avant (ou de " +
-      "celles qui existent).",
-    principles: [
-      {
-        term: "Flux",
-        text: " (garder l'aura, régularité) : séances « Fait » ÷ ton objectif de séances par semaine.",
-      },
-      {
-        term: "Calme",
-        text: " (retenir l'aura, gestion de la fatigue) : part des séries cochées « maîtrisées », c'est-à-dire avec un RPE réel au plus égal au RPE prévu + 0,5 (RPE prévu vide = 8). Aucune série cochée = 0.",
-      },
-      {
-        term: "Surge",
-        text: " (libérer l'aura, intensité) : le plus haut entre la charge réelle max ÷ PR (moyenne des mouvements principaux faits) et le RPE réel moyen ÷ 10.",
-      },
-      {
-        term: "Signature",
-        text: " (capacité personnelle) : la jauge de ton meilleur mouvement, ta technique signature.",
-      },
-    ],
-    rankTitle: "Niveau d'aura et rang",
+    rankTitle: "Rang",
     rankText:
-      "Le niveau d'aura est la moyenne des quatre piliers. Il donne ton rang : S dès " +
-      "90, A dès 75, B dès 60, C dès 40, D dès 20, E en dessous.",
+      "Ton rang vient de ta Force seule : S dès 90, A dès 75, B dès 60, C dès 40, D dès 20, " +
+      "E en dessous. Il ne baisse pas quand tu rates une semaine : il monte quand tes PR montent.",
     titlesTitle: "Titre de Traqueur",
     titlesText:
-      "Affiché sur ta licence avec tes étoiles. Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre atteint reste débloqué, et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
+      "Affiché sur ta licence avec tes étoiles. Par défaut, c'est le premier titre dont tu remplis les conditions. Un titre n'est disponible que tant que sa condition est remplie (sinon il se reverrouille), et tu peux choisir celui à afficher dans « Titres, emblèmes et défis » :",
     titles: [
       {
         term: "Seigneur / Dame de l'Arène",
-        text: " : rang A ou S et Signature ≥ 90.",
+        text: " : rang A ou S et un mouvement principal au niveau S.",
       },
       {
         term: "Maître / Maîtresse de l'Aura",
-        text: " : niveau d'aura ≥ 75, Surge ≥ 70 et Signature ≥ 70.",
+        text: " : rang B ou plus, Régularité ≥ 70 et Maîtrise ≥ 70.",
       },
       {
         term: "Traqueur Certifié / Traqueuse Certifiée",
-        text: " : Flux ≥ 50 et Calme ≥ 50.",
+        text: " : Régularité ≥ 50 et Maîtrise ≥ 50.",
       },
       {
         term: "Initié / Initiée d'Acier",
@@ -1098,7 +1024,7 @@ const fr = {
       },
       {
         term: "★★",
-        text: " : ★, Flux ≥ 80, 8 semaines complètes et 3 défis débloqués.",
+        text: " : ★, Régularité ≥ 80, 8 semaines complètes et 3 défis débloqués.",
       },
       {
         term: "★★★",
@@ -1107,7 +1033,8 @@ const fr = {
     ],
     emblemsTitle: "Emblèmes de rang",
     emblemsText:
-      "Chaque rang atteint débloque son emblème (et ceux d'en dessous), pour toujours. " +
+      "Ton rang actuel débloque son emblème (et ceux d'en dessous) ; si ton rang baisse, " +
+      "les emblèmes au-dessus se reverrouillent. " +
       "Plus le rang est haut, plus l'emblème est orné et animé. Choisis celui affiché sur " +
       "ta licence dans « Titres, emblèmes et défis ». Les animations s'arrêtent si ton " +
       "téléphone demande de réduire les animations.",
@@ -1149,12 +1076,12 @@ const fr = {
     pr: "★ PR",
     volume: "Volume",
     sets: "Séries",
-    aura: "Aura",
+    aura: "Force",
     intensity: "Intensité",
     rpe: "RPE {n}",
     bodyweight: "PDC",
     more: { one: "+ {n} autre exercice", other: "+ {n} autres exercices" },
-    auraLevel: "Aura · Rang {rank}",
+    auraLevel: "Force · Rang {rank}",
     summary: "{result} · {n} séries",
     distance: "Distance",
     pace: "Allure /km",

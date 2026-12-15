@@ -1,55 +1,27 @@
 import { useState } from "react";
 import Gauge from "./Gauge.jsx";
 import HunterEmblem from "./HunterEmblem.jsx";
-import NenHexagon from "./NenHexagon.jsx";
 import NenHelpModal from "./NenHelpModal.jsx";
-import { NEN_TYPES } from "../config.js";
 import { formatRecord } from "../utils/format.js";
-import { getAffinity } from "../utils/nen.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
 // Parties du bloc, une par onglet sur téléphone
-const SECTIONS = ["aura", "pillars", "lifts"];
+const SECTIONS = ["stats", "lifts"];
 
-// Bloc « Hunter stats » : type d'aura, 4 principes, jauges des mouvements.
-// Téléphone (moins de 720 px) : une partie à la fois, choisie avec des onglets,
-// et le tableau des 6 types replié, pour ne pas faire défiler 3 écrans.
+// Bloc « Hunter stats » : rang, 3 stats (Force, Régularité, Maîtrise), jauges des mouvements.
+// Téléphone (moins de 720 px) : une partie à la fois, choisie avec des onglets.
 // Ordinateur : tout est affiché.
 // inModal = affiché dans une modale (téléphone) : la modale porte déjà le titre et le cadre.
 export default function GaugesPanel({ stats, inModal = false }) {
   const { t } = useTranslation();
-  const userType = NEN_TYPES[stats.typeIndex];
-  const { details, principles } = stats;
-  const best = details.best;
-  // Modale « How is the Nen calculated? » ouverte ou fermée
+  const { details } = stats;
+  // Modale « Comment les stats sont-elles calculées ? » ouverte ou fermée
   const [helpOpen, setHelpOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 720px)");
-  // Onglet choisi sur téléphone (pas mémorisé : on repart de « Aura »)
-  const [section, setSection] = useState("aura");
+  // Onglet choisi sur téléphone (pas mémorisé : on repart de « Stats »)
+  const [section, setSection] = useState("stats");
   const isShown = (id) => isDesktop || section === id;
-
-  // Les 6 types en liste : mêmes données que l'hexagone, lisibles sans le graphique
-  const typeList = (
-    <ul className="nen-type-list">
-      {NEN_TYPES.map((type, index) => (
-        <li
-          key={type.id}
-          className={index === stats.typeIndex ? "is-user-type" : undefined}
-        >
-          <span className="nen-list-name">
-            {t("nenTypes." + type.id + ".name")}
-          </span>
-          <span className="nen-list-score">{stats.scores[type.id]}%</span>
-          <span className="nen-list-affinity">
-            {t("stats.efficiency", {
-              n: getAffinity(index, stats.typeIndex),
-            })}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
 
   return (
     <section
@@ -78,82 +50,43 @@ export default function GaugesPanel({ stats, inModal = false }) {
         </div>
       )}
 
-      {isShown("aura") && (
-        <div className="nen-type">
-          <p className="nen-type-label">{t("stats.auraType")}</p>
-          <p className="nen-type-name">
-            {t("nenTypes." + userType.id + ".name")} ·{" "}
-            {t("nenTypes." + userType.id + ".alt")}
-          </p>
-          <p className="nen-type-hint">
-            {t("nenTypes." + userType.id + ".divination")}
-          </p>
+      {isShown("stats") && (
+        <>
           <p className="nen-aura">
             <HunterEmblem
               id={stats.rank}
               className="hunter-rank-emblem-small"
             />
-            {t("stats.auraLevel", { n: stats.aura, rank: stats.rank })}
-          </p>
-
-          <NenHexagon scores={stats.scores} typeIndex={stats.typeIndex} />
-
-          {/* Téléphone : le tableau est replié (l'hexagone suffit pour l'idée) */}
-          {isDesktop ? (
-            typeList
-          ) : (
-            <details className="nen-details">
-              <summary>{t("stats.typesDetail")}</summary>
-              {typeList}
-            </details>
-          )}
-        </div>
-      )}
-
-      {isShown("pillars") && (
-        <>
-          <h3>{t("stats.principles")}</h3>
-          <p className="gauge-note">
-            {t("stats.smoothed", { n: details.smoothedWeeks })}
+            {t("stats.rankLine", { n: stats.force, rank: stats.rank })}
           </p>
           <ul className="gauge-list">
             <Gauge
-              label={t("stats.principleNames.ten")}
-              percent={principles.ten}
-              detail={t("stats.tenDetail", {
+              label={t("stats.names.force")}
+              percent={stats.force}
+              detail={t("stats.forceDetail")}
+            />
+            <Gauge
+              label={t("stats.names.regularity")}
+              percent={stats.regularity}
+              detail={t("stats.regularityDetail", {
                 done: details.sessions,
-                goal: details.sessionsGoal,
+                goal: details.sessionsTarget,
               })}
             />
             <Gauge
-              label={t("stats.principleNames.zetsu")}
-              percent={principles.zetsu}
-              detail={t("stats.zetsuDetail", {
-                mastered: details.mastered,
-                total: details.checkedSets,
+              label={t("stats.names.mastery")}
+              percent={stats.mastery}
+              detail={t("stats.masteryDetail", {
+                succeeded: details.succeeded,
+                attempted: details.attempted,
               })}
-            />
-            <Gauge
-              label={t("stats.principleNames.ren")}
-              percent={principles.ren}
-              detail={t("stats.renDetail", {
-                load: details.loadPercent,
-                rpe: details.rpePercent,
-              })}
-            />
-            <Gauge
-              label={t("stats.principleNames.hatsu")}
-              percent={principles.hatsu}
-              detail={
-                best
-                  ? t("movements." + best.movement.id) +
-                    " · " +
-                    best.percent +
-                    "%"
-                  : "—"
-              }
             />
           </ul>
+          <p className="gauge-note">
+            {details.weeks > 0
+              ? t("stats.window", { n: details.weeks })
+              : t("stats.noWindow")}
+          </p>
         </>
       )}
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Interrupteur mode clair / mode sombre (dans l'en-tête).
+// Interrupteur mode clair / mode sombre (page Compte, et en-tête pendant le guide).
 // aria-pressed indique aux lecteurs d'écran si le mode sombre est activé.
 export default function ThemeToggle({ theme, onChange }) {
   const { t } = useTranslation();

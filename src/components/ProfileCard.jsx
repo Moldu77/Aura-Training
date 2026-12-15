@@ -76,7 +76,7 @@ export default function ProfileCard({
           emblem={emblemId}
           title={t(getTitleKey(titleId, profile.sex))}
           stars={title.stars}
-          auraLevel={stats.aura}
+          force={stats.force}
           isAdmin={isAdmin}
           onSecretGesture={onSecretGesture}
           sex={profile.sex}

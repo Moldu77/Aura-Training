@@ -180,7 +180,7 @@ export default function EditableProfileCard({ draft, onChange, stats }) {
             emblem={stats.rank}
             title={t(getTitleKey(stats.title.main, draft.sex))}
             stars={stats.title.stars}
-            auraLevel={stats.aura}
+            force={stats.force}
             sex={draft.sex}
           />
         </div>

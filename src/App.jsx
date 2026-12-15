@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Link,
   Navigate,
-  NavLink,
   Route,
   Routes,
   useLocation,
@@ -13,6 +12,7 @@ import ProfileModal from "./components/ProfileModal.jsx";
 import SessionsPanel from "./components/SessionsPanel.jsx";
 import GaugesPanel from "./components/GaugesPanel.jsx";
 import InstallButton from "./components/InstallButton.jsx";
+import BottomNav from "./components/BottomNav.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import LanguageSwitch from "./components/LanguageSwitch.jsx";
 import HunterTitlesModal from "./components/HunterTitlesModal.jsx";
@@ -40,10 +40,9 @@ import {
 import {
   calculateNenStats,
   checkUnlockedChallenges,
-  checkUnlockedEmblems,
-  checkUnlockedTitles,
   getDisplayedEmblem,
   getDisplayedTitle,
+  getUnlockedEmblems,
 } from "./utils/nenCalculator.js";
 import {
   createDefaultHunterProgress,
@@ -96,25 +95,10 @@ export default function App() {
     () => false,
     (saved) => saved === true,
   );
-  // Menu Dashboard / Training : caché pendant le guide (et tant qu'il n'est pas fini)
+  // Barre du bas (Dashboard / Training / Compte) : cachée pendant le guide (et tant
+  // qu'il n'est pas fini). Pendant le guide, la langue et le thème restent dans
+  // l'en-tête ; ensuite, ils sont sur la page Compte.
   const showNav = welcomeHidden && !isOnboarding;
-  // Menu hamburger ouvert ? (téléphone seulement : sur ordinateur, le menu est
-  // toujours affiché et le bouton caché)
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef(null);
-
-  // Touche Échap : referme le menu et remet le focus sur le bouton
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    function handleKey(event) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, [menuOpen]);
   // Statut secret du créateur (« Président de l'Association ») : purement visuel.
   // 7 touches rapides sur l'emblème de la licence : demande le code secret pour
   // l'activer, ou le désactive directement s'il est déjà actif.
@@ -257,7 +241,7 @@ export default function App() {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Stats Nen de la semaine affichée, lissées sur les semaines d'avant.
+  // Stats de la semaine affichée : Force et rang (PR), Régularité et Maîtrise (4 semaines).
   // Recalculées seulement si le planning, le profil ou les défis changent.
   const unlockedChallenges = hunterProgress.unlockedChallenges;
   const stats = useMemo(
@@ -297,24 +281,16 @@ export default function App() {
     });
   }, [planning.weeks, profile, setHunterProgress]);
 
-  // Titres : le titre atteint maintenant est débloqué pour toujours
+  // Titres disponibles : seulement ceux dont la condition est remplie maintenant
+  // (recalculés avec les stats : un titre qui ne l'est plus se reverrouille)
   const currentTitle = stats.title.main;
-  useEffect(() => {
-    setHunterProgress((current) => {
-      const unlocked = checkUnlockedTitles(
-        currentTitle,
-        current.unlockedTitles,
-      );
-      return sameList(unlocked, current.unlockedTitles)
-        ? current
-        : { ...current, unlockedTitles: unlocked };
-    });
-  }, [currentTitle, setHunterProgress]);
+  const unlockedTitles = stats.title.qualified;
 
-  // Titre affiché sur la licence : celui choisi, sinon le titre actuel
+  // Titre affiché sur la licence : celui choisi s'il est disponible, sinon le titre
+  // actuel. Le choix reste enregistré : il revient si le titre se débloque à nouveau.
   const displayedTitle = getDisplayedTitle(
     currentTitle,
-    hunterProgress.unlockedTitles,
+    unlockedTitles,
     hunterProgress.selectedTitle,
   );
 
@@ -323,26 +299,19 @@ export default function App() {
     setHunterProgress((current) => ({ ...current, selectedTitle: titleId }));
   }
 
-  // Emblèmes : celui du rang actuel (et ceux d'en dessous) débloqués pour toujours,
-  // et la Couronne des Douze quand les 12 défis sont réussis
+  // Emblèmes disponibles : celui du rang actuel et ceux d'en dessous, et la Couronne
+  // des Douze quand les 12 défis sont réussis (recalculés : si le rang baisse, les
+  // emblèmes au-dessus se reverrouillent)
   const currentRank = stats.rank;
-  useEffect(() => {
-    setHunterProgress((current) => {
-      const unlocked = checkUnlockedEmblems(
-        currentRank,
-        current.unlockedEmblems,
-        current.unlockedChallenges,
-      );
-      return sameList(unlocked, current.unlockedEmblems)
-        ? current
-        : { ...current, unlockedEmblems: unlocked };
-    });
-  }, [currentRank, unlockedChallenges, setHunterProgress]);
+  const unlockedEmblems = useMemo(
+    () => getUnlockedEmblems(currentRank, unlockedChallenges),
+    [currentRank, unlockedChallenges],
+  );
 
-  // Emblème affiché sur la licence : celui choisi, sinon celui du rang actuel
+  // Emblème affiché sur la licence : celui choisi s'il est disponible, sinon celui du rang
   const displayedEmblem = getDisplayedEmblem(
     currentRank,
-    hunterProgress.unlockedEmblems,
+    unlockedEmblems,
     hunterProgress.selectedEmblem,
   );
 
@@ -393,53 +362,17 @@ export default function App() {
     <LanguageContext.Provider value={translation}>
       <header className="site-header">
         <h1>Aura Training</h1>
-        {/* Menu des pages : caché pendant le guide de bienvenue.
-            Sur téléphone, replié derrière le bouton hamburger (voir plus bas) ;
-            un lien touché le referme. */}
-        {showNav && (
-          <nav
-            id="main-menu"
-            className={"main-menu" + (menuOpen ? " is-open" : "")}
-            aria-label={t("nav.label")}
-            onClick={(event) => {
-              if (event.target.closest("a")) setMenuOpen(false);
-            }}
-          >
-            <ul>
-              <li>
-                <NavLink to={DASHBOARD_PATH}>{t("nav.dashboard")}</NavLink>
-              </li>
-              <li>
-                <NavLink to={TRAINING_PATH}>{t("nav.training")}</NavLink>
-              </li>
-              <li>
-                {/* « Compte » si connecté, sinon « Connexion » */}
-                <NavLink to={ACCOUNT_PATHS.account}>
-                  {t(account ? "nav.account" : "nav.login")}
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
-        )}
-        <div className="header-actions">
-          <LanguageSwitch />
-          <ThemeToggle theme={theme} onChange={setTheme} />
+        {showNav ? (
+          // Après le guide : la langue et le thème sont sur la page Compte
           <InstallButton />
-          {/* Bouton hamburger (téléphone seulement, caché en CSS à 720 px et plus) */}
-          {showNav && (
-            <button
-              type="button"
-              ref={menuButton}
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="main-menu"
-              aria-label={t("nav.menu")}
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="menu-icon" aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        ) : (
+          // Pendant le guide (pas encore de barre du bas) : langue et thème ici
+          <div className="header-actions">
+            <LanguageSwitch />
+            <ThemeToggle theme={theme} onChange={setTheme} />
+            <InstallButton />
+          </div>
+        )}
       </header>
 
       <main>
@@ -509,11 +442,11 @@ export default function App() {
                   open={titlesOpen}
                   onClose={() => setTitlesOpen(false)}
                   currentTitle={currentTitle}
-                  unlockedTitles={hunterProgress.unlockedTitles}
+                  unlockedTitles={unlockedTitles}
                   selectedTitle={hunterProgress.selectedTitle}
                   onSelectTitle={selectTitle}
                   currentRank={currentRank}
-                  unlockedEmblems={hunterProgress.unlockedEmblems}
+                  unlockedEmblems={unlockedEmblems}
                   selectedEmblem={hunterProgress.selectedEmblem}
                   onSelectEmblem={selectEmblem}
                   isAdmin={isAdmin}
@@ -576,6 +509,8 @@ export default function App() {
             path={ACCOUNT_PATHS.account}
             element={
               <AccountPage
+                theme={theme}
+                onThemeChange={setTheme}
                 account={account}
                 onLogin={handleLogin}
                 onLogout={handleLogout}
@@ -604,8 +539,27 @@ export default function App() {
         onClose={() => setChoiceDismissed(true)}
       />
 
+      {/* Barre du bas, fixée à l'écran (juste avant le pied de page, qui lui laisse
+          la place en CSS). « Compte » si connecté, sinon « Connexion ». */}
+      {showNav && (
+        <BottomNav
+          items={[
+            {
+              to: DASHBOARD_PATH,
+              icon: "dashboard",
+              label: t("nav.dashboard"),
+            },
+            { to: TRAINING_PATH, icon: "training", label: t("nav.training") },
+            {
+              to: ACCOUNT_PATHS.account,
+              icon: "account",
+              label: t(account ? "nav.account" : "nav.login"),
+            },
+          ]}
+        />
+      )}
+
       <footer className="site-footer">
-        <p>{t("app.footer")}</p>
         {/* Rouvre le guide de bienvenue (pas pendant le guide lui-même) */}
         {!isOnboarding && (
           <Link to={ONBOARDING_PATH} className="btn-link btn-guide">

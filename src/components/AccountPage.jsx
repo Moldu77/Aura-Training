@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import AuthStatus from "./AuthStatus.jsx";
 import EmailField from "./EmailField.jsx";
+import LanguageSwitch from "./LanguageSwitch.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import PasskeySection from "./PasskeySection.jsx";
 import PasswordField from "./PasswordField.jsx";
 import SyncStatus from "./SyncStatus.jsx";
@@ -40,6 +42,8 @@ const repairIdList = (saved) =>
 // sync : état de la synchro (hooks/useSync.js) ; onOpenChoice rouvre la fenêtre
 // « Ce compte a déjà des données » si elle a été fermée sans choisir
 export default function AccountPage({
+  theme,
+  onThemeChange,
   account,
   onLogin,
   onLogout,
@@ -76,6 +80,19 @@ export default function AccountPage({
       <h2 id="account-title" tabIndex={-1} ref={heading}>
         {t("account.title")}
       </h2>
+
+      {/* Affichage : langue et thème, que l'on soit connecté ou non */}
+      <section className="account-display" aria-labelledby="display-title">
+        <h3 id="display-title">{t("account.display.title")}</h3>
+        <div className="account-display-row">
+          <span>{t("account.display.language")}</span>
+          <LanguageSwitch />
+        </div>
+        <div className="account-display-row">
+          <span>{t("account.display.theme")}</span>
+          <ThemeToggle theme={theme} onChange={onThemeChange} />
+        </div>
+      </section>
 
       {account ? (
         <SignedIn

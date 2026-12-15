@@ -1,7 +1,7 @@
 import { LANGUAGES } from "../config.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 
-// Choix de la langue (dans l'en-tête) : deux boutons EN / FR.
+// Choix de la langue (page Compte, et en-tête pendant le guide) : deux boutons EN / FR.
 // aria-pressed indique la langue active ; chaque bouton est lu dans sa propre langue.
 export default function LanguageSwitch() {
   const { t, language, setLanguage } = useTranslation();

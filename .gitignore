@@ -7,3 +7,6 @@ deploy.yml
 
 # Captures d'écran de test à la racine (jamais publiées)
 /*.png
+
+# Script local pour choisir le code secret (jamais publié)
+/scripts/admin-code.js

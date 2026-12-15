@@ -65,16 +65,14 @@ const fr = {
     project: [
       "Aura Training est un projet personnel, sans publicité et non commercial. Il est conçu d'abord pour le téléphone et s'installe comme une application.",
       "Tes données (profil, planning, photo) restent dans ton navigateur : il n'y a ni compte ni serveur.",
-      "Le code est ouvert : tu peux le lire et suivre son évolution sur GitHub.",
     ],
     contactTitle: "Une idée, un bug ?",
     contact:
       "Tes retours aident à améliorer le site. Tu peux signaler un problème ou proposer une idée sur GitHub (compte gratuit).",
-    sourceCode: "Voir le code source",
   },
   legalPages: {
     back: "Retour à l'app",
-    updated: "Dernière mise à jour : 13 décembre 2026",
+    updated: "Dernière mise à jour : 15 décembre 2026",
     // Case de la page RGPD
     analytics: {
       title: "Ton choix pour les statistiques",
@@ -154,7 +152,7 @@ const fr = {
           title: "Cookies et mesure d'audience",
           paragraphs: [
             "Aucun cookie, aucune publicité, aucun traceur publicitaire.",
-            "Mesure d'audience anonyme avec Umami (https://umami.is), un outil open source sans cookie. Il compte les pages vues et quelques actions pour savoir ce qui sert ou non dans l'app : étapes du guide, séries cochées, séances « Fait », imports Google Sheets (réussis ou en erreur), stories partagées, bulles ⓘ ouvertes, app installée.",
+            "Mesure d'audience anonyme avec Umami (https://umami.is), un outil open source sans cookie. Il compte les pages vues et quelques actions pour savoir ce qui sert ou non dans l'app : étapes du guide, séries cochées, séances « Fait », imports Google Sheets, PDF ou photo (réussis ou en erreur, jamais leur contenu), stories partagées, bulles ⓘ ouvertes, app installée.",
             "Ne sont jamais envoyés : ton pseudo, ta photo, ton âge, ton poids, ton sexe, tes records, ton planning ni le lien de ton tableur. Umami ne conserve pas ton adresse IP et ne permet pas de te reconnaître.",
             "Le réglage « Ne pas me pister » (Do Not Track) de ton navigateur est respecté. Tu peux aussi refuser ces statistiques à tout moment avec la case en bas de cette page.",
           ],
@@ -166,6 +164,7 @@ const fr = {
             "Signalement d'un problème (seulement si tu l'utilises) : le lien « Signaler un problème » ouvre GitHub, où tu écris toi-même ton message avec ton compte GitHub. Le message est prérempli avec la page et le type de navigateur, que tu peux effacer avant d'envoyer.",
             "Hébergement : comme tout site, GitHub Pages reçoit des données techniques (adresse IP, navigateur) pour afficher les pages et assurer la sécurité. Voir la politique de GitHub : https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Import Google Sheets (seulement si tu l'utilises) : ton navigateur télécharge directement ton tableur depuis Google, qui reçoit alors ton adresse IP. Voir la politique de Google : https://policies.google.com/privacy",
+            "Import d'un PDF ou d'une photo (seulement si tu l'utilises) : le fichier est lu sur ton appareil et n'est envoyé nulle part. La première fois, l'outil de lecture des photos (Tesseract) est téléchargé depuis jsDelivr, qui reçoit alors ton adresse IP. Voir sa politique : https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net",
             "Partage en story (seulement si tu l'utilises) : l'image est créée sur ton appareil. Elle n'est envoyée qu'au réseau social que tu choisis (Instagram, TikTok, Facebook), selon ses propres règles.",
           ],
         },
@@ -430,10 +429,8 @@ const fr = {
     chooseWeek: "Choisir une semaine",
     weekOption: "Semaine {n} / {total}",
     addWeek: "+ Ajouter une semaine",
-    copyWeek: "Copier la semaine précédente",
-    deleteWeek: "Supprimer la semaine {week}",
-    confirmCopy:
-      "Remplacer la semaine {week} par une copie de la semaine {previous} ?",
+    copyWeek: "Copier la semaine en cours",
+    deleteWeek: "Supprimer la semaine en cours",
     confirmDelete: "Supprimer la semaine {week} et toutes ses séances ?",
     confirmDeleteRenumber:
       "Supprimer la semaine {week} et toutes ses séances ? Les semaines suivantes " +
@@ -526,6 +523,53 @@ const fr = {
     runDoneAria: "Course faite, {name}, {day}",
     toRun: "Changer {name} en course à pied",
     toStrength: "Changer {name} en exercice de musculation",
+  },
+
+  import: {
+    button: "Importer ma séance",
+    chooseTitle: "Importer ma séance",
+    chooseIntro: "D'où vient ta séance ?",
+    sheets: "Google Sheets",
+    sheetsText:
+      "Ton programme dans un tableur Google, à réimporter quand il change.",
+    pdf: "PDF",
+    pdfText: "Un programme en PDF : envoyé par ton coach, exporté d'un site…",
+    photo: "Photo",
+    photoText:
+      "Une photo ou une capture d'écran de ta séance (texte net, bien éclairé).",
+    privacy:
+      "Le PDF ou la photo est lu sur ton appareil : il n'est envoyé nulle part.",
+    readingPdf: "Lecture du PDF…",
+    loadingTools:
+      "Préparation de la lecture… (la première fois, cela peut prendre un moment)",
+    readingPhoto: "Lecture de la photo… {percent} %",
+    previewTitle: "Vérifier l'import",
+    previewIntro:
+      "{exercises} reconnus. Vérifie avant d'importer : tu pourras tout modifier ensuite.",
+    weekLabel: "Importer dans",
+    currentWeek: "La semaine en cours (semaine {n})",
+    newWeek: "Une nouvelle semaine",
+    dayLabel: "Jour de ces exercices",
+    ignored: {
+      one: "{n} ligne non reconnue",
+      other: "{n} lignes non reconnues",
+    },
+    editLater:
+      "Astuce : un exercice par ligne, par exemple « Squat 4x8 100kg RPE 8 », est le mieux reconnu.",
+    cancel: "Annuler",
+    submit: "Importer",
+    confirmReplace:
+      "Les séances déjà écrites ce jour-là seront remplacées ({days}). Continuer ?",
+    done: "Importé : {exercises} dans la semaine {week} ({days}).",
+    errors: {
+      noText:
+        "Ce PDF ne contient que des images (c'est un scan). Fais une capture d'écran et choisis Photo.",
+      noExercise:
+        "Aucun exercice reconnu. Le mieux : un exercice par ligne, par exemple « Squat 4x8 100kg RPE 8 ».",
+      offline:
+        "Pas de connexion : l'outil de lecture doit être téléchargé la première fois.",
+      failed: "Impossible de lire ce fichier. Essaie avec un autre.",
+    },
   },
 
   sheets: {

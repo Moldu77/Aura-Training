@@ -145,7 +145,7 @@ export const MOVEMENT_KEYWORDS = {
   ohp: ["overhead press", "developpe militaire", "ohp"],
 };
 
-// Dépôt GitHub public du projet (code source, page « À propos »)
+// Dépôt GitHub public du projet (sert au lien « Signaler un problème »)
 export const REPO_URL = "https://github.com/Moldu77/Aura-Training";
 
 // Signalement d'un problème : nouvelle « issue » sur le dépôt GitHub du projet

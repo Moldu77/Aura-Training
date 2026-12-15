@@ -86,7 +86,7 @@ function plannedAndActual(planned, actual, format, t) {
 // "4 × 5 · 35 kg (actual 37.5 kg) · RPE 8 (actual 8.5) · 4/4 sets done"
 // Course : "5 km (actual 5.2 km) · 5:30 /km · ≈ 28:36 · RPE 7"
 // (t = fonction de traduction, passée en paramètre)
-function describeExercise(exercise, t) {
+export function describeExercise(exercise, t) {
   const parts = [];
   if (isRun(exercise)) {
     const distance = plannedAndActual(

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import ImportPreview from "./ImportPreview.jsx";
 import Modal from "./Modal.jsx";
 import { STORAGE_KEYS, TEMPLATE_URL } from "../config.js";
 import { formatWeekList } from "../utils/format.js";
-import { mergeWeeks, weekHasData } from "../utils/planning.js";
+import { importDays, mergeWeeks, weekHasData } from "../utils/planning.js";
+import { readImageText, readPdfText } from "../utils/fileText.js";
+import { parseSessionText } from "../utils/sessionText.js";
 import { csvToTabs, parseSheetLink, readProgram } from "../utils/sheets.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { useTranslation } from "../hooks/useTranslation.js";
@@ -10,16 +13,23 @@ import { track } from "../utils/analytics.js";
 
 const EMPTY_SETTINGS = { url: "", syncOnLoad: false, lastSync: "" };
 
-// Bouton « Import from Google Sheets » + fenêtre pour coller le lien.
-// Le tableur est la source du programme : les semaines qu'il contient remplacent
-// les mêmes semaines du dashboard. Lecture seule : rien n'est écrit dans le tableur.
-export default function SheetsBar({ planning, setPlanning }) {
+// Bouton « Importer ma séance » : une fenêtre propose Google Sheets, un PDF ou une photo.
+// - Google Sheets : le tableur est la source du programme, les semaines qu'il contient
+//   remplacent les mêmes semaines du dashboard. Lecture seule : rien n'est écrit dedans.
+// - PDF / photo : le texte est lu sur l'appareil, puis un écran de vérification montre
+//   les exercices reconnus avant de les ajouter (voir ImportPreview).
+// shownDay : jour affiché, proposé pour des exercices dont le fichier ne dit pas le jour
+export default function SheetsBar({ planning, setPlanning, shownDay }) {
   const { t } = useTranslation();
   const [settings, setSettings] = useLocalStorage(
     STORAGE_KEYS.sync,
     () => EMPTY_SETTINGS,
   );
   const [modalOpen, setModalOpen] = useState(false);
+  const [choiceOpen, setChoiceOpen] = useState(false);
+  const [preview, setPreview] = useState(null); // résultat lu dans un PDF ou une photo
+  const pdfInput = useRef(null);
+  const photoInput = useRef(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ message: "", type: "" });
 
@@ -139,6 +149,98 @@ export default function SheetsBar({ planning, setPlanning }) {
     }
   }
 
+  // Choix « Google Sheets » dans la fenêtre d'import
+  function chooseSheets() {
+    setChoiceOpen(false);
+    handleImportClick();
+  }
+
+  // Le sélecteur de fichier s'ouvre tout de suite, dans le clic (sinon Safari le bloque)
+  function chooseFile(input) {
+    input.current.value = ""; // permet de rechoisir le même fichier
+    input.current.click();
+  }
+
+  // PDF ou photo choisi : lecture du texte, puis écran de vérification
+  async function handleFile(source, file) {
+    if (!file) {
+      return;
+    }
+    setChoiceOpen(false);
+    setLoading(true);
+    setStatus({
+      message: t(
+        source === "pdf" ? "import.readingPdf" : "import.loadingTools",
+      ),
+      type: "",
+    });
+    try {
+      const read =
+        source === "pdf"
+          ? await readPdfText(file)
+          : await readImageText(file, (percent) =>
+              setStatus({
+                message: t("import.readingPhoto", { percent }),
+                type: "",
+              }),
+            );
+      const result = read.error ? read : parseSessionText(read.text);
+      if (read.error || result.exercises === 0) {
+        const error = read.error || "noExercise";
+        setStatus({ message: t("import.errors." + error), type: "error" });
+        track("file_import", { source, result: "error", error });
+        return;
+      }
+      setStatus({ message: "", type: "" });
+      setPreview({ ...result, source });
+    } catch (error) {
+      console.error("File import failed", error);
+      // Outil de lecture impossible à télécharger (hors ligne) ou fichier illisible
+      const code = navigator.onLine === false ? "offline" : "failed";
+      setStatus({ message: t("import.errors." + code), type: "error" });
+      track("file_import", { source, result: "error", error: code });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Validation de l'écran de vérification
+  function applyPreview(weekIndex, groups) {
+    if (weekIndex !== null) {
+      const week = planning.weeks[weekIndex];
+      const filled = groups
+        .map((group) => group.day)
+        .filter(
+          (day, index, list) =>
+            list.indexOf(day) === index &&
+            (week.days[day].exercises.length > 0 || week.days[day].title),
+        );
+      if (
+        filled.length > 0 &&
+        !window.confirm(
+          t("import.confirmReplace", {
+            days: filled.map((day) => t("days")[day]).join(", "),
+          }),
+        )
+      ) {
+        return;
+      }
+    }
+    setPlanning((latest) => importDays(latest, weekIndex, groups));
+    const week = weekIndex === null ? planning.weeks.length : weekIndex;
+    const days = [...new Set(groups.map((group) => group.day))].sort();
+    setStatus({
+      message: t("import.done", {
+        exercises: t("units.exercise", { n: preview.exercises }),
+        week: week + 1,
+        days: days.map((day) => t("days")[day]).join(", "),
+      }),
+      type: "success",
+    });
+    track("file_import", { source: preview.source, result: "success" });
+    setPreview(null);
+  }
+
   function openModal() {
     setStatus((current) =>
       current.type === "error" ? { message: "", type: "" } : current,
@@ -153,12 +255,13 @@ export default function SheetsBar({ planning, setPlanning }) {
           type="button"
           className={"btn-sheets" + (loading ? " is-loading" : "")}
           disabled={loading}
-          onClick={handleImportClick}
+          aria-haspopup="dialog"
+          onClick={() => setChoiceOpen(true)}
         >
           <span className="sheets-icon" aria-hidden="true">
             &#x21BB;
           </span>
-          {t("sheets.import")}
+          {t("import.button")}
         </button>
         {settings.url && (
           <button
@@ -179,6 +282,79 @@ export default function SheetsBar({ planning, setPlanning }) {
           </p>
         )}
       </div>
+
+      {/* Sélecteurs de fichier cachés, ouverts par les boutons de la fenêtre d'import.
+          Photo : sur téléphone, le système propose l'appareil photo ou la galerie */}
+      <input
+        ref={pdfInput}
+        type="file"
+        accept="application/pdf,.pdf"
+        hidden
+        onChange={(event) => handleFile("pdf", event.target.files[0])}
+      />
+      <input
+        ref={photoInput}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(event) => handleFile("photo", event.target.files[0])}
+      />
+
+      <Modal
+        open={choiceOpen}
+        onClose={() => setChoiceOpen(false)}
+        titleId="import-choice-title"
+        title={t("import.chooseTitle")}
+      >
+        <div className="import-choice">
+          <p>{t("import.chooseIntro")}</p>
+          <button type="button" onClick={chooseSheets}>
+            <span className="import-choice-icon" aria-hidden="true">
+              &#x1F4CA;
+            </span>
+            <span>
+              <strong>{t("import.sheets")}</strong>
+              <span>{t("import.sheetsText")}</span>
+            </span>
+          </button>
+          <button type="button" onClick={() => chooseFile(pdfInput)}>
+            <span className="import-choice-icon" aria-hidden="true">
+              &#x1F4C4;
+            </span>
+            <span>
+              <strong>{t("import.pdf")}</strong>
+              <span>{t("import.pdfText")}</span>
+            </span>
+          </button>
+          <button type="button" onClick={() => chooseFile(photoInput)}>
+            <span className="import-choice-icon" aria-hidden="true">
+              &#x1F4F7;
+            </span>
+            <span>
+              <strong>{t("import.photo")}</strong>
+              <span>{t("import.photoText")}</span>
+            </span>
+          </button>
+          <p className="import-privacy">{t("import.privacy")}</p>
+        </div>
+      </Modal>
+
+      <Modal
+        open={preview !== null}
+        onClose={() => setPreview(null)}
+        titleId="import-preview-title"
+        title={t("import.previewTitle")}
+      >
+        {preview && (
+          <ImportPreview
+            result={preview}
+            currentWeek={planning.currentWeek}
+            defaultDay={shownDay >= 0 ? shownDay : 0}
+            onImport={applyPreview}
+            onCancel={() => setPreview(null)}
+          />
+        )}
+      </Modal>
 
       <Modal
         open={modalOpen}

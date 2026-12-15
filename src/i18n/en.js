@@ -67,16 +67,14 @@ const en = {
     project: [
       "Aura Training is a personal, ad-free and non-commercial project. It is designed for phones first and can be installed like an app.",
       "Your data (profile, planning, photo) stays in your browser: there is no account and no server.",
-      "The code is open: you can read it and follow its progress on GitHub.",
     ],
     contactTitle: "An idea, a bug?",
     contact:
       "Your feedback helps improve the site. You can report a problem or suggest an idea on GitHub (free account).",
-    sourceCode: "View the source code",
   },
   legalPages: {
     back: "Back to the app",
-    updated: "Last updated: December 13, 2026",
+    updated: "Last updated: December 15, 2026",
     // Privacy page checkbox
     analytics: {
       title: "Your choice for statistics",
@@ -156,7 +154,7 @@ const en = {
           title: "Cookies and analytics",
           paragraphs: [
             "No cookies, no ads, no advertising trackers.",
-            'Anonymous analytics with Umami (https://umami.is), an open-source, cookie-free tool. It counts page views and a few actions to learn what is useful in the app: guide steps, ticked sets, "Done" sessions, Google Sheets imports (successful or failed), shared stories, opened ⓘ bubbles, installed app.',
+            'Anonymous analytics with Umami (https://umami.is), an open-source, cookie-free tool. It counts page views and a few actions to learn what is useful in the app: guide steps, ticked sets, "Done" sessions, Google Sheets, PDF or photo imports (successful or failed, never their content), shared stories, opened ⓘ bubbles, installed app.',
             "Never sent: your nickname, photo, age, weight, sex, records, plan or sheet link. Umami does not keep your IP address and cannot recognize you.",
             'Your browser\'s "Do Not Track" setting is respected. You can also refuse these statistics at any time with the checkbox at the bottom of this page.',
           ],
@@ -168,6 +166,7 @@ const en = {
             'Problem report (only if you use it): the "Report a problem" link opens GitHub, where you write your own message with your GitHub account. The message is pre-filled with the page and browser type, which you can delete before sending.',
             "Hosting: like any website, GitHub Pages receives technical data (IP address, browser) to serve pages and keep them secure. See GitHub's policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",
             "Google Sheets import (only if you use it): your browser downloads your sheet directly from Google, which then receives your IP address. See Google's policy: https://policies.google.com/privacy",
+            "PDF or photo import (only if you use it): the file is read on your device and never sent anywhere. The first time, the photo reading tool (Tesseract) is downloaded from jsDelivr, which then receives your IP address. See its policy: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net",
             "Story sharing (only if you use it): the image is created on your device and only sent to the social network you choose (Instagram, TikTok, Facebook), under its own rules.",
           ],
         },
@@ -430,9 +429,8 @@ const en = {
     chooseWeek: "Choose a week",
     weekOption: "Week {n} / {total}",
     addWeek: "+ Add a week",
-    copyWeek: "Copy previous week",
-    deleteWeek: "Delete week {week}",
-    confirmCopy: "Replace week {week} with a copy of week {previous}?",
+    copyWeek: "Copy current week",
+    deleteWeek: "Delete current week",
     confirmDelete: "Delete week {week} and all its sessions?",
     confirmDeleteRenumber:
       "Delete week {week} and all its sessions? The following weeks move up one " +
@@ -526,6 +524,52 @@ const en = {
     runDoneAria: "Run done, {name}, {day}",
     toRun: "Change {name} into a run",
     toStrength: "Change {name} into a strength exercise",
+  },
+
+  import: {
+    button: "Import my session",
+    chooseTitle: "Import my session",
+    chooseIntro: "Where is your session from?",
+    sheets: "Google Sheets",
+    sheetsText:
+      "Your program in a Google spreadsheet, to re-import when it changes.",
+    pdf: "PDF",
+    pdfText: "A program as a PDF: sent by your coach, exported from a website…",
+    photo: "Photo",
+    photoText:
+      "A photo or screenshot of your session (sharp text, good lighting).",
+    privacy:
+      "The PDF or photo is read on your device: it is never sent anywhere.",
+    readingPdf: "Reading the PDF…",
+    loadingTools: "Getting ready to read… (the first time can take a moment)",
+    readingPhoto: "Reading the photo… {percent}%",
+    previewTitle: "Check the import",
+    previewIntro:
+      "{exercises} found. Check before importing: you can edit everything afterwards.",
+    weekLabel: "Import into",
+    currentWeek: "The current week (week {n})",
+    newWeek: "A new week",
+    dayLabel: "Day for these exercises",
+    ignored: {
+      one: "{n} line not recognized",
+      other: "{n} lines not recognized",
+    },
+    editLater:
+      "Tip: one exercise per line, for example “Squat 4x8 100kg RPE 8”, is recognized best.",
+    cancel: "Cancel",
+    submit: "Import",
+    confirmReplace:
+      "The sessions already written on those days will be replaced ({days}). Continue?",
+    done: "Imported: {exercises} into week {week} ({days}).",
+    errors: {
+      noText:
+        "This PDF only contains images (it is a scan). Take a screenshot and choose Photo.",
+      noExercise:
+        "No exercise found. Best: one exercise per line, for example “Squat 4x8 100kg RPE 8”.",
+      offline:
+        "No connection: the reading tool has to be downloaded the first time.",
+      failed: "This file cannot be read. Try another one.",
+    },
   },
 
   sheets: {

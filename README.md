@@ -39,7 +39,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 📆  | Onglets des jours (Lun… Dim) : la semaine et le jour choisis sont gardés, rien ne change tout seul                                                 |
 | ☑️  | Une case par série ; un exercice dont toutes les séries sont cochées se replie, un toucher le rouvre                                               |
 | ✅  | Case « Fait » : une séance terminée s'affiche en résumé                                                                                            |
-| 🔄  | Import d'un programme depuis Google Sheets (bouton discret au-dessus du planning)                                                                  |
+| 🔄  | **Importer ma séance** (au-dessus du planning) : depuis Google Sheets, un PDF ou une photo                                                         |
 | 🧬  | Stats d'aura : type d'aura (hexagone), Flux, Calme, Surge, Signature, lissées sur 4 semaines, avec une aide                                        |
 | 🏅  | Rang de Traqueur (E à S) et emblème animé qui s'enrichit à chaque rang                                                                             |
 | 🏆  | Titres, emblèmes et 12 défis à débloquer, avec le choix du titre et de l'emblème affichés                                                          |
@@ -48,7 +48,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
 | 📱  | Adapté au téléphone, à la tablette et à l'ordinateur                                                                                               |
 | 📲  | Installable comme une app, fonctionne hors ligne                                                                                                   |
 | ⚖️  | Pages **Mentions légales** et **Confidentialité (RGPD)**, avec un lien dans le pied de page                                                        |
-| ℹ️  | Page **À propos** : le projet, la carte du créateur et les liens vers le code et les signalements                                                  |
+| ℹ️  | Page **À propos** : le projet, la carte du créateur et le lien pour signaler un problème                                                           |
 
 ### 🕹️ Utilisation
 
@@ -59,7 +59,7 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
    - **Dips, tractions (pronation ou supination / chin-up) et muscle-ups** : la charge peut être **négative** quand un élastique t'aide (ex. `-15` = 15 kg de poids du corps en moins). Le bouton **±** à côté de la charge change le signe, pratique sur iPhone dont le clavier numérique n'a pas de « − ». Une charge négative compte comme 0 kg dans le volume soulevé, et passer de `-15` à `-10` compte bien comme une progression.
      Pour une course à pied, utilise **+ Course** (ou le bouton 🏃 d'un exercice) : la carte demande la **distance** et l'**allure** (min/km) à la place des séries, reps et charges, calcule le **temps estimé**, et se coche avec une seule case **Faite**. Le bouton 🏋️ la remet en exercice de musculation.
 5. Coche une case par **série faite**. Quand toutes les séries d'un exercice sont cochées, sa carte se replie en une barre ; touche-la pour la rouvrir.
-6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine précédente** la recopie avec les cases décochées. **Supprimer la semaine X** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
+6. Coche **Fait** quand la séance est finie : le jour s'affiche en résumé. **+ Ajouter une semaine** crée une semaine vide, **Copier la semaine en cours** la recopie dans une nouvelle semaine, ajoutée à la fin, avec les cases décochées. **Supprimer la semaine en cours** supprime la semaine choisie dans le menu déroulant (après confirmation) ; les semaines suivantes avancent d'un numéro.
 7. Les **stats d'aura** et ton **rang**, sur le dashboard, se mettent à jour tout seuls. Le bouton **Comment l'aura est-elle calculée ?** explique chaque calcul.
 8. Le bouton **🏆 Titres, emblèmes et défis**, sur ta licence, affiche tes titres, tes emblèmes et les 12 défis. Tu y choisis le titre et l'emblème affichés sur ta licence (ou **Automatique**).
 9. En haut de la page, **EN / FR** change la langue et l'interrupteur ☀ / ☾ passe en mode sombre. Au premier lancement, l'app prend la langue de ton téléphone, puis garde ton choix.
@@ -96,10 +96,24 @@ Le style s'inspire des pages de manga : encre noire sur papier, cadres de cases,
    - Les autres onglets (sommaire, repères…) et les lignes de notes sont ignorés.
 
 2. Partage le tableur : _Partager → Tous les utilisateurs disposant du lien → Lecteur_.
-3. Dans le dashboard, clique sur **Importer depuis Google Sheets** (au-dessus du planning), colle le lien et clique sur **Importer**. En format A, l'onglet affiché dans le lien (`#gid=…`) est celui qui est lu. En format B, tous les onglets de semaine sont lus.
-4. Ensuite, un seul clic sur **Importer depuis Google Sheets** suffit pour recharger le programme. **Changer de tableur** permet d'en choisir un autre, et l'option d'**import automatique** recharge le programme à chaque ouverture.
+3. Dans le dashboard, clique sur **Importer ma séance** (au-dessus du planning), puis **Google Sheets** ; colle le lien et clique sur **Importer**. En format A, l'onglet affiché dans le lien (`#gid=…`) est celui qui est lu. En format B, tous les onglets de semaine sont lus.
+4. Ensuite, **Importer ma séance → Google Sheets** suffit pour recharger le programme. **Changer de tableur** permet d'en choisir un autre, et l'option d'**import automatique** recharge le programme à chaque ouverture.
 
 > ⚠️ Les semaines présentes dans le tableur **remplacent** les mêmes semaines du dashboard (une confirmation est demandée lors d'un import manuel). Les autres semaines ne sont pas modifiées, et la semaine et le jour affichés ne changent pas. Les cases cochées, la case « Fait » et les valeurs réelles déjà notées sont gardées si l'exercice n'a pas changé. L'import est **en lecture seule** : le dashboard ne modifie jamais le tableur.
+
+### 📄 Importer une séance depuis un PDF ou une photo
+
+1. Clique sur **Importer ma séance**, puis **PDF** ou **Photo**. Sur téléphone, **Photo** propose l'appareil photo ou la galerie (une capture d'écran d'un site marche très bien).
+2. Le texte est lu **sur ton appareil** : le fichier n'est envoyé nulle part. Pour une photo, l'outil de lecture (Tesseract, français + anglais) est téléchargé la première fois, puis gardé en cache.
+3. Un écran de vérification montre les exercices reconnus, jour par jour. Choisis la semaine (**en cours** ou **nouvelle**) et, si le fichier ne nomme pas les jours, le jour de ces exercices, puis **Importer**.
+
+Ce qui est le mieux reconnu :
+
+- un exercice par ligne : `Squat 4x8 100kg RPE 8`, `Tractions : 5 séries de 5 +20kg @7, repos 3 min`, `Footing 5 km 5:30/km` (une distance en km fait une course) ;
+- des lignes de jour : `Lundi — Upper`, `Mercredi : Jambes`, `Jour 3 - Push` ;
+- un tableau avec une ligne de titres (`Exercice`, `Séries`, `Reps`, `Charge`, `RPE`…, les mêmes noms que pour Google Sheets).
+
+> ⚠️ Les jours importés **remplacent** ceux de la semaine choisie (une confirmation est demandée s'ils contiennent déjà une séance). Les autres jours ne changent pas. Un PDF scanné (des images sans texte) se lit avec **Photo**, à partir d'une capture d'écran. Une photo floue, penchée ou écrite à la main est moins bien lue : vérifie et corrige après l'import.
 
 ### 📐 Calcul des stats (système d'aura)
 
@@ -210,7 +224,7 @@ Ouvre le site sur ton téléphone, puis :
 - **Android (Chrome)** : bouton **Installer l'app** dans l'en-tête, ou menu ⋮ → _Installer l'application_.
 - **iPhone (Safari)** : bouton _Partager_ → _Sur l'écran d'accueil_.
 
-L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau. Seul l'import Google Sheets a besoin d'Internet.
+L'app s'ouvre alors en plein écran, comme une app classique, même sans réseau. Seuls l'import Google Sheets et le premier import d'un PDF ou d'une photo ont besoin d'Internet.
 
 ### ⚠️ Bon à savoir
 
@@ -252,7 +266,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 📆  | Day tabs (Mon… Sun): the chosen week and day are kept, nothing changes on its own                                               |
 | ☑️  | One box per set; an exercise with every set ticked folds up, a tap opens it again                                               |
 | ✅  | "Done" checkbox: a finished session is shown as a summary                                                                       |
-| 🔄  | Import a training program from Google Sheets (small button above the plan)                                                      |
+| 🔄  | **Import my session** (above the plan): from Google Sheets, a PDF or a photo                                                    |
 | 🧬  | Aura stats: aura type (hexagon), Flow, Stillness, Surge, Signature, smoothed over 4 weeks, with help                            |
 | 🏅  | Tracker rank (E to S) and an animated emblem that grows richer with each rank                                                   |
 | 🏆  | Titles, emblems and 12 challenges to unlock; pick the title and emblem you show                                                 |
@@ -261,7 +275,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 | 📱  | Works on phone, tablet and desktop                                                                                              |
 | 📲  | Installable app, works offline                                                                                                  |
 | ⚖️  | **Legal notice** and **Privacy (GDPR)** pages, linked from the footer                                                           |
-| ℹ️  | **About** page: the project, the creator card and links to the code and issue reports                                           |
+| ℹ️  | **About** page: the project, the creator card and a link to report a problem                                                    |
 
 ### 🕹️ How to use it
 
@@ -272,7 +286,7 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
    - **Dips, pull-ups (including chin-ups) and muscle-ups**: the load can be **negative** when a band helps you (e.g. `-15` = 15 kg of bodyweight off). The **±** button next to the load switches the sign, handy on iPhone whose number keyboard has no "−". A negative load counts as 0 kg in the lifted volume, and going from `-15` to `-10` does count as progress.
      For a run, use **+ Run** (or an exercise's 🏃 button): the card asks for the **distance** and **pace** (min/km) instead of sets, reps and load, works out the **estimated time**, and is ticked with a single **Done** box. The 🏋️ button turns it back into a strength exercise.
 5. Tick one box per **set done**. When every set of an exercise is ticked, its card folds into a bar; tap it to open it again.
-6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy previous week** copies it with the boxes unticked.
+6. Tick **Done** when the session is over: the day is shown as a summary. **+ Add a week** creates an empty week, **Copy current week** copies it into a new week, added at the end, with the boxes unticked. **Delete current week** deletes the week chosen in the drop-down menu (after confirmation); the following weeks move up one number.
 7. **Aura stats** and your **rank**, on the dashboard, update on their own. **How is the aura calculated?** explains each stat.
 8. The **🏆 Titles, emblems & challenges** button on your license shows your titles, emblems and the 12 challenges. Pick the title and emblem shown on your license there (or **Automatic**).
 9. At the top of the page, **EN / FR** switches the language and the ☀ / ☾ switch turns on dark mode. On first launch, the app uses your phone language, then keeps your choice.
@@ -281,11 +295,17 @@ The look is inspired by manga pages: black ink on paper, panel frames, screenton
 
 1. Create a Google Sheet from the template: in the dashboard's import window, **Copy template** and paste it in cell A1 of a new sheet (easiest on a phone), or **Download template** and use _File → Import_. Columns: `Week`, `Day`, `Session`, `Exercise`, `Sets`, `Reps`, `Load`, `RPE`, `Comment`, plus optional `Actual reps`, `Actual load` and `Actual RPE` (French headers work too). For running, add `Distance` (km), `Pace` (min/km, e.g. `5:30`), `Actual distance` and `Actual pace`: a row with a distance becomes a run ("5 km" in `Reps` works too).
 2. Share it with _Anyone with the link → Viewer_.
-3. In the dashboard, click **Import from Google Sheets** (above the plan), paste the link and click **Import**. Next time, one click on the button re-imports the program; **Change sheet** lets you pick another sheet.
+3. In the dashboard, click **Import my session** (above the plan), then **Google Sheets**; paste the link and click **Import**. Next time, one click on the button re-imports the program; **Change sheet** lets you pick another sheet.
 
 Two layouts are supported: one table with `Week` and `Day` columns, or one tab per week (`S1`, `S2`…) where a row like `Lundi — Push` starts each day, followed by an `Exercice, Series, Repetitions…` header row.
 
 Weeks found in the sheet replace the same weeks in the dashboard; other weeks are kept, and the displayed week and day don't change. Ticked boxes, "Done" and actual values are kept when the exercise hasn't changed. The import is read-only: the dashboard never writes to the sheet.
+
+### 📄 Import a session from a PDF or a photo
+
+Click **Import my session**, then **PDF** or **Photo** (on a phone: camera or gallery; a screenshot of a website works well). The text is read **on your device**: the file is never sent anywhere. For photos, the reading tool (Tesseract, French + English) is downloaded the first time, then cached. A check screen shows the exercises found, day by day: choose the week (**current** or **new**) and, if the file doesn't name the days, the day for these exercises, then **Import**.
+
+Best recognized: one exercise per line (`Squat 4x8 100kg RPE 8`, `Pull-ups: 5 sets of 5 +20kg @7, rest 3 min`, `Run 5 km 5:30/km`), day lines (`Monday — Upper`, `Day 3 - Push`) and tables with a header row (`Exercise`, `Sets`, `Reps`, `Load`, `RPE`…). Imported days **replace** those of the chosen week (with a confirmation if they already hold a session). A scanned PDF (images only) can be read with **Photo** from a screenshot; blurry, tilted or handwritten photos are read less well, so check and fix after importing.
 
 ### 📐 How the aura stats work
 
@@ -309,7 +329,7 @@ Everything you unlock **stays unlocked**, even if your stats drop. Find it all i
 
 ### 📲 Install on your phone
 
-Open the site on your phone. **Android (Chrome)**: tap **Install app** in the header (or ⋮ → _Install app_). **iPhone (Safari)**: _Share_ → _Add to Home Screen_. The app then opens full screen and works offline; only the Google Sheets import needs a connection.
+Open the site on your phone. **Android (Chrome)**: tap **Install app** in the header (or ⋮ → _Install app_). **iPhone (Safari)**: _Share_ → _Add to Home Screen_. The app then opens full screen and works offline; only the Google Sheets import and the first PDF or photo import need a connection.
 
 ### ⚠️ Good to know
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import HunterRankAndTitle from "./HunterRankAndTitle.jsx";
-import { CREATOR, REPO_URL } from "../config.js";
+import { CREATOR } from "../config.js";
 import { useTranslation } from "../hooks/useTranslation.js";
 import { buildIssueUrl } from "../utils/issue.js";
 
@@ -71,12 +71,6 @@ export default function AboutPage() {
             >
               <span aria-hidden="true">🐞 </span>
               {t("app.reportIssue")}
-            </a>
-          </li>
-          <li>
-            <a href={REPO_URL} target="_blank" rel="noreferrer">
-              <span aria-hidden="true">💻 </span>
-              {t("about.sourceCode")}
             </a>
           </li>
         </ul>

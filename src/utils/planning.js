@@ -394,6 +394,50 @@ export function mergeWeeks(planning, sheetWeeks) {
   return { ...planning, weeks, currentWeek: planning.currentWeek };
 }
 
+// Import d'un PDF ou d'une photo : range les séances lues dans une semaine.
+// days : [{ day (0 = lundi), title, exercises }]. weekIndex = null : nouvelle semaine,
+// ajoutée à la fin et affichée. Les jours importés remplacent ceux de la semaine
+// (case « terminé » décochée) ; un jour sans nom lu garde son nom actuel.
+// Les autres jours ne changent pas. Renvoie un NOUVEAU planning.
+export function importDays(planning, weekIndex, days) {
+  const isNew = weekIndex === null;
+  const index = isNew ? planning.weeks.length : weekIndex;
+  const oldWeek = isNew ? createEmptyWeek() : planning.weeks[index];
+  const week = {
+    ...oldWeek,
+    days: oldWeek.days.map((day, dayIndex) => {
+      const imported = days.filter((item) => item.day === dayIndex);
+      if (imported.length === 0) {
+        return day;
+      }
+      return {
+        ...day,
+        title: imported.find((item) => item.title)?.title || day.title,
+        done: false,
+        exercises: imported.flatMap((item) => item.exercises),
+      };
+    }),
+  };
+  const weeks = [...planning.weeks];
+  weeks[index] = week;
+  return { ...planning, weeks, currentWeek: index };
+}
+
+// Copie la semaine n° index (0 = semaine 1) dans une nouvelle semaine, ajoutée à la fin,
+// et l'affiche. structuredClone crée une copie complète et indépendante ; les cases
+// « terminé » repartent à zéro. Aucune semaine existante n'est remplacée.
+export function duplicateWeek(planning, index) {
+  if (index < 0 || index >= planning.weeks.length) {
+    return planning;
+  }
+  const copy = resetDoneDays(structuredClone(planning.weeks[index]));
+  return {
+    ...planning,
+    weeks: [...planning.weeks, copy],
+    currentWeek: planning.weeks.length,
+  };
+}
+
 // Supprime la semaine n° index (0 = semaine 1). Les semaines suivantes avancent d'un
 // rang (la semaine 4 devient la 3). On reste sur la même place dans la liste : la
 // semaine qui suit s'affiche, ou la précédente si on a supprimé la dernière.

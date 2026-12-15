@@ -9,11 +9,10 @@ import {
   countDoneDays,
   createEmptyExercise,
   createEmptyWeek,
+  duplicateWeek,
   getWeekTotals,
   removeWeek,
   repairChosenDay,
-  resetDoneDays,
-  weekHasData,
 } from "../utils/planning.js";
 import { createEmptyRun, switchExerciseKind } from "../utils/run.js";
 
@@ -64,30 +63,13 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
     }));
   }
 
-  function copyPreviousWeek() {
-    if (
-      weekHasData(week) &&
-      !window.confirm(
-        t("sessions.confirmCopy", {
-          week: currentWeek + 1,
-          previous: currentWeek,
-        }),
-      )
-    ) {
-      return;
-    }
-    setPlanning((current) => {
-      const updatedWeeks = [...current.weeks];
-      // structuredClone crée une copie complète et indépendante de la semaine précédente
-      // (les cases « terminé » repartent à zéro)
-      updatedWeeks[current.currentWeek] = resetDoneDays(
-        structuredClone(updatedWeeks[current.currentWeek - 1]),
-      );
-      return { ...current, weeks: updatedWeeks };
-    });
+  // Copie la semaine en cours dans une nouvelle semaine, à la fin de la liste
+  function copyShownWeek() {
+    setNewExercise(null);
+    setPlanning((current) => duplicateWeek(current, current.currentWeek));
   }
 
-  // Supprime la semaine choisie dans le menu déroulant (après confirmation)
+  // Supprime la semaine en cours, celle choisie dans le menu déroulant (après confirmation)
   function removeShownWeek() {
     const isLast = currentWeek === weeks.length - 1;
     const message = isLast
@@ -105,7 +87,11 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
   return (
     // Colonne : petit bouton d'import discret au-dessus du cadre, puis le tableau
     <div className="sessions-column">
-      <SheetsBar planning={planning} setPlanning={setPlanning} />
+      <SheetsBar
+        planning={planning}
+        setPlanning={setPlanning}
+        shownDay={shownDay}
+      />
 
       <section
         id="sessions"
@@ -161,8 +147,7 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
           <button
             type="button"
             className="btn-secondary"
-            disabled={currentWeek === 0}
-            onClick={copyPreviousWeek}
+            onClick={copyShownWeek}
           >
             {t("sessions.copyWeek")}
           </button>
@@ -172,7 +157,7 @@ export default function SessionsPanel({ planning, setPlanning, onShare }) {
             disabled={weeks.length === 1}
             onClick={removeShownWeek}
           >
-            {t("sessions.deleteWeek", { week: currentWeek + 1 })}
+            {t("sessions.deleteWeek")}
           </button>
         </div>
 

@@ -59,13 +59,15 @@ export default defineConfig({
       workbox: {
         // Les fichiers de l'app sont gardés en cache : elle s'ouvre même sans réseau.
         // Les appels à Google Sheets, eux, passent toujours par le réseau.
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,csv}"],
+        // woff2 : les polices intégrées, pour un affichage identique hors ligne
+        globPatterns: ["**/*.{js,css,html,svg,png,ico,csv,woff2}"],
         // Sans ça, ouvrir le modèle .csv sur téléphone (où le téléchargement est souvent
         // remplacé par une ouverture de page) renvoyait la page d'accueil de l'app.
         navigateFallbackDenylist: [/\.csv$/],
         // Hors ligne, toutes les pages (/, /mentions-legales…) sont servies par
         // index.html (comportement par défaut) : 404.html n'a pas besoin du cache.
-        globIgnores: ["**/404.html"],
+        // Lecture des PDF (pdf.js) : lourde et rare, téléchargée seulement au 1er import.
+        globIgnores: ["**/404.html", "assets/pdf-*.js", "assets/pdf.worker*"],
       },
     }),
   ],

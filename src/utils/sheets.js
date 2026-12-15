@@ -141,7 +141,7 @@ export function parseCsv(text) {
 }
 
 // Trouve, pour chaque champ (week, day…), le numéro de sa colonne
-function findColumns(headerRow) {
+export function findColumns(headerRow) {
   const columns = {};
   headerRow.forEach((header, index) => {
     const key = normalize(header);
@@ -154,7 +154,7 @@ function findColumns(headerRow) {
   return columns;
 }
 
-function parseDay(value) {
+export function parseDay(value) {
   const text = normalize(value);
   const number = parseInt(text, 10);
   if (number >= 1 && number <= 7) {
@@ -196,7 +196,7 @@ function buildComment(read) {
 
 // Ligne du tableur -> exercice. Une ligne avec une distance (colonne Distance, ou
 // « 5 km » dans Reps) devient une course.
-function createExerciseFromSheet(read) {
+export function createExerciseFromSheet(read) {
   const distance = parseSheetNumber(read("distance"));
   if (distance !== "" && distance > 0) {
     return {
